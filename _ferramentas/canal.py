@@ -1,0 +1,28 @@
+"""Gera imagens 1080x1080 de oferta para o canal do WhatsApp, no estilo C&B.
+Uso: python3 _ferramentas/canal.py ofertas.json pasta_saida
+ofertas.json = lista de objetos:
+ {"arquivo":"01_wanted","nome_site":"Wanted","marca":"Azzaro","nome":"Wanted",
+  "extra":"Eau de Toilette · 50 ml","de":"R$ 639","por":"R$ 362,53",
+  "quando":"+5% OFF com cupom · 7x sem juros","pct":43}
+"nome_site" é o "nome" do perfume em site/build.py: a foto vem da miniatura do site."""
+import os, re, sys, json, base64, io
+AQUI = os.path.dirname(os.path.abspath(__file__))
+exec(open(os.path.join(AQUI, "canal_base.py")).read())
+s = open(os.path.join(AQUI, "site", "build.py")).read()
+FOTO = dict(re.findall(r'"nome": "([^"]+)",.*?"img": open\(f"\{DIR\}/([a-z0-9_]+_b64\.txt)"\)', s, re.S))
+ofertas, saida = json.load(open(sys.argv[1])), sys.argv[2]
+os.makedirs(saida, exist_ok=True)
+OUT = saida
+for o in ofertas:
+    b64 = open(os.path.join(AQUI, "site", FOTO[o["nome_site"]])).read().split(",")[-1]
+    tmp = os.path.join(saida, "_foto.png")
+    im = Image.open(io.BytesIO(base64.b64decode(b64))).convert("RGB")
+    import numpy as np
+    a = np.asarray(im).astype(int); bg = a[2, 2]
+    perto = np.abs(a - bg).max(axis=2) < 22
+    a[perto] = 255
+    im = Image.fromarray(a.astype("uint8"))
+    im.save(tmp)
+    make(o["arquivo"], tmp, (0, 0, im.width, im.height), o["marca"], o["nome"], o["extra"], o["de"], o["por"], o["quando"], o["pct"])
+os.remove(os.path.join(saida, "_foto.png"))
+print(len(ofertas), "imagens em", saida)

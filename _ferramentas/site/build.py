@@ -1,0 +1,931 @@
+import os
+DIR = os.path.dirname(os.path.abspath(__file__))
+
+PERFUMES = [
+    {
+        "marca": "Lattafa",
+        "nome": "Asad Bourbon",
+        "tipo": "Eau de Parfum",
+        "frase": "Doce, quente e envolvente.",
+        "notas": "Ameixa, cacau, baunilha bourbon",
+        "ocasiao": "Festas, noite e dias frios",
+        "link": "https://meli.la/2BQVCt9",
+        "img": open(f"{DIR}/asad_b64.txt").read(),
+    },
+    {
+        "marca": "French Avenue",
+        "nome": "Liquid Brun",
+        "tipo": "Eau de Parfum · 100 ml",
+        "frase": "Doce, quente e especiado.",
+        "notas": "Canela, baunilha bourbon, praliné",
+        "ocasiao": "Noite e dias frios",
+        "link": "https://meli.la/2rZGxmM",
+        "img": open(f"{DIR}/liquid_brun_b64.txt").read(),
+    },
+    {
+        "marca": "Emporio Armani",
+        "nome": "Stronger With You",
+        "tipo": "Eau de Toilette · 100 ou 50 ml",
+        "frase": "Quente, adocicado e especiado.",
+        "notas": "Castanha glaçada, lavanda, sálvia",
+        "ocasiao": "Noite e dias frios",
+        "link": "https://meli.la/24X3nuL",
+        "links": [("100 ml", "https://meli.la/24X3nuL"), ("50 ml", "https://meli.la/2arawFH")],
+        "img": open(f"{DIR}/stronger_b64.txt").read(),
+    },
+    {
+        "marca": "Lab 8 Niche",
+        "nome": "Effervescent",
+        "tipo": "Deo Parfum · 100 ml",
+        "frase": "Cítrico, vibrante e borbulhante.",
+        "notas": "Toranja, gengibre, almíscar",
+        "ocasiao": "Dia a dia, trabalho e verão",
+        "link": "https://meli.la/2VxACxe",
+        "img": open(f"{DIR}/effervescent_b64.txt").read(),
+    },
+    {
+        "marca": "Afnan",
+        "nome": "Supremacy Collector's Edition",
+        "tipo": "Eau de Parfum",
+        "frase": "Frutado, fresco e amadeirado.",
+        "notas": "Abacaxi, bétula, musgo de carvalho",
+        "ocasiao": "Dia a dia, trabalho e encontros",
+        "link": "https://meli.la/1G8UqoR",
+        "img": open(f"{DIR}/supremacy_b64.txt").read(),
+    },
+    {
+        "marca": "Bidaya Parfums",
+        "nome": "Elliur",
+        "tipo": "Eau de Parfum",
+        "frase": "Fresco, frutado e aromático.",
+        "notas": "Groselha preta, damasco, figo",
+        "ocasiao": "Dia a dia, trabalho e calor",
+        "link": "https://meli.la/1JWV2bs",
+        "img": open(f"{DIR}/elliur_b64.txt").read(),
+    },
+    {
+        "marca": "Jean Paul Gaultier",
+        "nome": "Le Male Le Parfum",
+        "tipo": "Eau de Parfum Intense · 75, 125 ou 200 ml",
+        "frase": "Amadeirado, oriental e intenso.",
+        "notas": "Cardamomo, lavanda, íris, baunilha",
+        "ocasiao": "Noite, encontros e dias frios",
+        "link": "https://meli.la/1FZYGXk",
+        "links": [("200 ml", "https://meli.la/1LgiDbH"), ("125 ml", "https://meli.la/1FZYGXk"), ("75 ml", "https://meli.la/33yVqm7")],
+        "img": open(f"{DIR}/lemale_b64.txt").read(),
+    },
+        {
+        "marca": "Yves Saint Laurent",
+        "nome": "Libre",
+        "tipo": "Eau de Parfum · 90 ml",
+        "frase": "Floral, quente e sensual.",
+        "notas": "Lavanda, flor de laranjeira, baunilha",
+        "ocasiao": "Dia e noite, encontros e eventos",
+        "link": "https://meli.la/2RLHREs",
+        "img": open(f"{DIR}/libre_b64.txt").read(),
+    },
+    {
+        "marca": "Yves Saint Laurent",
+        "nome": "MYSLF",
+        "tipo": "Eau de Parfum · 100 ml",
+        "frase": "Floral, amadeirado e moderno.",
+        "notas": "Bergamota, flor de laranjeira, patchouli",
+        "ocasiao": "Dia a dia, trabalho e encontros",
+        "link": "https://meli.la/2LZz6xs",
+        "img": open(f"{DIR}/myslf_b64.txt").read(),
+    },
+    {
+        "marca": "Granado",
+        "nome": "Bossa",
+        "tipo": "Eau de Toilette · 100 ml",
+        "frase": "Cítrico, solar e floral.",
+        "notas": "Limão, leite de coco, almíscar",
+        "ocasiao": "Dia a dia, praia e verão",
+        "link": "https://meli.la/25BmxWL",
+        "img": open(f"{DIR}/bossa_b64.txt").read(),
+    },
+    {
+        "marca": "Bidaya Parfums",
+        "nome": "Maktub La Vie",
+        "tipo": "Eau de Parfum · 100 ml",
+        "frase": "Tropical, especiado e envolvente.",
+        "notas": "Manga, gengibre, âmbar",
+        "ocasiao": "Dia a dia, verão e passeios",
+        "link": "https://meli.la/2WyQxK4",
+        "img": open(f"{DIR}/maktub_b64.txt").read(),
+    },
+    {
+        "marca": "O Boticário",
+        "nome": "Floratta Red Passion",
+        "tipo": "Eau de Parfum · 75 ml",
+        "frase": "Floral, frutado e intenso.",
+        "notas": "Maçã, buquê floral, âmbar",
+        "ocasiao": "Noite, encontros e festas",
+        "link": "https://meli.la/213X2kQ",
+        "img": open(f"{DIR}/floratta_b64.txt").read(),
+    },
+    {
+        "marca": "Lattafa",
+        "nome": "Yara",
+        "tipo": "Eau de Parfum · 100 ml",
+        "frase": "Doce, cremoso e atalcado.",
+        "notas": "Orquídea, frutas tropicais, baunilha",
+        "ocasiao": "Dia a dia, primavera e verão",
+        "link": "https://meli.la/2MJhphM",
+        "img": open(f"{DIR}/yara_b64.txt").read(),
+        "genero": "feminino",
+    },
+    {
+        "marca": "O Boticário",
+        "nome": "Egeo Vanilla Ubesession",
+        "tipo": "Desodorante Colônia · 90 ml",
+        "frase": "Doce, cremoso e diferente.",
+        "notas": "Pera, ube, matchá, baunilha",
+        "ocasiao": "Dia a dia, passeios e baladas",
+        "link": "https://meli.la/1HkiShD",
+        "img": open(f"{DIR}/egeo_b64.txt").read(),
+        "genero": "compartilhavel",
+    },
+    {
+        "marca": "Jean Paul Gaultier",
+        "nome": "Le Beau",
+        "tipo": "Eau de Toilette · 125 ml",
+        "frase": "Amadeirado, fresco e adocicado.",
+        "notas": "Bergamota, madeira de coco, fava tonka",
+        "ocasiao": "Dia a dia, verão e encontros",
+        "link": "https://meli.la/2UNDQRi",
+        "img": open(f"{DIR}/lebeau_b64.txt").read(),
+        "genero": "masculino",
+    },
+        {
+        "marca": "Rabanne",
+        "nome": "Phantom",
+        "tipo": "Eau de Toilette · 150 ou 50 ml",
+        "frase": "Cítrico, aromático e cremoso.",
+        "notas": "Limão, lavanda, baunilha",
+        "ocasiao": "Dia a dia, trabalho e encontros",
+        "link": "https://meli.la/24Gyvsa",
+        "links": [("150 ml", "https://meli.la/24Gyvsa"), ("50 ml", "https://meli.la/1VpdEJg")],
+        "img": open(f"{DIR}/phantom_b64.txt").read(),
+        "genero": "masculino",
+    },
+    {
+        "marca": "O Boticário",
+        "nome": "The Blend Bourbon",
+        "tipo": "Eau de Parfum · 100 ml",
+        "frase": "Quente, especiado e intenso.",
+        "notas": "Canela, cravo, baunilha, sândalo",
+        "ocasiao": "Noite, encontros e dias frios",
+        "link": "https://meli.la/2qTUTto",
+        "img": open(f"{DIR}/blend_b64.txt").read(),
+        "genero": "masculino",
+    },
+    {
+        "marca": "Bidaya Parfums",
+        "nome": "Habibi King",
+        "tipo": "Eau de Parfum · 100 ml",
+        "frase": "Doce, quente e especiado.",
+        "notas": "Canela, baunilha bourbon, praliné",
+        "ocasiao": "Noite, encontros e dias frios",
+        "link": "https://meli.la/2F2Qy95",
+        "img": open(f"{DIR}/habibi_b64.txt").read(),
+        "genero": "masculino",
+    },
+    {
+        "marca": "Carolina Herrera",
+        "nome": "Good Girl",
+        "tipo": "Eau de Parfum · 30 a 150 ml",
+        "frase": "Floral, doce e misterioso.",
+        "notas": "Amêndoa, tuberosa, jasmim, cacau",
+        "ocasiao": "Noite, encontros e festas",
+        "link": "https://meli.la/2jziZSZ",
+        "links": [("150 ml", "https://meli.la/2jziZSZ"), ("80 ml", "https://meli.la/2VPbtLa"), ("50 ml", "https://meli.la/1DyaQom"), ("30 ml", "https://meli.la/2tpbbgj")],
+        "img": open(f"{DIR}/goodgirl_b64.txt").read(),
+        "genero": "feminino",
+    },
+    {
+        "marca": "Jean Paul Gaultier",
+        "nome": "Le Male Elixir",
+        "tipo": "Parfum · 75 ou 125 ml",
+        "frase": "Amadeirado, quente e intenso.",
+        "notas": "Menta, lavanda, benjoim, fava tonka",
+        "ocasiao": "Noite, encontros e dias frios",
+        "link": "https://meli.la/1eJ2GK6",
+        "links": [("75 ml", "https://meli.la/1eJ2GK6"), ("125 ml", "https://meli.la/1yUctP4")],
+        "img": open(f"{DIR}/elixir_b64.txt").read(),
+        "genero": "masculino",
+    },
+    {
+        "marca": "Armaf",
+        "nome": "Club de Nuit Intense Man",
+        "tipo": "Eau de Toilette · 105 ml",
+        "frase": "Frutado, fresco e amadeirado.",
+        "notas": "Abacaxi, bétula, âmbar-gris",
+        "ocasiao": "Dia a dia, trabalho e encontros",
+        "link": "https://meli.la/1aru5Yo",
+        "img": open(f"{DIR}/cdni_b64.txt").read(),
+        "genero": "masculino",
+    },
+            {
+        "marca": "Giorgio Armani",
+        "nome": "Armani Code",
+        "tipo": "Eau de Parfum · 125 ou 50 ml",
+        "frase": "Fresco, aromático e quente.",
+        "notas": "Bergamota, lavanda, fava tonka",
+        "ocasiao": "Dia a dia, trabalho e encontros",
+        "link": "https://meli.la/1Ydyyqn",
+        "links": [("125 ml", "https://meli.la/1Ydyyqn"), ("50 ml", "https://meli.la/1uJqcwo")],
+        "img": open(f"{DIR}/code_b64.txt").read(),
+        "genero": "masculino",
+    },
+    {
+        "marca": "Giorgio Armani",
+        "nome": "Acqua di Giò Profondo",
+        "tipo": "Eau de Parfum · 200 ou 50 ml",
+        "frase": "Aquático, fresco e profundo.",
+        "notas": "Notas marinhas, lavanda, patchouli",
+        "ocasiao": "Dia a dia, trabalho e calor",
+        "link": "https://meli.la/29oJ4Ac",
+        "links": [("200 ml", "https://meli.la/29oJ4Ac"), ("50 ml", "https://meli.la/1tWC3Wc")],
+        "img": open(f"{DIR}/adgp_b64.txt").read(),
+        "genero": "masculino",
+    },
+        {
+        "marca": "Jean Paul Gaultier",
+        "nome": "Le Beau Le Parfum",
+        "tipo": "Eau de Parfum Intense · 125 ml",
+        "frase": "Tropical, cremoso e intenso.",
+        "notas": "Abacaxi, coco, fava tonka, sândalo",
+        "ocasiao": "Dia e noite, encontros e festas",
+        "link": "https://meli.la/2HZaCGo",
+        "img": open(f"{DIR}/lblp_b64.txt").read(),
+        "genero": "masculino",
+    },
+    {
+        "marca": "Jean Paul Gaultier",
+        "nome": "Scandal Pour Homme Absolu",
+        "tipo": "Parfum Concentré · 50 ml",
+        "frase": "Amadeirado, doce e opulento.",
+        "notas": "Castanha, ameixa mirabelle, sândalo",
+        "ocasiao": "Noite, encontros e dias frios",
+        "link": "https://meli.la/246mUD1",
+        "img": open(f"{DIR}/scandal_b64.txt").read(),
+        "genero": "masculino",
+    },
+    {
+        "marca": "Yves Saint Laurent",
+        "nome": "Y",
+        "tipo": "Eau de Parfum · 100 ml",
+        "frase": "Fresco, aromático e amadeirado.",
+        "notas": "Maçã, sálvia, fava tonka",
+        "ocasiao": "Dia a dia, trabalho e encontros",
+        "link": "https://meli.la/25r514J",
+        "img": open(f"{DIR}/ysly_b64.txt").read(),
+        "genero": "masculino",
+    },
+    {
+        "marca": "Azzaro",
+        "nome": "The Most Wanted",
+        "tipo": "Eau de Parfum Intense · 100 ou 50 ml",
+        "frase": "Doce, quente e intenso.",
+        "notas": "Cardamomo, caramelo, madeira ambarada",
+        "ocasiao": "Noite, encontros e baladas",
+        "link": "https://meli.la/2BxWXvH",
+        "links": [("100 ml", "https://meli.la/2BxWXvH"), ("50 ml", "https://meli.la/1tzcRU9")],
+        "img": open(f"{DIR}/tmw_b64.txt").read(),
+        "genero": "masculino",
+    },
+    {
+        "marca": "Rabanne",
+        "nome": "Invictus Parfum",
+        "tipo": "Parfum · 50, 100 ou 200 ml",
+        "frase": "Aquático, aromático e amadeirado.",
+        "notas": "Lavanda, notas marinhas, sândalo",
+        "ocasiao": "Dia a dia, trabalho e encontros",
+        "link": "https://meli.la/2XS9w5Y",
+        "links": [("200 ml", "https://meli.la/2BKoNa3"), ("100 ml", "https://meli.la/2XS9w5Y"), ("50 ml", "https://meli.la/255H3Mc")],
+        "img": open(f"{DIR}/invictus_b64.txt").read(),
+        "genero": "masculino",
+    },
+    {
+        "marca": "Rabanne",
+        "nome": "Invictus",
+        "tipo": "Eau de Toilette · 50, 100 ou 200 ml",
+        "frase": "Fresco, aquático e amadeirado.",
+        "notas": "Toranja, acorde marinho, louro, guaiaco",
+        "ocasiao": "Dia a dia, academia e dias quentes",
+        "link": "https://meli.la/1QQxugr",
+        "links": [("100 ml", "https://meli.la/1QQxugr"), ("200 ml", "https://meli.la/1ta6fxX"), ("50 ml", "https://meli.la/14yBzAq")],
+        "img": open(f"{DIR}/invictus_edt_b64.txt").read(),
+        "genero": "masculino",
+    },
+    {
+        "marca": "Rabanne",
+        "nome": "Invictus Victory Absolu",
+        "tipo": "Parfum Intense · 100 ml",
+        "frase": "Especiado, ambarado e amadeirado.",
+        "notas": "Pimenta preta, âmbar cinza, incenso, sândalo",
+        "ocasiao": "Noite, festas e dias frios",
+        "link": "https://meli.la/13juKer",
+        "img": open(f"{DIR}/victory_absolu_b64.txt").read(),
+        "genero": "masculino",
+    },
+    {
+        "marca": "Azzaro",
+        "nome": "Wanted",
+        "tipo": "Eau de Toilette · 50 ml",
+        "frase": "Cítrico, especiado e amadeirado.",
+        "notas": "Limão, gengibre, cardamomo, fava tonka",
+        "ocasiao": "Dia a dia, trabalho e encontros",
+        "link": "https://meli.la/2aBTrfu",
+        "img": open(f"{DIR}/wanted_b64.txt").read(),
+        "genero": "masculino",
+    },    {
+        "marca": "Sospiro",
+        "nome": "Vibrato",
+        "tipo": "Eau de Parfum · 100 ml",
+        "frase": "Cítrico, floral e amadeirado.",
+        "notas": "Toranja, bergamota, gengibre, cedro",
+        "ocasiao": "Dia a dia, trabalho e encontros",
+        "link": "https://meli.la/2P3Ukvw",
+        "img": open(f"{DIR}/vibrato_b64.txt").read(),
+        "genero": "masculino",
+    },
+    {
+        "marca": "Rabanne",
+        "nome": "1 Million Black",
+        "tipo": "Eau de Parfum · 30, 50 ou 100 ml",
+        "frase": "Doce, quente e amadeirado.",
+        "notas": "Abacaxi, baunilha, coco, madeira de ébano",
+        "ocasiao": "Noite, festas e dias frios",
+        "link": "https://meli.la/2PXL2Pn",
+        "links": [("100 ml", "https://meli.la/2PXL2Pn"), ("50 ml", "https://meli.la/2N3hArG"), ("30 ml", "https://meli.la/288dMaB")],
+        "img": open(f"{DIR}/million_black_b64.txt").read(),
+        "genero": "masculino",
+    },
+    {
+        "marca": "Rabanne",
+        "nome": "1 Million",
+        "tipo": "Eau de Toilette · 50 ml",
+        "frase": "Especiado, doce e amadeirado.",
+        "notas": "Toranja, canela, rosa, couro",
+        "ocasiao": "Noite, festas e encontros",
+        "link": "https://meli.la/2Dvm7W1",
+        "img": open(f"{DIR}/million_edt_b64.txt").read(),
+        "genero": "masculino",
+    },
+    {
+        "marca": "Giorgio Armani",
+        "nome": "Acqua di Giò Profondo EDT",
+        "tipo": "Eau de Toilette · 50 ou 100 ml",
+        "frase": "Aquático, cítrico e mineral.",
+        "notas": "Toranja, lavanda, notas marinhas, patchouli",
+        "ocasiao": "Dia a dia, trabalho e dias quentes",
+        "link": "https://meli.la/29ymoK2",
+        "links": [("50 ml", "https://meli.la/29ymoK2"), ("100 ml", "https://meli.la/2mSknTB")],
+        "img": open(f"{DIR}/adgp_edt_b64.txt").read(),
+        "genero": "masculino",
+    },    {
+        "marca": "Carolina Herrera",
+        "nome": "Good Girl Jasmine Absolute",
+        "tipo": "Eau de Parfum · 30, 50 ou 80 ml",
+        "frase": "Floral, doce e caramelado.",
+        "notas": "Jasmim, amêndoa, caramelo toffee, fava tonka",
+        "ocasiao": "Noite, encontros e festas",
+        "link": "https://meli.la/1LPvuqc",
+        "links": [("80 ml", "https://meli.la/1LPvuqc"), ("50 ml", "https://meli.la/2ojfFYN"), ("30 ml", "https://meli.la/11xVmTT")],
+        "img": open(f"{DIR}/gg_jasmine_b64.txt").read(),
+        "genero": "feminino",
+    },    {
+        "marca": "Lattafa",
+        "nome": "Khamrah",
+        "tipo": "Eau de Parfum · 100 ml",
+        "frase": "Doce, quente e especiado.",
+        "notas": "Canela, tâmaras, praliné, baunilha",
+        "ocasiao": "Noite, encontros e dias frios",
+        "link": "https://meli.la/2pM9uHu",
+        "img": open(f"{DIR}/khamrah_b64.txt").read(),
+        "genero": "compartilhavel",
+    },
+
+    {
+        "marca": "Carolina Herrera",
+        "nome": "Bad Boy Extreme",
+        "tipo": "Eau de Parfum · 100 ml",
+        "frase": "Quente, amadeirado e intenso.",
+        "notas": "Gengibre, cacau, vetiver, fava tonka",
+        "ocasiao": "Noite, encontros e dias frios",
+        "link": "https://meli.la/2xA7zBQ",
+        "img": open(f"{DIR}/bad_boy_extreme_b64.txt").read(),
+        "genero": "masculino",
+    },
+    {
+        "marca": "Mercedes-Benz",
+        "nome": "Club Black",
+        "tipo": "Eau de Toilette · 100 ml",
+        "frase": "Ambarado, quente e viciante.",
+        "notas": "Bergamota, incenso, baunilha, benjoim",
+        "ocasiao": "Noite, festas e dias frios",
+        "link": "https://meli.la/1MAqKiq",
+        "img": open(f"{DIR}/club_black_b64.txt").read(),
+        "genero": "masculino",
+    },
+    {
+        "marca": "Mykonos",
+        "nome": "Glitch",
+        "tipo": "Extrait de Parfum · 100 ml",
+        "frase": "Frutado, defumado e amadeirado.",
+        "notas": "Abacaxi defumado, bergamota, lavanda, patchouli",
+        "ocasiao": "Dia a dia, trabalho e encontros",
+        "link": "https://meli.la/1c3s2u1",
+        "img": open(f"{DIR}/glitch_b64.txt").read(),
+        "genero": "masculino",
+    },
+
+    {
+        "marca": "Lattafa",
+        "nome": "Fakhar Black",
+        "tipo": "Eau de Parfum · 100 ml",
+        "frase": "Fresco, aromático e amadeirado.",
+        "notas": "Maçã, bergamota, lavanda, fava tonka",
+        "ocasiao": "Dia a dia, trabalho e encontros",
+        "link": "https://meli.la/2c7NyWu",
+        "img": open(f"{DIR}/fakhar_b64.txt").read(),
+        "genero": "masculino",
+    },
+    {
+        "marca": "Granado",
+        "nome": "Fervo Intenso",
+        "tipo": "Parfum · 75 ml",
+        "frase": "Gourmand, quente e marcante.",
+        "notas": "Laranja, cachaça, cacau, sândalo",
+        "ocasiao": "Noite, festas e dias frios",
+        "link": "https://meli.la/2LWxidM",
+        "img": open(f"{DIR}/fervo_b64.txt").read(),
+        "genero": "compartilhavel",
+    },
+
+    {
+        "marca": "Bidaya Parfums",
+        "nome": "Maktub Gold",
+        "tipo": "Eau de Parfum · 100 ml",
+        "frase": "Cítrico, especiado e baunilhado.",
+        "notas": "Laranja, gengibre, pera, baunilha",
+        "ocasiao": "Dia a dia, trabalho e encontros",
+        "link": "https://meli.la/2f8VN3w",
+        "img": open(f"{DIR}/maktub_gold_b64.txt").read(),
+        "genero": "compartilhavel",
+    },
+    {
+        "marca": "Bidaya Parfums",
+        "nome": "S*x on the Rocks",
+        "tipo": "Eau de Parfum · 100 ml",
+        "frase": "Gelado na saída, quente e gourmand no fundo.",
+        "notas": "Limão, conhaque, caramelo, baunilha",
+        "ocasiao": "Noite, festas e encontros",
+        "link": "https://meli.la/1hDXs7x",
+        "img": open(f"{DIR}/sotr_b64.txt").read(),
+        "genero": "compartilhavel",
+    },
+    {
+        "marca": "Rasasi",
+        "nome": "Hawas For Him",
+        "tipo": "Eau de Parfum · 100 ml",
+        "frase": "Frutado, cítrico e aquático.",
+        "notas": "Maçã, bergamota, canela, âmbar cinza",
+        "ocasiao": "Dia a dia, calor e festas",
+        "link": "https://meli.la/2DqpWV2",
+        "img": open(f"{DIR}/hawas_b64.txt").read(),
+        "genero": "masculino",
+    },
+
+    {
+        "marca": "Emporio Armani",
+        "nome": "Stronger With You Powerfully",
+        "tipo": "Eau de Parfum · 100 ou 50 ml",
+        "frase": "Doce, defumado e intenso.",
+        "notas": "Tangerina, cereja, lavanda, castanha, baunilha",
+        "ocasiao": "Noite, encontros e dias frios",
+        "link": "https://meli.la/1iQozbG",
+        "links": [("100 ml", "https://meli.la/1iQozbG"), ("50 ml", "https://meli.la/2YrUdmV")],
+        "img": open(f"{DIR}/swyp_b64.txt").read(),
+        "genero": "masculino",
+    },
+    {
+        "marca": "Lab 8",
+        "nome": "Effervescent Summer",
+        "tipo": "Eau de Parfum · 100 ml",
+        "frase": "Cítrico, tropical e vibrante.",
+        "notas": "Manga, limão siciliano, gengibre, âmbar branco",
+        "ocasiao": "Dia a dia, calor e praia",
+        "link": "https://meli.la/14QDied",
+        "img": open(f"{DIR}/effsummer_b64.txt").read(),
+        "genero": "compartilhavel",
+    },
+]
+
+GENERO = {
+    "Asad Bourbon": "masculino",
+    "Liquid Brun": "masculino",
+    "Stronger With You": "masculino",
+    "Effervescent": "compartilhavel",
+    "Supremacy Collector's Edition": "compartilhavel",
+    "Elliur": "compartilhavel",
+    "Le Male Le Parfum": "masculino",
+    "Libre": "feminino",
+    "MYSLF": "masculino",
+    "Bossa": "compartilhavel",
+    "Maktub La Vie": "compartilhavel",
+    "Floratta Red Passion": "feminino",
+}
+ROTULO = {"masculino": "Masculino", "feminino": "Feminino", "compartilhavel": "Compartilhável"}
+
+DESIGNERS = [
+    "Y", "Libre", "Le Male Le Parfum", "Club Black", "Stronger With You Powerfully", "Armani Code", "Bad Boy Extreme", "1 Million Black", "1 Million", "Le Male Elixir", "Stronger With You", "Glitch",
+    "Acqua di Giò Profondo", "Acqua di Giò Profondo EDT", "Le Beau", "Scandal Pour Homme Absolu",
+    "MYSLF", "Good Girl", "Good Girl Jasmine Absolute", "Phantom", "Invictus Parfum", "Invictus Victory Absolu", "Invictus", "The Most Wanted", "Wanted", "Le Beau Le Parfum", "Vibrato",
+]
+ARABES = [
+    "Club de Nuit Intense Man", "Khamrah", "S*x on the Rocks", "Asad Bourbon", "Maktub Gold", "Fakhar Black", "Liquid Brun", "Hawas For Him", "Supremacy Collector's Edition",
+    "Maktub La Vie", "Yara", "Elliur", "Habibi King",
+]
+NACIONAIS = ["Floratta Red Passion", "Fervo Intenso", "Effervescent", "Effervescent Summer", "The Blend Bourbon", "Bossa", "Egeo Vanilla Ubesession"]
+TOP = []
+_d, _a = list(DESIGNERS), list(ARABES)
+while _d or _a:
+    TOP += _d[:2] + _a[:1]
+    _d, _a = _d[2:], _a[1:]
+TOP += NACIONAIS
+PRIMEIROS = ["Vibrato"]  # fixados no topo
+TOP = PRIMEIROS + [n for n in TOP if n not in PRIMEIROS]
+DESTAQUE = {
+    "Club Black": "+5 mil vendidos",
+    "Club de Nuit Intense Man": "+50 mil vendidos",
+    "Asad Bourbon": "Mais vendido",
+    "Yara": "+10 mil vendidos",
+    "Libre": "Mais vendido",
+    "Floratta Red Passion": "+10 mil vendidos",
+    "Supremacy Collector's Edition": "+10 mil vendidos",
+    "Maktub La Vie": "Mais vendido",
+    "Effervescent": "+10 mil vendidos",
+    "Elliur": "Mais vendido",
+}
+_rank = {n: i for i, n in enumerate(TOP)}
+PERFUMES = sorted(PERFUMES, key=lambda p: _rank.get(p["nome"], len(TOP)))
+
+VENDEDOR = {
+    "Effervescent Summer": ("Rota Perfumaria", ""),
+    "Stronger With You Powerfully": ("Armani Beauty", "oficial"),
+    "Maktub Gold": ("KLASSEY", "oficial"),
+    "S*x on the Rocks": ("KLASSEY", "oficial"),
+    "Hawas For Him": ("Rocha Importados", "oficial"),
+    "Fervo Intenso": ("Beleza na Web", "oficial"),
+    "Bad Boy Extreme": ("Glam Perfumes", "oficial"),
+    "Club Black": ("Sieno", "lider"),
+    "Glitch": ("KLASSEY", "oficial"),
+    "Asad Bourbon": ("KID'S LIFE", "oficial"),
+    "Liquid Brun": ("Lipx", "oficial"),
+    "Vibrato": ("KLASSEY", "oficial"),
+    "1 Million Black": ("Rabanne", "oficial"),
+    "1 Million": ("Rabanne", "oficial"),
+    "Acqua di Giò Profondo EDT": ("Armani Beauty", "oficial"),
+    "Good Girl Jasmine Absolute": ("Carolina Herrera", "oficial"),
+    "Khamrah": ("GRIFES & ESTILO", "oficial"),
+    "Stronger With You": ("Armani Beauty", "oficial"),
+    "Effervescent": ("LAB8", "oficial"),
+    "Supremacy Collector's Edition": ("leimportados2026", "lider"),
+    "Elliur": ("CALOOSTORE", ""),
+    "Le Male Le Parfum": ("Jean Paul Gaultier", "oficial"),
+    "Libre": ("Sieno", "lider"),
+    "MYSLF": ("Sieno", "lider"),
+    "Bossa": ("Granado", "oficial"),
+    "Maktub La Vie": ("SVBPRIME", "lider"),
+    "Floratta Red Passion": ("Tascila Presentes", "lider"),
+    "Yara": ("SEMIKE", "oficial"),
+    "Egeo Vanilla Ubesession": ("O Boticário", "oficial"),
+    "Le Beau": ("GRIFES & ESTILO", "oficial"),
+    "Phantom": ("Rabanne", "oficial"),
+    "The Blend Bourbon": ("O Boticário", "oficial"),
+    "Habibi King": ("DOR BLOCK", ""),
+    "Good Girl": ("Carolina Herrera", "oficial"),
+    "Le Male Elixir": ("Jean Paul Gaultier", "oficial"),
+    "Club de Nuit Intense Man": ("HIGGORMENEZES", "lider"),
+    "Armani Code": ("Armani Beauty", "oficial"),
+    "Acqua di Giò Profondo": ("Armani Beauty", "oficial"),
+    "Scandal Pour Homme Absolu": ("Jean Paul Gaultier", "oficial"),
+    "Le Beau Le Parfum": ("Jean Paul Gaultier", "oficial"),
+    "Y": ("Sieno", "lider"),
+    "The Most Wanted": ("Azzaro", "oficial"),
+    "Wanted": ("Azzaro", "oficial"),
+    "Invictus Parfum": ("Rabanne", "oficial"),
+    "Invictus": ("Rabanne", "oficial"),
+    "Invictus Victory Absolu": ("Beleza na Web", "oficial"),
+}
+SELO = {"oficial": "Loja oficial ✓", "lider": "MercadoLíder"}
+CONFIANCA = {
+    "Effervescent Summer": ["Nota 4,8 · +10 mil vendidos", "1º mais vendido da Lab 8", "NF-e verificada (nota fiscal)"],
+    "Hawas For Him": ["+50 mil vendas", "NF-e verificada (nota fiscal)"],
+    "Maktub Gold": ["Nota 4,9 · +1.000 vendidos", "NF-e verificada (nota fiscal)"],
+    "Fakhar Black": ["Nota 4,8 · +10 mil vendidos"],
+    "Fervo Intenso": ["Nota 4,9 · +1.000 vendidos"],
+    "Club Black": ["+500 mil vendas", "NF-e verificada (nota fiscal)", "Envio Full"],
+    "Glitch": ["Nota 4,9 · +100 vendidos"],
+    "Supremacy Collector's Edition": ["Nota 4,9 · +10 mil vendidos", "NF-e verificada (nota fiscal)", "Envio Full"],
+    "Elliur": ["Nota 4,8 · +5 mil vendidos", "NF-e verificada (nota fiscal)"],
+    "Libre": ["+500 mil vendas", "NF-e verificada (nota fiscal)", "Envio Full"],
+    "MYSLF": ["+500 mil vendas", "NF-e verificada (nota fiscal)", "Envio Full"],
+    "Maktub La Vie": ["Nota 4,9 · +5 mil vendidos", "NF-e verificada (nota fiscal)", "Envio Full"],
+    "Floratta Red Passion": ["Nota 4,9 · +10 mil vendidos", "NF-e verificada (nota fiscal)", "Envio Full"],
+    "Habibi King": ["Nota 4,8 · +1.000 vendidos"],
+    "Club de Nuit Intense Man": ["Nota 4,8 · +50 mil vendidos", "NF-e verificada (nota fiscal)", "Envio Full"],
+    "Y": ["+500 mil vendas", "NF-e verificada (nota fiscal)", "Envio Full"],
+}
+
+OFERTAS = {  # descontos conferidos entre 21 e 26/11
+    "The Most Wanted": 53, "Stronger With You": 47, "Invictus Parfum": 53, "Acqua di Giò Profondo": 40,
+    "Le Male Le Parfum": 37, "Invictus": 51, "Club de Nuit Intense Man": 24, "Effervescent": 21,
+    "Good Girl Jasmine Absolute": 24, "Le Beau": 28, "Wanted": 42, "Invictus Victory Absolu": 50, "1 Million": 39,
+    "Club Black": 64, "Liquid Brun": 41, "Le Male Elixir": 43, "Good Girl": 39, "Habibi King": 44,
+    "Bad Boy Extreme": 30, "Elliur": 35, "Phantom": 35, "MYSLF": 23, "Glitch": 19, "Vibrato": 15,
+    "Acqua di Giò Profondo EDT": 48, "Fervo Intenso": 31, "Maktub La Vie": 32,
+    "Le Beau Le Parfum": 20, "The Blend Bourbon": 15,
+    "Egeo Vanilla Ubesession": 15, "Fakhar Black": 13, "Maktub Gold": 34, "S*x on the Rocks": 33, "Stronger With You Powerfully": 46,
+    "Armani Code": 34,
+}
+OFERTAS_BF = OFERTAS  # Black Friday acabou: descontos guardados, fora do site
+OFERTAS = {  # descontos conferidos em 01/12 (só sem cupom/Pix, mínimo 20%)
+    "Effervescent Summer": 57, "Invictus Victory Absolu": 47, "Wanted": 43, "Le Male Elixir": 41,
+    "Stronger With You": 41, "Invictus Parfum": 40, "Le Male Le Parfum": 34, "1 Million": 33,
+    "S*x on the Rocks": 33, "Acqua di Giò Profondo": 33, "Armani Code": 32, "Good Girl": 31,
+    "Bad Boy Extreme": 30, "Acqua di Giò Profondo EDT": 30, "Maktub Gold": 29, "Le Beau": 28,
+    "Scandal Pour Homme Absolu": 27, "Invictus": 25, "Club de Nuit Intense Man": 24,
+    "Stronger With You Powerfully": 24, "Phantom": 24, "Le Beau Le Parfum": 24,
+    "Effervescent": 21, "Good Girl Jasmine Absolute": 20,
+}
+OCULTOS = {"Elliur", "Bossa", "Egeo Vanilla Ubesession"}  # anúncio pausado / link quebrado em 01/12
+PERFUMES = [p for p in PERFUMES if p["nome"] not in OCULTOS]
+BTN_OF = '<button type="button" id="f-ofertas" data-f="ofertas" aria-pressed="false">Ofertas</button>' if OFERTAS else ''
+INSPIRADO = {
+    "Club de Nuit Intense Man": ("Lembra o", "Aventus", "Creed"),
+    "Khamrah": ("Lembra o", "Angels’ Share", "Kilian"),
+    "Liquid Brun": ("Lembra o", "Althaïr", "Parfums de Marly"),
+    "Effervescent": ("Inspirado no", "Vibrato", "Sospiro"),
+    "Effervescent Summer": ("Inspirado no", "Vibrato + God of Fire", "Sospiro e da Stéphane Humbert Lucas"),
+    "Glitch": ("Inspirado no", "Absolu Aventus", "Creed"),
+    "Habibi King": ("Inspirado no", "Althaïr", "Parfums de Marly"),
+    "Maktub La Vie": ("Inspirado no", "God of Fire", "Stéphane Humbert Lucas"),
+    "Maktub Gold": ("Inspirado no", "Erba Gold", "Xerjoff"),
+    "S*x on the Rocks": ("Inspirado no", "Angels’ Share on the Rocks", "Kilian"),
+}
+
+LEMBRA = {
+    "Hawas For Him": ("Lembra o", "Invictus Aqua", "Rabanne"),
+    "Fakhar Black": ("Lembra o", "Y", "Yves Saint Laurent"),
+}
+
+cards = []
+for p in PERFUMES:
+    g = p.get("genero") or GENERO[p["nome"]]
+    hot = f'<span class="hot">🔥 {DESTAQUE[p["nome"]]}</span>' if p["nome"] in DESTAQUE else ""
+    off = OFERTAS.get(p["nome"])
+    if off:
+        hot = f'<span class="off">-{off}% OFF</span>' + hot
+    vhtml = ""
+    if p["nome"] in VENDEDOR:
+        vn, vt = VENDEDOR[p["nome"]]
+        vn = vn.replace("&", "&amp;")
+        selo = f' <span class="selo s-{vt}">{SELO[vt]}</span>' if vt else ""
+        vhtml = f'<p class="vend">Vendido por <b>{vn}</b>{selo}</p>'
+        if p["nome"] in CONFIANCA:
+            chips_ = "".join(f"<li>{c}</li>" for c in CONFIANCA[p["nome"]])
+            vhtml += f'<ul class="trust">{chips_}</ul>'
+    elif p["nome"] in CONFIANCA:
+        vhtml = '<ul class="trust">' + "".join(f"<li>{c}</li>" for c in CONFIANCA[p["nome"]]) + "</ul>"
+    if p.get("links"):
+        btns = '<div class="btns">' + "".join(
+            f'<a class="btn{" alt" if i else ""}" href="{u}" target="_blank" rel="noopener sponsored">Comprar {lb}</a>'
+            for i, (lb, u) in enumerate(p["links"])) + "</div>"
+    else:
+        btns = f'<a class="btn" href="{p["link"]}" target="_blank" rel="noopener sponsored">Ver preço e comprar</a>'
+    ins = INSPIRADO.get(p["nome"])
+    lem = ins or LEMBRA.get(p["nome"])
+    ihtml = f'<p class="insp">✦ {lem[0]} <b>{lem[1]}</b>, da {lem[2]}</p>' if lem else ""
+    arabe = 1 if p["nome"] in ARABES else 0
+    cards.append(f"""
+    <li class="card" data-genero="{g}" data-oferta="{off or 0}" data-arabe="{arabe}" data-nicho="{1 if ins else 0}">
+      <img class="thumb" src="data:image/jpeg;base64,{p['img']}" alt="Frasco do {p['nome']}" width="150" height="180">
+      <div class="info">
+        <div class="tags"><span class="genero g-{g}">{ROTULO[g]}</span>{hot}</div>
+        <p class="marca">{p['marca']} · {p['tipo']}</p>
+        <h2>{p['nome']}</h2>
+        {ihtml}
+        <p class="frase">{p['frase']}</p>
+        <dl>
+          <div><dt>Notas</dt><dd>{p['notas']}</dd></div>
+          <div><dt>Ideal para</dt><dd>{p['ocasiao']}</dd></div>
+        </dl>
+        {vhtml}
+        {btns}
+      </div>
+    </li>""")
+
+html = f"""<title>C&amp;B Parfums Links</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: uma coluna estreita como cartão de visita da marca; tema único creme e marrom (identidade da C&B) */
+:root {{
+  --bg: #EADFCF;
+  --card: #F3ECE2;
+  --ink: #4A2C20;
+  --sub: #8C6854;
+  --gold: #966A2E;
+  --gold-l: #D6B070;
+  --line: #CDBCA6;
+  --serif: "Lora", Georgia, "Times New Roman", serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}}
+body {{ background: var(--bg); color: var(--ink); font-family: var(--sans); }}
+.wrap {{
+  max-width: 520px; margin: 0 auto;
+  padding-block: 40px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px;
+}}
+header {{ text-align: center; display: grid; gap: 10px; justify-items: center; }}
+.logo {{
+  width: 104px; height: 104px; border-radius: 50%;
+  background: var(--ink); display: grid; place-items: center;
+  box-shadow: inset 0 0 0 4px var(--ink), inset 0 0 0 5px var(--gold-l);
+}}
+.logo span {{ font-family: var(--serif); color: var(--card); font-size: 36px; letter-spacing: 1px; }}
+.logo em {{ font-style: italic; color: var(--gold-l); font-size: 24px; }}
+h1 {{ font-family: var(--serif); font-weight: 500; font-size: 30px; margin: 4px 0 0; text-wrap: balance; }}
+.tag {{ margin: 0; color: var(--sub); font-size: 15px; }}
+.eyebrow {{
+  margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .22em;
+  text-transform: uppercase; color: var(--gold);
+  display: flex; align-items: center; gap: 12px;
+}}
+.eyebrow::after {{ content: ""; flex: 1; height: 1px; background: var(--line); }}
+ul {{ list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }}
+.card {{
+  background: var(--card); border-radius: 18px; padding: 16px;
+  display: grid; grid-template-columns: 112px 1fr; gap: 16px; align-items: center;
+}}
+.thumb {{ width: 112px; height: auto; border-radius: 12px; }}
+.info {{ min-width: 0; display: grid; gap: 6px; }}
+.marca {{ margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--sub); }}
+h2 {{ margin: 0; font-family: var(--serif); font-weight: 500; font-size: 24px; }}
+.frase {{ margin: 0; font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 15px; }}
+dl {{ margin: 4px 0 6px; display: grid; gap: 4px; font-size: 13px; }}
+dl div {{ display: flex; gap: 6px; flex-wrap: wrap; }}
+dt {{ font-weight: 600; color: var(--sub); }}
+dd {{ margin: 0; }}
+.btn {{
+  justify-self: start; text-decoration: none;
+  background: var(--ink); color: var(--card);
+  font-weight: 600; font-size: 14px;
+  padding: 11px 18px; border-radius: 999px;
+  transition: background .15s;
+}}
+.btn:hover {{ background: var(--gold); }}
+.btns {{ display: flex; flex-wrap: wrap; gap: 8px; }}
+.btn.alt {{ background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }}
+.btn.alt:hover {{ background: var(--gold); color: var(--card); box-shadow: none; }}
+.btn:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 3px; }}
+.genero {{
+  justify-self: start; font-size: 11px; font-weight: 600; letter-spacing: .06em;
+  padding: 4px 10px; border-radius: 999px;
+}}
+.g-masculino {{ background: var(--ink); color: var(--card); }}
+.g-feminino {{ background: var(--gold-l); color: var(--ink); }}
+.g-compartilhavel {{ background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }}
+.filtros {{ display: flex; flex-wrap: wrap; gap: 8px; }}
+.filtros button {{
+  font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  padding: 8px 14px; border-radius: 999px; border: 0;
+  background: var(--card); color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line);
+}}
+.filtros button[aria-pressed="true"] {{ background: var(--ink); color: var(--card); box-shadow: none; }}
+.filtros button:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 2px; }}
+.vazio {{ margin: 0; text-align: center; color: var(--sub); font-size: 14px; }}
+.vend {{ margin: 0 0 4px; font-size: 12px; color: var(--sub); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }}
+.vend b {{ color: var(--ink); font-weight: 600; }}
+.selo {{ font-size: 10px; font-weight: 600; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; }}
+.s-oficial {{ background: var(--ink); color: var(--card); }}
+.s-lider {{ box-shadow: inset 0 0 0 1px var(--gold); color: var(--gold); }}
+.trust {{ list-style: none; margin: 0 0 6px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }}
+.trust li {{ font-size: 10.5px; padding: 2px 8px; border-radius: 999px; background: var(--bg); color: var(--ink); }}
+.trust li::before {{ content: "✓ "; color: var(--gold); font-weight: 700; }}
+.garantia {{ background: var(--card); border-radius: 18px; padding: 16px 18px; display: grid; gap: 6px; }}
+.garantia h3 {{ margin: 0; font-family: var(--serif); font-weight: 500; font-size: 19px; }}
+.garantia ul {{ margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13px; color: var(--ink); line-height: 1.45; }}
+.tags {{ display: flex; flex-wrap: wrap; gap: 6px; }}
+.off {{ font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #F0C04E; color: #341E15; }}
+.insp {{ margin: 0; font-size: 13px; color: var(--gold); }}
+.insp b {{ font-weight: 600; }}
+.nota-of {{ margin: 0; font-size: 12px; color: var(--sub); }}
+.hot {{ font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--gold); color: var(--card); }}
+.wpp {{ display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; padding: 12px 20px; border-radius: 999px; background: var(--ink); color: var(--card); font: 600 15px/1.2 inherit; text-decoration: none; }}
+.wpp:hover {{ background: var(--gold); }}
+.aviso {{ margin: 0; text-align: center; font-size: 12px; color: var(--sub); line-height: 1.5; }}
+@media (max-width: 380px) {{
+  .card {{ grid-template-columns: 1fr; justify-items: center; text-align: center; }}
+  .btn, .genero {{ justify-self: center; }}
+  dl div, .vend, .trust, .tags, .btns {{ justify-content: center; }}
+}}
+@media (prefers-reduced-motion: reduce) {{ .btn {{ transition: none; }} }}
+</style>
+
+<main class="wrap">
+  <header>
+    <div class="logo" aria-hidden="true"><span>C<em>&amp;</em>B</span></div>
+    <h1>C&amp;B Parfums</h1>
+    <p class="tag">Perfumes originais com desconto, de lojas confiáveis do Mercado Livre.</p>
+    <a class="wpp" href="https://whatsapp.com/channel/0029Vb9XDcrLY6d2NzUaLu0r" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.2-.4-.3z"/></svg>
+      <span>Receba as ofertas no WhatsApp</span>
+    </a>
+  </header>
+
+  <section style="display:grid;gap:16px">
+    <p class="eyebrow">Perfumes</p>
+    <div class="filtros" role="group" aria-label="Filtrar perfumes">
+      <button type="button" id="f-todos" data-f="todos" aria-pressed="true">Todos</button>
+      {BTN_OF}
+      <button type="button" id="f-masculino" data-f="masculino" aria-pressed="false">Masculino</button>
+      <button type="button" id="f-feminino" data-f="feminino" aria-pressed="false">Feminino</button>
+      <button type="button" id="f-compartilhavel" data-f="compartilhavel" aria-pressed="false">Compartilhável</button>
+      <button type="button" id="f-arabes" data-f="arabes" aria-pressed="false">Árabes</button>
+      <button type="button" id="f-nicho" data-f="nicho" aria-pressed="false">Inspirados em nicho</button>
+    </div>
+    <p class="nota-of" id="nota-of" hidden>Descontos conferidos em 01/12 no Mercado Livre. Podem mudar a qualquer momento.</p>
+    <ul id="lista">{''.join(cards)}
+    </ul>
+    <p class="vazio" id="vazio" hidden>Nenhum perfume nessa categoria ainda.</p>
+  </section>
+  <script>
+  (function () {{
+    var botoes = document.querySelectorAll(".filtros button");
+    var cards = document.querySelectorAll("#lista .card");
+    var vazio = document.getElementById("vazio");
+    var lista = document.getElementById("lista");
+    var ordem = Array.prototype.slice.call(cards);
+    var notaOf = document.getElementById("nota-of");
+    botoes.forEach(function (b) {{
+      b.addEventListener("click", function () {{
+        var f = b.getAttribute("data-f");
+        botoes.forEach(function (x) {{ x.setAttribute("aria-pressed", x === b ? "true" : "false"); }});
+        var n = 0;
+        cards.forEach(function (c) {{
+          var ok;
+          if (f === "todos") ok = true;
+          else if (f === "ofertas") ok = c.getAttribute("data-oferta") !== "0";
+          else if (f === "arabes") ok = c.getAttribute("data-arabe") === "1";
+          else if (f === "nicho") ok = c.getAttribute("data-nicho") === "1";
+          else ok = c.getAttribute("data-genero") === f;
+          c.hidden = !ok;
+          if (ok) n++;
+        }});
+        vazio.hidden = n > 0;
+        notaOf.hidden = f !== "ofertas";
+        if (f === "ofertas") {{
+          Array.prototype.slice.call(cards)
+            .sort(function (a, b) {{ return b.getAttribute("data-oferta") - a.getAttribute("data-oferta"); }})
+            .forEach(function (c) {{ lista.appendChild(c); }});
+        }} else {{
+          ordem.forEach(function (c) {{ lista.appendChild(c); }});
+        }}
+      }});
+    }});
+    var h = location.hash.replace("#", "");
+    var alvo = h ? document.querySelector('.filtros button[data-f="' + h + '"]') : null;
+    if (alvo) {{
+      alvo.click();
+      document.querySelector(".filtros").scrollIntoView();
+    }} else if (Date.now() < Date.UTC(2026, 10, 30, 3)) {{
+      var bo = document.getElementById("f-ofertas"); if (bo) bo.click();
+    }}
+  }})();
+  </script>
+
+  <section class="garantia">
+    <h3>Compra segura</h3>
+    <ul>
+      <li>Todos os links levam para o <b>Mercado Livre</b>: você paga lá, não aqui.</li>
+      <li>Pela <b>Compra Garantida</b> do Mercado Livre, se o produto não chegar ou vier diferente do anúncio, você pode pedir o dinheiro de volta.</li>
+      <li>Escolhemos lojas oficiais ou vendedores com boa reputação e nota fiscal.</li>
+      <li>Ao receber, confira se o código de lote da caixa é igual ao do frasco.</li>
+    </ul>
+  </section>
+
+  <p class="aviso">Links de afiliado: podemos ganhar uma comissão nas compras feitas por eles, sem custo extra para você.</p>
+</main>
+"""
+open(f"{DIR}/cb_links.html", "w").write(html)
+print("ok")
