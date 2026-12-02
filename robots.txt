@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /novo/
+Disallow: /_ferramentas/
+
+Sitemap: https://cbparfumss.com.br/sitemap.xml
