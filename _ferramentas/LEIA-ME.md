@@ -27,3 +27,10 @@ Pasta com underline: o GitHub Pages não publica. É a fonte do site cbparfumss.
 - Família olfativa e intensidade são derivadas das notas e da concentração (`familias()`, `PRINCIPAL`, `intensidade()` em gerar.py). Nunca inventar fixação, projeção, avaliações ou depoimentos.
 - Google Analytics 4: preencha `GA_ID` em gerar.py. O site já envia o evento `clique_oferta` em cada clique de oferta e `quiz_concluido` no teste.
 - Backup do site antigo: branch `backup-site-antigo` (commit 5efc3f7).
+
+## Conversão e medição (02/12/2026)
+- Clube de Ofertas VIP (WhatsApp): CTAs na home, listas, páginas de perfume, comparações, teste e barra fixa no celular. Todo link tem `data-wpp="<origem>"`.
+- Eventos GA4 (só com consentimento de cookies, LGPD): `clique_oferta` (perfume, tamanho, loja, preco, origem, navegador_app), `entrada_clube_vip` (origem, pagina), `quiz_concluido`, `filtro_usado`. Dimensões personalizadas criadas no GA4: Perfume, Loja, Origem do clique. Marcar `clique_oferta` e `entrada_clube_vip` como eventos principais quando aparecerem no GA4.
+- Páginas novas: perfumes-ate-200/300/500, comparar/ (pares em `PARES` no gerar.py).
+- Links para a bio (origem do tráfego no GA4): https://cbparfumss.com.br/?utm_source=instagram&utm_medium=bio e https://cbparfumss.com.br/?utm_source=tiktok&utm_medium=bio
+- Backups: branches `backup-site-antigo` e `backup-site-premium-v1`.
