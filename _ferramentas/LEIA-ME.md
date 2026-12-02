@@ -26,4 +26,4 @@ Pasta com underline: o GitHub Pages não publica. É a fonte do site cbparfumss.
 - Regras: só é "oferta" o desconto de 20% ou mais sem cupom/Pix; preço com cupom aparece à parte; link pausado/quebrado some do site.
 - Família olfativa e intensidade são derivadas das notas e da concentração (`familias()`, `PRINCIPAL`, `intensidade()` em gerar.py). Nunca inventar fixação, projeção, avaliações ou depoimentos.
 - Google Analytics 4: preencha `GA_ID` em gerar.py. O site já envia o evento `clique_oferta` em cada clique de oferta e `quiz_concluido` no teste.
-- Backup do site antigo: tag git `site-antigo-2026-12-01`.
+- Backup do site antigo: branch `backup-site-antigo` (commit 5efc3f7).
