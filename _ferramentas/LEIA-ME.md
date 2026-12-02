@@ -2,17 +2,28 @@
 
 Pasta com underline: o GitHub Pages não publica. É a fonte do site cbparfumss.com.br.
 
-- `site/build.py` — dados de todos os perfumes (links, vendedores, OFERTAS, OCULTOS, INSPIRADO...) e o HTML.
-- `atualizar_site.py` — roda o build e grava `index.html` na raiz do repositório.
+- `site/build.py` — dados de todos os perfumes (links, vendedores, OFERTAS, OCULTOS, INSPIRADO, LEMBRA...) e o HTML do site antigo.
+- `site/precos.json` — preço de cada link na última conferência (de, por, parcelas, vendedor, observações, data).
+- `site/historico.json` — todas as conferências, para o histórico de preços.
+- `registrar_precos.py` — lê os textos extraídos do Mercado Livre e atualiza precos.json e historico.json.
+- `novo_site/gerar.py` — site novo (premium): home, catálogo, ofertas, categorias, seleções, página de cada perfume, teste "Descubra seu perfume", sobre, privacidade, termos, sitemap. `--previa` publica em /novo/.
+- `atualizar_site.py` — publica o que estiver valendo: se existir `novo_site/NO_AR`, gera o site novo na raiz; senão gera o site antigo e atualiza a prévia /novo/.
 - `listar_links.py` — gera `links.json` com todos os links de compra ([nome, tamanho, url]).
 - `canal.py` + `canal_base.py` — imagens de oferta 1080x1080 para o canal do WhatsApp.
 
-## Conferência de preços (como foi feita em 01/12/2026)
+## Conferência de preços
 1. `python3 _ferramentas/listar_links.py`
 2. No navegador embutido, para cada url: navegar e rodar este JS (o meli.la abre o perfil social do afiliado com o produto em destaque):
    `(()=>{const t=document.querySelector('main')?.innerText||'';const a=t.indexOf('Seguir');const b=t.indexOf('Ir para produto');return t.slice(a+6,b).replace(/\s+/g,' ').replace(/Classifica.*$/,'').trim()})()`
-   Saída típica: "Nome do produto Por VENDEDOR R$ de R$ por NN% OFF ...". "Anúncio pausado" = fora de estoque. Se abrir a página /lists em vez do produto, o link está quebrado.
-3. Regras de OFERTAS: só desconto que vale sem cupom e sem Pix, mínimo 20%; o número por perfume é o maior desconto entre os tamanhos.
-4. Perfume pausado ou com link quebrado vai para `OCULTOS`; se voltou, sai de `OCULTOS`.
-5. Atualizar a data da nota "Descontos conferidos em DD/MM" no build.py.
-6. `python3 _ferramentas/atualizar_site.py`, commit e push na branch main.
+   Se a página abrir em /lists (lista do afiliado) em vez do produto, o link está quebrado: salve o texto mesmo assim.
+3. Salve os textos num JSON `{url: texto}` (ex.: /tmp/brutos.json) e rode
+   `python3 _ferramentas/registrar_precos.py /tmp/brutos.json AAAA-MM-DDTHH:MM` (data e hora de Brasília da conferência).
+   Ele mostra os links com problema e os maiores descontos.
+4. Em `site/build.py`: refaça OFERTAS (só desconto sem cupom e sem Pix, mínimo 20%, maior desconto entre os tamanhos; use a saída do passo 3), atualize OCULTOS (anúncio pausado ou link quebrado entra; o que voltou sai) e a data da nota "Descontos conferidos em DD/MM". O site novo calcula as ofertas sozinho a partir de precos.json.
+5. `python3 _ferramentas/atualizar_site.py`, confira, faça commit e push na branch main.
+
+## Site novo
+- Regras: só é "oferta" o desconto de 20% ou mais sem cupom/Pix; preço com cupom aparece à parte; link pausado/quebrado some do site.
+- Família olfativa e intensidade são derivadas das notas e da concentração (`familias()`, `PRINCIPAL`, `intensidade()` em gerar.py). Nunca inventar fixação, projeção, avaliações ou depoimentos.
+- Google Analytics 4: preencha `GA_ID` em gerar.py. O site já envia o evento `clique_oferta` em cada clique de oferta e `quiz_concluido` no teste.
+- Backup do site antigo: tag git `site-antigo-2026-12-01`.

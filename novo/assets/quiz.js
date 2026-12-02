@@ -1,0 +1,142 @@
+/* Descubra seu perfume ideal — recomendação feita no navegador, com os dados do site. */
+(function () {
+  "use strict";
+  var root = document.getElementById("quiz");
+  if (!root) return;
+  var P = JSON.parse(document.getElementById("quiz-dados").textContent);
+  var FAM = JSON.parse(document.getElementById("quiz-familias").textContent);
+  var REFS = JSON.parse(document.getElementById("quiz-refs").textContent);
+
+  var steps = [
+    { k: "genero", t: "Para quem é o perfume?", d: "Os compartilháveis (unissex) entram nas duas opções.", two: true, opts: [
+      ["masculino", "Masculino", ""], ["feminino", "Feminino", ""], ["todos", "Tanto faz", "Mostro todos os estilos"]] },
+    { k: "familias", multi: 3, t: "Que tipo de cheiro te atrai?", d: "Escolha até três.", two: true,
+      opts: FAM.map(function (f) { return [f[0], f[1], f[2]]; }) },
+    { k: "ocasiao", t: "Quando você vai usar mais?", d: "", two: true, opts: [
+      ["dia", "Dia a dia e trabalho", "Agradável de perto, sem exagero"], ["encontros", "Encontros e noite", "Para marcar presença"],
+      ["festas", "Festas e eventos", "Ocasiões especiais"], ["calor", "Calor, praia e academia", "Frescor acima de tudo"]] },
+    { k: "clima", t: "Em que clima?", d: "", two: true, opts: [
+      ["verao", "Calor", ""], ["inverno", "Frio", ""], ["ano", "O ano todo", ""]] },
+    { k: "intensidade", t: "Que intensidade você prefere?", d: "Estimada pela concentração do perfume (Eau de Toilette, Eau de Parfum, Parfum).", opts: [
+      ["leve", "Leve e discreto", "Eau de Toilette e similares"], ["media", "Equilibrado", "Eau de Parfum"], ["forte", "Marcante", "Parfum, Intense, Elixir, Extrait"]] },
+    { k: "orcamento", t: "Quanto quer investir?", d: "Pelo menor preço que conferimos no Mercado Livre.", two: true, opts: [
+      ["0-300", "Até R$ 300", ""], ["300-500", "R$ 300 a R$ 500", ""], ["500-800", "R$ 500 a R$ 800", ""], ["0-99999", "Sem limite", ""]] },
+    { k: "refs", multi: 4, optional: true, t: "Já usa ou gosta de algum destes?", d: "Opcional. Ajuda a achar perfumes parecidos.", two: true,
+      opts: REFS.map(function (r) { return [r[0], r[1], r[2]]; }) }
+  ];
+  var ans = {}, i = 0, primeira = true;
+  var bar = root.querySelector(".q-progress i"), box = root.querySelector("#q-box");
+
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+  function render() {
+    bar.style.width = (i / steps.length * 100) + "%";
+    box.innerHTML = "";
+    if (i >= steps.length) return result();
+    var s = steps[i], wrap = el("div", "q-step");
+    wrap.appendChild(el("p", "eyebrow", "Pergunta " + (i + 1) + " de " + steps.length));
+    var h = el("h2", null, s.t); h.tabIndex = -1; wrap.appendChild(h);
+    if (s.d) wrap.appendChild(el("p", "lead", s.d));
+    var opts = el("div", "q-opts" + (s.two ? " two" : ""));
+    var cur = ans[s.k] || (s.multi ? [] : "");
+    s.opts.forEach(function (o) {
+      var b = el("button", "q-opt"); b.type = "button";
+      b.appendChild(el("strong", null, o[1])); if (o[2]) b.appendChild(el("span", null, o[2]));
+      var on = s.multi ? cur.indexOf(o[0]) > -1 : cur === o[0];
+      b.setAttribute("aria-pressed", String(on));
+      b.addEventListener("click", function () {
+        if (s.multi) {
+          var a = ans[s.k] || [], j = a.indexOf(o[0]);
+          if (j > -1) a.splice(j, 1); else if (a.length < s.multi) a.push(o[0]);
+          ans[s.k] = a; render();
+        } else { ans[s.k] = o[0]; i++; render(); }
+      });
+      opts.appendChild(b);
+    });
+    wrap.appendChild(opts);
+    var nav = el("div", "q-nav");
+    var back = el("button", "btn btn-ghost", "Voltar"); back.type = "button"; back.disabled = i === 0;
+    back.addEventListener("click", function () { i = Math.max(0, i - 1); render(); });
+    nav.appendChild(back);
+    if (s.multi) {
+      var n = (ans[s.k] || []).length;
+      var go = el("button", "btn btn-ink", n || s.optional ? (n ? "Continuar" : "Pular") : "Escolha ao menos um");
+      go.type = "button"; go.disabled = !n && !s.optional;
+      go.addEventListener("click", function () { i++; render(); });
+      nav.appendChild(go);
+    }
+    wrap.appendChild(nav);
+    box.appendChild(wrap);
+    if (!primeira) {
+      h.focus({ preventScroll: true });
+      root.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+    primeira = false;
+  }
+
+  function brl(v) { return "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+
+  function score(p) {
+    var s = 0, why = [];
+    var g = ans.genero;
+    if (g && g !== "todos" && p.genero !== g && p.genero !== "compartilhavel") return null;
+    var r = (ans.orcamento || "0-99999").split("-"), lo = +r[0], hi = +r[1];
+    if (p.preco && (p.preco > hi)) return null;
+    if (p.preco && p.preco >= lo) { s += 1; if (hi < 99999) why.push("Cabe no orçamento: " + brl(p.preco) + " no Mercado Livre"); }
+    if (!p.preco && hi < 99999) s -= 2;
+    var fm = (ans.familias || []).filter(function (f) { return p.familias.indexOf(f) > -1; });
+    if (fm.length) {
+      s += 3 * fm.length + (fm.indexOf(p.familias[0]) > -1 ? 1 : 0);
+      why.push("Família " + fm.map(function (f) { return FAM.filter(function (x) { return x[0] === f; })[0][1].toLowerCase(); }).join(" e ") + ": " + p.notas.toLowerCase());
+    }
+    if (ans.ocasiao && p.ocasioes.indexOf(ans.ocasiao) > -1) { s += 2; why.push("Indicado para " + p.ocasiaoTxt.toLowerCase()); }
+    if (ans.clima) {
+      if (ans.clima === "ano" || p.estacoes.indexOf(ans.clima) > -1) s += 1.5;
+      else if (p.estacoes.length === 1 && p.estacoes[0] !== ans.clima) s -= 1.5;
+    }
+    if (ans.intensidade) {
+      if (p.intensidade === ans.intensidade) { s += 1.5; why.push("Intensidade " + { leve: "leve", media: "equilibrada", forte: "marcante" }[p.intensidade] + " (" + p.tipo + ")"); }
+      else if (Math.abs(["leve", "media", "forte"].indexOf(p.intensidade) - ["leve", "media", "forte"].indexOf(ans.intensidade)) === 2) s -= 1;
+    }
+    var rf = (ans.refs || []).filter(function (x) { return p.refs.indexOf(x) > -1; });
+    if (rf.length) { s += 5; why.push(p.lembra || "Parecido com o que você já gosta"); }
+    if (p.pct >= 20) { s += .5; why.push(p.pct + "% OFF na última conferência"); }
+    return { p: p, s: s, why: why.slice(0, 4) };
+  }
+
+  function result() {
+    bar.style.width = "100%";
+    var list = P.map(score).filter(Boolean).sort(function (a, b) { return b.s - a.s; });
+    var wrap = el("div", "q-step");
+    wrap.appendChild(el("p", "eyebrow", "Sua seleção"));
+    var h = el("h2", null, list.length ? "Perfumes que combinam com você" : "Nenhum perfume com esse filtro"); h.tabIndex = -1; wrap.appendChild(h);
+    wrap.appendChild(el("p", "lead", list.length ? "Ordenados pelo que mais combina com as suas respostas. Os preços são da última conferência e podem mudar." :
+      "Tente aumentar o orçamento ou escolher outra opção para quem é o perfume."));
+    var grid = el("div", "grid"); grid.style.marginTop = "22px";
+    list.slice(0, 6).forEach(function (r) {
+      var p = r.p, c = el("article", "card");
+      var a = el("a", "card-img"); a.href = p.url;
+      var img = el("img"); img.src = p.img; img.alt = "Frasco do " + p.nome; img.width = 300; img.height = 360; img.loading = "lazy";
+      a.appendChild(img); c.appendChild(a);
+      var b = el("div", "card-body");
+      b.appendChild(el("p", "card-brand", p.marca));
+      var n = el("h3", "card-name"); var na = el("a", null, p.nome); na.href = p.url; n.appendChild(na); b.appendChild(n);
+      if (p.preco) b.appendChild(el("p", "card-meta", "A partir de " + brl(p.preco)));
+      var ul = el("ul", "reason"); r.why.forEach(function (w) { ul.appendChild(el("li", null, w)); }); b.appendChild(ul);
+      var go = el("a", "btn btn-ink", "Ver detalhes"); go.href = p.url; b.appendChild(go);
+      c.appendChild(b); grid.appendChild(c);
+    });
+    wrap.appendChild(grid);
+    var nav = el("div", "q-nav");
+    var again = el("button", "btn btn-ghost", "Refazer"); again.type = "button";
+    again.addEventListener("click", function () { ans = {}; i = 0; render(); });
+    nav.appendChild(again);
+    var all = el("a", "btn btn-ink", "Ver todos os perfumes"); all.href = root.dataset.catalogo; nav.appendChild(all);
+    wrap.appendChild(nav);
+    box.appendChild(wrap);
+    h.focus({ preventScroll: true });
+    root.scrollIntoView({ block: "start", behavior: "smooth" });
+    if (typeof window.gtag === "function") window.gtag("event", "quiz_concluido", { genero: ans.genero || "", orcamento: ans.orcamento || "" });
+  }
+  render();
+})();

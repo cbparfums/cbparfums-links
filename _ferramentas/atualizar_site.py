@@ -1,7 +1,18 @@
-"""Gera o site a partir de site/build.py e grava ../index.html (o que o GitHub Pages publica).
-Uso: python3 _ferramentas/atualizar_site.py"""
-import os, runpy
+"""Atualiza o site publicado.
+
+- Se existir _ferramentas/novo_site/NO_AR: o site novo está no ar -> roda novo_site/gerar.py (raiz).
+- Senão: gera o site antigo (site/build.py -> index.html) e, se a prévia /novo/ existir, atualiza a prévia.
+Uso: python3 _ferramentas/atualizar_site.py
+"""
+import os, runpy, subprocess, sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(AQUI)
+GERAR = os.path.join(AQUI, "novo_site", "gerar.py")
+
+if os.path.exists(os.path.join(AQUI, "novo_site", "NO_AR")):
+    subprocess.run([sys.executable, GERAR], check=True)
+    sys.exit(0)
+
 runpy.run_path(os.path.join(AQUI, "site", "build.py"))
 b = open(os.path.join(AQUI, "site", "cb_links.html")).read()
 pre = """<!doctype html>
@@ -14,6 +25,8 @@ pre = """<!doctype html>
 assert b.count("</style>") == 1
 i = b.index("</style>\n") + len("</style>\n")
 out = pre + b[:i] + "</head>\n<body>\n" + b[i:].rstrip("\n") + "\n</body>\n</html>\n"
-open(os.path.join(AQUI, "..", "index.html"), "w").write(out)
+open(os.path.join(REPO, "index.html"), "w").write(out)
 os.remove(os.path.join(AQUI, "site", "cb_links.html"))
-print("index.html atualizado")
+print("index.html (site atual) atualizado")
+if os.path.isdir(os.path.join(REPO, "novo")):
+    subprocess.run([sys.executable, GERAR, "--previa"], check=True)
