@@ -133,12 +133,6 @@
     nav.appendChild(again);
     var all = el("a", "btn btn-ink", "Ver todos os perfumes"); all.href = root.dataset.catalogo; nav.appendChild(all);
     wrap.appendChild(nav);
-    var vip = el("div", "vip-box");
-    var vt = el("div"); vt.appendChild(el("strong", null, "Quer saber quando um desses entrar em promoção?"));
-    vt.appendChild(el("p", null, "Entre no Clube de Ofertas VIP no WhatsApp. É grátis e ninguém vê o seu número."));
-    vip.appendChild(vt);
-    var va = el("a", "btn btn-gold", "Entrar no Clube VIP"); va.href = root.dataset.wpp; va.target = "_blank"; va.rel = "noopener"; va.setAttribute("data-wpp", "quiz");
-    vip.appendChild(va); wrap.appendChild(vip);
     box.appendChild(wrap);
     h.focus({ preventScroll: true });
     root.scrollIntoView({ block: "start", behavior: "smooth" });

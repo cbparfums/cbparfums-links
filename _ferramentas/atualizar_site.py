@@ -9,8 +9,12 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(AQUI)
 GERAR = os.path.join(AQUI, "novo_site", "gerar.py")
 
+GERAR_V2 = os.path.join(AQUI, "novo_site_v2", "gerar.py")  # versão aguardando aprovação (prévia em /novo/)
+
 if os.path.exists(os.path.join(AQUI, "novo_site", "NO_AR")):
     subprocess.run([sys.executable, GERAR], check=True)
+    if os.path.exists(GERAR_V2):
+        subprocess.run([sys.executable, GERAR_V2, "--previa"], check=True)
     sys.exit(0)
 
 runpy.run_path(os.path.join(AQUI, "site", "build.py"))
