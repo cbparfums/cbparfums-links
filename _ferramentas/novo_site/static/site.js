@@ -69,11 +69,76 @@
     if (d && hoje - d > 7 * 864e5) el.classList.add("stale");
   });
 
+  /* Consentimento (LGPD): o Google Analytics só carrega depois do "Aceitar" */
+  var CK = "cb_cookies";
+  function lerCk() { try { return localStorage.getItem(CK); } catch (e) { return null; } }
+  function gravarCk(v) { try { localStorage.setItem(CK, v); } catch (e) {} }
+  function carregarGA() {
+    if (!window.CB_GA || window.gtag) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", window.CB_GA);
+    var s = document.createElement("script");
+    s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + window.CB_GA;
+    document.head.appendChild(s);
+  }
+  function avisoCookies() {
+    if (!window.CB_GA || $("#ck")) return;
+    var d = document.createElement("div");
+    d.id = "ck"; d.className = "ck"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Aviso de cookies");
+    d.innerHTML = '<p>Usamos cookies de análise (Google Analytics) para saber quais ofertas e páginas ajudam mais. Só ativamos se você aceitar. <a href="' + (window.CB_BASE || "/") + 'privacidade/">Saiba mais</a></p>' +
+      '<div><button class="btn btn-ghost" type="button" data-ck="nao">Recusar</button><button class="btn btn-gold" type="button" data-ck="sim">Aceitar</button></div>';
+    document.body.appendChild(d);
+    d.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-ck]"); if (!b) return;
+      gravarCk(b.dataset.ck); d.remove();
+      if (b.dataset.ck === "sim") carregarGA();
+    });
+  }
+  if (lerCk() === "sim") carregarGA(); else if (lerCk() !== "nao") avisoCookies();
+  $$("[data-cookies]").forEach(function (b) { b.addEventListener("click", function () { try { localStorage.removeItem(CK); } catch (e) {} avisoCookies(); }); });
+  function evento(nome, dados) { if (typeof window.gtag === "function") window.gtag("event", nome, dados || {}); }
+
+  /* Clube VIP: cliques de entrada (por origem) */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[data-wpp]");
+    if (a) evento("entrada_clube_vip", { origem: a.dataset.wpp, pagina: location.pathname });
+  });
+  var bar = $("#vip-bar");
+  if (bar) {
+    var fechado = false; try { fechado = sessionStorage.getItem("cb_vip_fechado") === "1"; } catch (e) {}
+    var mostrar = function () {
+      if (fechado || window.innerWidth >= 980) return;
+      if (window.scrollY > 500) { bar.hidden = false; document.body.classList.add("com-barra"); }
+    };
+    window.addEventListener("scroll", mostrar, { passive: true });
+    $("#vip-fechar").addEventListener("click", function () {
+      bar.hidden = true; fechado = true; document.body.classList.remove("com-barra");
+      try { sessionStorage.setItem("cb_vip_fechado", "1"); } catch (e) {}
+    });
+  }
+
+  /* Navegador interno do Instagram/TikTok: dica para comprar já logado */
+  var ua = navigator.userAgent || "";
+  var app = /Instagram/i.test(ua) ? "Instagram" : /musical_ly|Bytedance|TikTok/i.test(ua) ? "TikTok" : "";
+  if (app) {
+    document.documentElement.classList.add("in-app");
+    var dica = false; try { dica = sessionStorage.getItem("cb_dica") === "1"; } catch (e) {}
+    if (!dica) {
+      var t = document.createElement("div");
+      t.className = "inapp"; t.setAttribute("role", "note");
+      t.innerHTML = "<p><b>Dica:</b> para comprar já logado no Mercado Livre, toque em <b>⋯</b> no canto da tela e escolha <b>Abrir no navegador</b>.</p><button type=\"button\" aria-label=\"Fechar dica\">×</button>";
+      var main = $("#conteudo"); if (main) main.insertBefore(t, main.firstChild);
+      t.querySelector("button").addEventListener("click", function () { t.remove(); try { sessionStorage.setItem("cb_dica", "1"); } catch (e) {} });
+    }
+  }
+
   /* Cliques em ofertas: evento para o Google Analytics 4, se ele estiver ativo */
   document.addEventListener("click", function (e) {
     var a = e.target.closest("a[data-oferta]");
     if (!a || typeof window.gtag !== "function") return;
-    window.gtag("event", "clique_oferta", {
+    window.gtag("event", "clique_oferta", { navegador_app: app || "nao",
       perfume: a.dataset.perfume || "", tamanho: a.dataset.tamanho || "",
       loja: a.dataset.loja || "", preco: Number(a.dataset.preco || 0), origem: a.dataset.origem || ""
     });
@@ -83,7 +148,7 @@
   var cat = $("#catalogo");
   if (!cat) return;
   var cards = $$(".card", cat);
-  var st = { genero: "todos", cat: "", familia: "", preco: "", ordem: cat.dataset.ordem || "destaque", q: "", fav: false, desc: "" };
+  var st = { genero: "todos", cat: "", familia: "", preco: "", marca: "", ocasiao: "", ordem: cat.dataset.ordem || "destaque", q: "", fav: false, desc: "" };
   var qs = new URLSearchParams(location.search);
   Object.keys(st).forEach(function (k) { if (qs.has(k)) st[k] = k === "fav" ? qs.get(k) === "1" : qs.get(k); });
   if (cat.dataset.preset) { var p = JSON.parse(cat.dataset.preset); Object.keys(p).forEach(function (k) { if (!qs.has(k)) st[k] = p[k]; }); }
@@ -101,6 +166,8 @@
         if (!preco || preco < lo || preco > hi) ok = false;
       }
       if (ok && st.desc && pct < Number(st.desc)) ok = false;
+      if (ok && st.marca && d.marca !== st.marca) ok = false;
+      if (ok && st.ocasiao && (" " + d.ocasioes + " ").indexOf(" " + st.ocasiao + " ") < 0) ok = false;
       if (ok && st.fav && favs.indexOf(d.slug) < 0) ok = false;
       if (ok && q && norm(d.busca).indexOf(q) < 0) ok = false;
       c.hidden = !ok;
@@ -140,11 +207,11 @@
       apply();
     });
   });
-  $$("select[data-k]").forEach(function (s) { s.addEventListener("change", function () { st[s.dataset.k] = s.value; apply(); }); });
+  $$("select[data-k]").forEach(function (s) { s.addEventListener("change", function () { st[s.dataset.k] = s.value; apply(); evento("filtro_usado", { filtro: s.dataset.k, valor: s.value }); }); });
   var qi = $("input[data-k=q]");
   if (qi) qi.addEventListener("input", function () { st.q = qi.value; apply(); });
   $("#limpar") && $("#limpar").addEventListener("click", function () {
-    st = { genero: "todos", cat: "", familia: "", preco: "", ordem: cat.dataset.ordem || "destaque", q: "", fav: false, desc: "" }; apply();
+    st = { genero: "todos", cat: "", familia: "", preco: "", marca: "", ocasiao: "", ordem: cat.dataset.ordem || "destaque", q: "", fav: false, desc: "" }; apply();
   });
   document.addEventListener("cb:favs", function () { if (st.fav) apply(); });
   apply();

@@ -304,15 +304,27 @@ SELECOES = [
      lambda p: p["preco"] <= 300),
 ]
 
+ORCAMENTOS = [
+    (200, "perfumes-ate-200", "Perfumes até R$ 200", "Perfumes originais até R$ 200 pelo último preço conferido: ótimos para presentear ou para começar a coleção."),
+    (300, "perfumes-ate-300", "Perfumes até R$ 300", "Perfumes originais até R$ 300 pelo último preço conferido. Muitos árabes que lembram fragrâncias bem mais caras."),
+    (500, "perfumes-ate-500", "Perfumes até R$ 500", "Perfumes originais até R$ 500 pelo último preço conferido, incluindo importados de grife em promoção."),
+]
+# Pares de comparação (só entram se os dois estiverem no site)
+PARES = [
+    ("fakhar-black", "y"), ("club-de-nuit-intense-man", "supremacy-collector-s-edition"), ("liquid-brun", "habibi-king"),
+    ("khamrah", "sx-on-the-rocks"), ("le-male-le-parfum", "le-male-elixir"), ("stronger-with-you", "stronger-with-you-powerfully"),
+    ("invictus", "invictus-parfum"), ("invictus-parfum", "invictus-victory-absolu"), ("acqua-di-gio-profondo-edt", "acqua-di-gio-profondo"),
+    ("good-girl", "good-girl-jasmine-absolute"), ("1-million", "1-million-black"), ("effervescent", "effervescent-summer"),
+    ("wanted", "the-most-wanted"), ("le-beau", "le-beau-le-parfum"), ("maktub-gold", "maktub-la-vie"), ("asad-bourbon", "liquid-brun"),
+    ("y", "myslf"), ("le-male-le-parfum", "stronger-with-you"), ("club-de-nuit-intense-man", "glitch"),
+]
+
 
 def head(title, desc, path, img=None, ld=None, noindex=False, extra=""):
     canon = DOMINIO + "/" + path.lstrip("/")
     img = img or DOMINIO + "/assets/og.jpg"
     robots = '<meta name="robots" content="noindex,follow">' if (noindex or PREVIA) else '<meta name="robots" content="index,follow,max-image-preview:large">'
-    ga = ""
-    if GA_ID and not PREVIA:
-        ga = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>'
-              f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{GA_ID}');</script>")
+    ga = f'<script>window.CB_BASE="{BASE}";' + (f'window.CB_GA="{GA_ID}";' if GA_ID and not PREVIA else '') + '</script>'  # carregado só após consentimento (site.js)
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     return f"""<!doctype html>
 <html lang="pt-BR">
@@ -348,7 +360,8 @@ def topo(ativo=""):
     def a(path, txt, k):
         cur = ' aria-current="page"' if k == ativo else ""
         return f'<a href="{url(path)}"{cur}>{txt}</a>'
-    subs = "".join(f'<a href="{url(c[0] + "/")}">{c[1]}</a>' for c in CATEGORIAS)
+    subs = "".join(f'<a href="{url(c[0] + "/")}">{c[1]}</a>' for c in CATEGORIAS) + "".join(f'<a href="{url(o[1] + "/")}">{o[2]}</a>' for o in ORCAMENTOS) + f'<a href="{url("comparar/")}">Comparações</a>'
+
     drawer_subs = "".join(f'<li class="sub"><a href="{url(c[0] + "/")}">{c[1]}</a></li>' for c in CATEGORIAS)
     return f"""<header class="top">
  <div class="wrap top-in">
@@ -362,7 +375,7 @@ def topo(ativo=""):
   <button class="icon-btn" id="search-btn" type="button" aria-label="Buscar perfume" aria-controls="search-bar" aria-expanded="false">{IC['search']}</button>
   <div class="social-top">
    <a class="icon-btn" href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram da C&amp;B Parfums">{IC['ig']}</a>
-   <a class="icon-btn" href="{WHATSAPP}" target="_blank" rel="noopener" aria-label="Canal de ofertas no WhatsApp">{IC['wpp']}</a>
+   <a class="icon-btn" href="{WHATSAPP}" target="_blank" rel="noopener" data-wpp="topo" aria-label="Clube de Ofertas VIP no WhatsApp">{IC['wpp']}</a>
   </div>
   <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Abrir menu" aria-controls="drawer" aria-expanded="false">{IC['menu']}</button>
  </div>
@@ -378,11 +391,12 @@ def topo(ativo=""):
    <li><a href="{url('ofertas/')}">Ofertas <span aria-hidden="true">→</span></a></li>
    <li><a href="{url('perfumes/')}">Todos os perfumes <span aria-hidden="true">→</span></a></li>
    {drawer_subs}
+   <li><a href="{url('comparar/')}">Comparações <span aria-hidden="true">→</span></a></li>
    <li><a href="{url('descubra/')}">Descubra seu perfume ideal <span aria-hidden="true">→</span></a></li>
    <li><a href="{url('sobre/')}">Sobre a C&amp;B <span aria-hidden="true">→</span></a></li>
   </ul>
   <div class="social">
-   <a class="btn btn-line" href="{WHATSAPP}" target="_blank" rel="noopener">{IC['wpp']} Canal de ofertas</a>
+   <a class="btn btn-line" href="{WHATSAPP}" target="_blank" rel="noopener" data-wpp="menu">{IC['wpp']} Clube de Ofertas VIP</a>
    <a class="icon-btn" href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram">{IC['ig']}</a>
    <a class="icon-btn" href="{TIKTOK}" target="_blank" rel="noopener" aria-label="TikTok">{IC['tt']}</a>
   </div>
@@ -404,7 +418,7 @@ def rodape(scripts=""):
     <div class="social">
      <a class="icon-btn" href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram">{IC['ig']}</a>
      <a class="icon-btn" href="{TIKTOK}" target="_blank" rel="noopener" aria-label="TikTok">{IC['tt']}</a>
-     <a class="icon-btn" href="{WHATSAPP}" target="_blank" rel="noopener" aria-label="Canal de ofertas no WhatsApp">{IC['wpp']}</a>
+     <a class="icon-btn" href="{WHATSAPP}" target="_blank" rel="noopener" data-wpp="rodape" aria-label="Clube de Ofertas VIP no WhatsApp">{IC['wpp']}</a>
     </div>
    </div>
    <div><h3>Explorar</h3><ul><li><a href="{url('ofertas/')}">Ofertas</a></li>{cats}</ul></div>
@@ -414,7 +428,8 @@ def rodape(scripts=""):
     <li><a href="{url('sobre/')}#transparencia">Transparência sobre links</a></li>
     <li><a href="{url('privacidade/')}">Política de privacidade</a></li>
     <li><a href="{url('termos/')}">Termos de uso</a></li>
-    <li><a href="{WHATSAPP}" target="_blank" rel="noopener">Canal de ofertas no WhatsApp</a></li>
+    <li><a href="{WHATSAPP}" target="_blank" rel="noopener" data-wpp="rodape">Clube de Ofertas VIP (WhatsApp)</a></li>
+    <li><button class="linkish" type="button" data-cookies>Preferências de cookies</button></li>
    </ul></div>
   </div>
   <div class="foot-legal">
@@ -424,6 +439,10 @@ def rodape(scripts=""):
   </div>
  </div>
 </footer>
+<div class="vip-bar" id="vip-bar" hidden>
+ <a href="{WHATSAPP}" target="_blank" rel="noopener" data-wpp="barra_fixa">{IC['wpp']}<span><b>Clube VIP</b> de ofertas · grátis</span></a>
+ <button type="button" id="vip-fechar" aria-label="Fechar">×</button>
+</div>
 <script src="{url('assets/site.js')}?v={ver('site.js')}" defer></script>
 {scripts}
 </body>
@@ -466,7 +485,7 @@ def card(p, origem, i=99, rico=False):
     tam = f'<span class="size">{E(o["tamanho"])}{" · a partir de" if len(p["ok"]) > 1 and o is not p["melhor"] else ""}</span>' if o.get("tamanho") else ""
     busca = " ".join([p["nome"], p["marca"], p["notas"], " ".join(FAM_NOME[f] for f in p["familias"]), (p["insp"][1] if p["insp"] else "")])
     lazy = 'loading="lazy" decoding="async"' if i > 3 else 'fetchpriority="high"' if i == 0 else ""
-    return f"""<article class="card" data-slug="{p['slug']}" data-nome="{E(p['nome'].lower())}" data-genero="{p['genero']}" data-cats="{' '.join(p['cats'])}" data-familias="{' '.join(p['familias'])}" data-preco="{p['preco']}" data-pct="{p['pct']}" data-ordem="{p['ordem']}" data-busca="{E(busca)}" data-conferido="{o.get('conferido', '')}">
+    return f"""<article class="card" data-slug="{p['slug']}" data-nome="{E(p['nome'].lower())}" data-genero="{p['genero']}" data-cats="{' '.join(p['cats'])}" data-familias="{' '.join(p['familias'])}" data-marca="{slugify(p['marca'])}" data-ocasioes="{' '.join(p['ocasioes'])}" data-preco="{p['preco']}" data-pct="{p['pct']}" data-ordem="{p['ordem']}" data-busca="{E(busca)}" data-conferido="{o.get('conferido', '')}">
  <a class="card-img" href="{url('perfume/' + p['slug'] + '/')}" tabindex="-1" aria-hidden="true"><img src="{url('assets/img/' + p['slug'] + '.webp')}" alt="" width="300" height="360" {lazy}></a>
  {badges}
  <button class="fav" type="button" data-slug="{p['slug']}" aria-pressed="false" aria-label="Salvar {E(p['nome'])} nos favoritos">{IC['heart']}</button>
@@ -516,12 +535,15 @@ def catalogo(lista, origem, filtros=True, ordem="destaque", mostrar_genero=True)
         c = "".join(f'<button class="chip" type="button" data-f="cat" data-v="{k}" aria-pressed="false">{v}</button>'
                     for k, v in [("ofertas", "Com desconto"), ("arabes", "Árabes"), ("importados", "Importados"), ("nicho", "Inspirados em nicho"), ("nacionais", "Nacionais")])
         fams = "".join(f'<option value="{k}">{n}</option>' for k, n, _ in FAMILIAS if any(k in p["familias"] for p in lista))
+        marcas = "".join(f'<option value="{slugify(m)}">{E(m)}</option>' for m in sorted({p["marca"] for p in lista}, key=str.lower))
         chips = f"""<div class="filters"><div class="wrap">
   <div class="chips" role="group" aria-label="Filtros">{g}{c}<button class="chip" type="button" data-f="fav" aria-pressed="false">♡ Favoritos<span data-fav-count></span></button></div>
   <div class="filter-row">
    <label class="q"><span class="sr-only">Buscar</span><input type="search" data-k="q" placeholder="Buscar perfume, marca ou nota"></label>
    <label><span class="sr-only">Família olfativa</span><select data-k="familia"><option value="">Todas as famílias</option>{fams}</select></label>
-   <label><span class="sr-only">Faixa de preço</span><select data-k="preco"><option value="">Qualquer preço</option><option value="0-300">Até R$ 300</option><option value="300-500">R$ 300 a 500</option><option value="500-800">R$ 500 a 800</option><option value="800-99999">Acima de R$ 800</option></select></label>
+   <label><span class="sr-only">Orçamento</span><select data-k="preco"><option value="">Qualquer orçamento</option><option value="0-200">Até R$ 200</option><option value="0-300">Até R$ 300</option><option value="0-500">Até R$ 500</option><option value="500-800">R$ 500 a 800</option><option value="800-99999">Acima de R$ 800</option></select></label>
+   <label><span class="sr-only">Marca</span><select data-k="marca"><option value="">Todas as marcas</option>{marcas}</select></label>
+   <label><span class="sr-only">Ocasião</span><select data-k="ocasiao"><option value="">Qualquer ocasião</option><option value="dia">Dia a dia</option><option value="trabalho">Trabalho</option><option value="encontros">Encontros e noite</option><option value="festas">Festas e eventos</option><option value="calor">Calor e praia</option></select></label>
    <label><span class="sr-only">Ordenar</span><select data-k="ordem"><option value="destaque">Destaques</option><option value="desconto">Maior desconto</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="nome">Nome (A–Z)</option></select></label>
   </div>
  </div></div>"""
@@ -534,12 +556,17 @@ def catalogo(lista, origem, filtros=True, ordem="destaque", mostrar_genero=True)
 </div>"""
 
 
-def faixa_canal():
+def faixa_canal(origem="faixa"):
     return f"""<section class="section dark"><div class="wrap"><div class="cta-band">
- <div><p class="eyebrow">Canal de ofertas</p><h2>Receba as melhores ofertas no WhatsApp</h2>
- <p class="lead">Quando um perfume bom entra em promoção, ele vai para o canal com o preço e o link da loja. É grátis, ninguém vê o seu número e você sai quando quiser.</p></div>
- <a class="btn btn-gold" href="{WHATSAPP}" target="_blank" rel="noopener">{IC['wpp']} Entrar no canal</a>
+ <div><p class="eyebrow">Clube de Ofertas VIP</p><h2>As melhores ofertas conferidas, direto no seu WhatsApp</h2>
+ <p class="lead">Quando um perfume bom entra em promoção, ele vai para o Clube com o preço conferido e o link da loja. É grátis, ninguém vê o seu número e você sai quando quiser.</p></div>
+ <a class="btn btn-gold" href="{WHATSAPP}" target="_blank" rel="noopener" data-wpp="{origem}">{IC['wpp']} Entrar no Clube VIP</a>
 </div></div></section>"""
+
+
+def bloco_vip(origem, titulo="Quer saber quando baixar?", texto="Entre no Clube de Ofertas VIP no WhatsApp e receba as melhores ofertas conferidas. É grátis."):
+    return f"""<div class="vip-box"><div><strong>{titulo}</strong><p>{texto}</p></div>
+ <a class="btn btn-gold" href="{WHATSAPP}" target="_blank" rel="noopener" data-wpp="{origem}">{IC['wpp']} Entrar no Clube VIP</a></div>"""
 
 
 def pg_home():
@@ -611,7 +638,9 @@ def pg_home():
  <p class="lead">Preços conferidos em {data_br(ULTIMA)} no Mercado Livre. Podem mudar a qualquer momento; o valor que vale é o da loja.</p></div>
  <a class="more" href="{url('ofertas/')}">Ver todas as {len(ofertas)} ofertas</a></div>
  <div class="rail">{''.join(card(p, 'home_ofertas', 9, rico=True) for p in destaque)}</div>
+ {bloco_vip('home_ofertas', 'Não perca a próxima oferta', 'Entre no Clube de Ofertas VIP no WhatsApp: mandamos as melhores ofertas conferidas, com preço e link. Grátis.')}
 </div></section>
+{secao_orcamento()}
 
 <section class="section" style="padding-top:8px" aria-labelledby="t-cat"><div class="wrap">
  <div class="section-head"><div><p class="eyebrow">Explore por categoria</p><h2 id="t-cat">Comece por aqui</h2></div>
@@ -636,7 +665,12 @@ def pg_home():
  <div class="tiles">{sels}</div>
 </div></section>
 
-{faixa_canal()}
+{faixa_canal('home_faixa')}
+
+<section class="section" aria-labelledby="t-comp"><div class="wrap">
+ <div class="section-head"><div><p class="eyebrow">Na dúvida entre dois?</p><h2 id="t-comp">Comparações</h2></div><a class="more" href="{url('comparar/')}">Ver todas</a></div>
+ <div class="tiles">{''.join(f'<a class="sel" href="{url("comparar/" + slug_par(a, b) + "/")}"><strong>{E(a["nome"])} <em class="vs">ou</em> {E(b["nome"])}</strong><span>Comparar →</span></a>' for a, b in pares_validos()[:4])}</div>
+</div></section>
 
 <section class="section" aria-labelledby="t-como"><div class="wrap">
  <div class="section-head"><div><p class="eyebrow">Como funciona</p><h2 id="t-como">Curadoria aqui, compra na loja</h2></div>
@@ -661,7 +695,7 @@ def pg_lista(path, title, h1, desc, lista, origem, eyebrow, crumb, intro_extra="
 </div></section>
 {catalogo(lista, origem, ordem=ordem, mostrar_genero=genero)}
 <div style="height:56px"></div>
-{faixa_canal()}"""
+{faixa_canal('lista_' + path.strip('/').replace('/', '_'))}"""
     write(path + "index.html", h + rodape())
 
 
@@ -711,6 +745,8 @@ def pg_perfume(p):
             s += 6
         comp = q["genero"] == p["genero"] or "compartilhavel" in (q["genero"], p["genero"])
         return s + (1 if comp else -5)
+    comps = "".join(f'<a class="chip" href="{url("comparar/" + slug_par(a, b) + "/")}">{E(a["nome"])} ou {E(b["nome"])}</a>' for a, b in pares_validos() if p in (a, b))
+    comps = f'<div class="cmp-links"><p class="note-small"><b>Comparar:</b></p><div class="chips">{comps}</div></div>' if comps else ""
     sim = sorted((q for q in PERF if q is not p), key=lambda q: (-sim_score(q), q["ordem"]))[:4]
     desc = f"{p['nome']} ({p['marca']}): {p['frase']} Notas: {p['notas']}. " + (f"Melhor preço conferido: {brl(p['preco'])}." if p["preco"] else "")
     title = f"{p['nome']} {p['marca']}" + (f": {p['pct']}% OFF" if p["pct"] >= OFERTA_MIN else ": preço e notas")
@@ -737,7 +773,9 @@ def pg_perfume(p):
   </div>
   <h2 class="sr-only">Ofertas</h2>
   <div class="offers">{ofs}</div>
+  {bloco_vip('pagina_perfume')}
   {hist_html}
+  {comps}
   {trust}
   <dl class="facts">
    <div class="wide"><dt>Notas principais</dt><dd><ul class="notes">{notas}</ul></dd></div>
@@ -777,7 +815,7 @@ def pg_descubra():
  <p class="eyebrow">Teste de 1 minuto</p><h1>Descubra seu perfume ideal</h1>
  <p class="lead">Sete perguntas sobre o seu gosto. No final, mostramos os perfumes do site que mais combinam com você e explicamos o porquê.</p>
 </div></section>
-<div class="wrap"><div class="quiz" id="quiz" data-catalogo="{url('perfumes/')}">
+<div class="wrap"><div class="quiz" id="quiz" data-catalogo="{url('perfumes/')}" data-wpp="{WHATSAPP}">
  <div class="q-progress" aria-hidden="true"><i></i></div>
  <div id="q-box" aria-live="polite"><noscript><p class="lead">O teste precisa de JavaScript. Você pode <a href="{url('perfumes/')}">ver todos os perfumes</a>.</p></noscript></div>
 </div></div>
@@ -830,7 +868,7 @@ def pg_institucionais():
     priv = f"""
 <p class="lead">Atualizada em {datetime.now().strftime('%d/%m/%Y')}.</p>
 <h2>Dados que coletamos</h2>
-<p>O site não tem cadastro, login nem formulário, e não pedimos seus dados pessoais.</p>
+<p>O site não tem cadastro, login nem formulário, e não pedimos seus dados pessoais. Sua escolha no aviso de cookies fica guardada só no seu navegador.</p>
 <h2>Favoritos</h2>
 <p>Os perfumes que você salva como favoritos ficam guardados só no seu navegador (armazenamento local). Eles não são enviados para a C&amp;B. Para apagar, desmarque os favoritos ou limpe os dados do site no navegador.</p>
 <h2>Serviços de terceiros</h2>
@@ -838,7 +876,7 @@ def pg_institucionais():
  <li><b>Hospedagem:</b> o site é hospedado no GitHub Pages, que registra dados técnicos de acesso, como o endereço IP, para segurança e funcionamento.</li>
  <li><b>Fontes:</b> as fontes do site são carregadas do Google Fonts.</li>
  <li><b>Mercado Livre:</b> ao clicar em uma oferta, você vai para o Mercado Livre, que tem a sua própria política de privacidade e usa cookies para identificar que a visita veio de um link de afiliado.</li>
- {'<li><b>Google Analytics 4:</b> medimos visitas e cliques de forma estatística, para melhorar o site.</li>' if GA_ID else ''}
+ {'<li><b>Google Analytics 4 (só com o seu consentimento):</b> se você aceitar no aviso de cookies, medimos de forma estatística as visitas, a origem do acesso (por exemplo, Instagram ou TikTok) e os cliques em ofertas e no Clube VIP. Isso usa cookies do Google. Se você recusar, o Google Analytics não é carregado. Você pode mudar a escolha a qualquer momento em “Preferências de cookies”, no rodapé.</li>' if GA_ID else ''}
 </ul>
 <h2>Contato</h2>
 <p>Dúvidas sobre privacidade: fale com a gente pelo Instagram <a href="{INSTAGRAM}" target="_blank" rel="noopener">@cbparfumss</a>.</p>"""
@@ -858,6 +896,131 @@ def pg_institucionais():
 <h2>Contato</h2>
 <p>Instagram <a href="{INSTAGRAM}" target="_blank" rel="noopener">@cbparfumss</a>.</p>"""
     pg_texto("termos/", "Termos de uso", "Termos de uso do site da C&B Parfums.", "Termos de uso", "Termos", termos, "Termos de uso")
+
+
+def ml_de(tam):
+    m = re.search(r"(\d+)\s*ml", tam or "")
+    return int(m.group(1)) if m else None
+
+
+def melhor_por_ml(p):
+    best = None
+    for o in p["ok"]:
+        ml = ml_de(o.get("tamanho"))
+        if ml:
+            v = o["ref"] / ml
+            if best is None or v < best[0]:
+                best = (v, o, ml)
+    return best
+
+
+def pares_validos():
+    return [(BY[a], BY[b]) for a, b in PARES if a in BY and b in BY]
+
+
+def slug_par(a, b):
+    return f"{a['slug']}-vs-{b['slug']}"
+
+
+def veredito(a, b):
+    v = []
+    comuns = [FAM_NOME[f] for f in a["familias"][:3] if f in b["familias"][:3]]
+    if comuns:
+        v.append(f"Os dois têm um lado {' e '.join(c.lower() for c in comuns)}, pelas notas principais.")
+    if a["insp"] and b["insp"] and a["insp"][1] == b["insp"][1]:
+        v.append(f"Os dois lembram o {a['insp'][1]}, da {a['insp'][2]}.")
+    barato, caro = sorted((a, b), key=lambda x: x["preco"])
+    dif = caro["preco"] - barato["preco"]
+    if dif >= 10:
+        v.append(f"<b>Preço:</b> o {E(barato['nome'])} sai {brl(dif)} mais barato pelo menor preço conferido ({brl(barato['preco'])} contra {brl(caro['preco'])}).")
+    ma, mb = melhor_por_ml(a), melhor_por_ml(b)
+    if ma and mb:
+        x, y = (a, ma), (b, mb)
+        win = min((x, y), key=lambda t: t[1][0])
+        v.append(f"<b>Preço por ml:</b> o {E(win[0]['nome'])} rende mais pelo dinheiro ({brl(win[1][0])} por ml no frasco de {win[1][2]} ml).")
+    ordem = ["leve", "media", "forte"]
+    if a["intensidade"] != b["intensidade"]:
+        forte = max((a, b), key=lambda x: ordem.index(x["intensidade"]))
+        v.append(f"<b>Intensidade:</b> o {E(forte['nome'])} tende a ser mais marcante, pela concentração ({E(forte['tipo'].split(' · ')[0])}).")
+    for est, rot in (("verao", "calor"), ("inverno", "frio")):
+        ta, tb = est in a["estacoes"], est in b["estacoes"]
+        if ta != tb:
+            v.append(f"<b>Para o {rot}:</b> {E((a if ta else b)['nome'])}.")
+    oa, ob = set(a["ocasioes"]), set(b["ocasioes"])
+    if "trabalho" in oa ^ ob:
+        v.append(f"<b>Para trabalhar:</b> {E((a if 'trabalho' in oa else b)['nome'])}.")
+    if "encontros" in oa ^ ob:
+        v.append(f"<b>Para encontros e noite:</b> {E((a if 'encontros' in oa else b)['nome'])}.")
+    if max(a["pct"], b["pct"]) >= OFERTA_MIN:
+        d = max((a, b), key=lambda x: x["pct"])
+        v.append(f"<b>Desconto agora:</b> o {E(d['nome'])} está com {d['pct']}% OFF na última conferência.")
+    return v
+
+
+def pg_comparar(a, b):
+    path = f"comparar/{slug_par(a, b)}/"
+    linhas = [
+        ("Marca", lambda p: E(p["marca"])),
+        ("Concentração", lambda p: E(p["tipo"].split(" · ")[0])),
+        ("Para quem", lambda p: GEN_ROT[p["genero"]]),
+        ("Notas principais", lambda p: E(p["notas"])),
+        ("Família olfativa", lambda p: " · ".join(FAM_NOME[f] for f in p["familias"][:3])),
+        ("Intensidade", lambda p: INT_ROT[p["intensidade"]] + " <small>(pela concentração)</small>"),
+        ("Ideal para", lambda p: E(p["ocasiao"])),
+        ("Clima", lambda p: " e ".join(EST_ROT[e] for e in p["estacoes"]) if p["estacoes"] else "Ano todo"),
+        ("Lembra", lambda p: f'{E(p["insp"][1])}, da {E(p["insp"][2])}' if p["insp"] else "—"),
+        ("Menor preço conferido", lambda p: f'<b>{brl(p["preco"])}</b>' + (f' · {p["pct"]}% OFF' if p["pct"] >= OFERTA_MIN else "")),
+        ("Preço por ml", lambda p: (lambda m: f'{brl(m[0])} ({m[2]} ml)' if m else "—")(melhor_por_ml(p))),
+    ]
+    tabela = "".join(f"<tr><th scope=\"row\">{r}</th><td>{f(a)}</td><td>{f(b)}</td></tr>" for r, f in linhas)
+    cab = "".join(f"""<div class="cmp-head"><a href="{url('perfume/' + p['slug'] + '/')}"><img src="{url('assets/img/' + p['slug'] + '.webp')}" alt="Frasco do {E(p['nome'])}" width="300" height="360"></a>
+ <p class="card-brand">{E(p['marca'])}</p><h2 class="cmp-name"><a href="{url('perfume/' + p['slug'] + '/')}">{E(p['nome'])}</a></h2>
+ <p class="card-price">{preco_html(p['melhor'])}</p>
+ {link_oferta(p, p['melhor'], 'btn btn-gold btn-block', 'Ver oferta na loja', 'comparacao')}</div>""" for p in (a, b))
+    ver = "".join(f"<li>{x}</li>" for x in veredito(a, b))
+    title = f"{a['nome']} ou {b['nome']}: qual escolher?"
+    desc = f"Comparação entre {a['nome']} ({a['marca']}) e {b['nome']} ({b['marca']}): notas, família olfativa, intensidade, ocasião e preço conferido."
+    h = head(title + " | C&B Parfums", desc, path, ld=[ld_crumbs(("comparar/", "Comparações"), (path, f"{a['nome']} vs {b['nome']}"))]) + topo("perfumes")
+    h += f"""<section class="page-head"><div class="wrap">{crumbs(('comparar/', 'Comparações'), (None, a['nome'] + ' vs ' + b['nome']))}
+<p class="eyebrow">Comparação</p><h1>{E(a['nome'])} <em class="vs">ou</em> {E(b['nome'])}?</h1>
+<p class="lead">Lado a lado, com as notas, a família olfativa, a ocasião e o preço conferido em {data_br(ULTIMA)}.</p></div></section>
+<div class="wrap">
+ <div class="cmp-grid">{cab}</div>
+ <div class="cmp-verdict"><h2>Qual escolher?</h2><ul class="reason">{ver}</ul>
+ <p class="note-small">Comparação feita a partir das notas principais, da concentração e dos preços conferidos. A percepção de cada perfume varia com a pele e o clima.</p></div>
+ <div class="table-wrap"><table class="cmp-table"><thead><tr><th></th><th scope="col">{E(a['nome'])}</th><th scope="col">{E(b['nome'])}</th></tr></thead><tbody>{tabela}</tbody></table></div>
+ {bloco_vip('comparacao')}
+</div><div style="height:56px"></div>"""
+    write(path + "index.html", h + rodape())
+    return path
+
+
+def pg_comparar_hub(pares):
+    itens = "".join(f"""<a class="sel" href="{url('comparar/' + slug_par(a, b) + '/')}"><strong>{E(a['nome'])} <em class="vs">ou</em> {E(b['nome'])}</strong><p>{E(a['marca'])} × {E(b['marca'])}</p><span>Comparar →</span></a>""" for a, b in pares)
+    h = head("Comparações de perfumes: qual escolher? | C&B Parfums", "Compare perfumes lado a lado: notas, família olfativa, intensidade, ocasião e preço conferido.",
+             "comparar/", ld=[ld_crumbs(("comparar/", "Comparações"))]) + topo("perfumes")
+    h += f"""<section class="page-head"><div class="wrap">{crumbs((None, 'Comparações'))}<p class="eyebrow">Na dúvida entre dois?</p><h1>Comparações de perfumes</h1>
+<p class="lead">Perfumes parecidos ou da mesma linha, lado a lado, para você escolher com segurança.</p></div></section>
+<div class="wrap"><div class="tiles">{itens}</div></div><div style="height:56px"></div>"""
+    write("comparar/index.html", h + rodape())
+
+
+def secao_orcamento():
+    cols = ""
+    piso = 0
+    for teto, slug, h1, _ in ORCAMENTOS:
+        lista = sorted([p for p in PERF if p["preco"] <= teto], key=lambda p: (-p["pct"], p["ordem"]))
+        faixa = [p for p in lista if p["preco"] > piso] or lista  # na home, mostra os da própria faixa para variar
+        piso = teto
+        if not lista:
+            continue
+        itens = "".join(f'<li><a href="{url("perfume/" + p["slug"] + "/")}"><img src="{url("assets/img/" + p["slug"] + ".webp")}" alt="" width="60" height="72" loading="lazy"><span><b>{E(p["nome"])}</b><small>{E(p["marca"])}</small></span><em>{brl(p["preco"])}</em></a></li>' for p in faixa[:3])
+        cols += f'<div class="budget"><p class="eyebrow">Até {brl(teto)}</p><ul>{itens}</ul><a class="more" href="{url(slug + "/")}">Ver os {len(lista)} perfumes</a></div>'
+    return f"""<section class="section" style="padding-top:8px" aria-labelledby="t-orc"><div class="wrap">
+ <div class="section-head"><div><p class="eyebrow">Por orçamento</p><h2 id="t-orc">Quanto você quer investir?</h2>
+ <p class="lead">Pelo menor preço conferido em {data_br(ULTIMA)}.</p></div></div>
+ <div class="budgets">{cols}</div>
+</div></section>"""
 
 
 def pg_404():
@@ -881,7 +1044,7 @@ def main():
         shutil.rmtree(OUT)
     os.makedirs(OUT, exist_ok=True)
     if not PREVIA:  # limpa páginas geradas antes (perfume que saiu não fica no ar)
-        for d in ["perfume", "perfumes", "ofertas", "selecao", "descubra", "sobre", "privacidade", "termos"] + [c[0] for c in CATEGORIAS]:
+        for d in ["perfume", "perfumes", "ofertas", "selecao", "descubra", "sobre", "privacidade", "termos", "comparar"] + [o[1] for o in ORCAMENTOS] + [c[0] for c in CATEGORIAS]:
             if os.path.isdir(os.path.join(OUT, d)):
                 shutil.rmtree(os.path.join(OUT, d))
     preparar_assets()
@@ -905,6 +1068,16 @@ def main():
         if lista:
             pg_lista("selecao/" + slug + "/", h1, h1, desc, lista, "selecao_" + slug, "Seleção especial", [("perfumes/", "Perfumes"), ("selecao/" + slug + "/", h1)])
             paths.append("selecao/" + slug + "/")
+    for teto, slug, h1, desc in ORCAMENTOS:
+        lista = sorted([p for p in PERF if p["preco"] <= teto], key=lambda p: p["preco"])
+        if lista:
+            pg_lista(slug + "/", h1, h1, desc, lista, "orcamento_" + str(teto), "Por orçamento", [("perfumes/", "Perfumes"), (slug + "/", h1)], ordem="menor")
+            paths.append(slug + "/")
+    pares = pares_validos()
+    for a, b in pares:
+        paths.append(pg_comparar(a, b))
+    pg_comparar_hub(pares)
+    paths.append("comparar/")
     for p in PERF:
         pg_perfume(p)
         paths.append(f"perfume/{p['slug']}/")
