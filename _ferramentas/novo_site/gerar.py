@@ -68,6 +68,7 @@ PRINCIPAL = {
     "Floratta Red Passion": "floral", "Club de Nuit Intense Man": "amadeirado", "MYSLF": "floral",
     "Supremacy Collector's Edition": "amadeirado",
 }
+PRINCIPAL.update(_ns.get("PRINCIPAL_EXTRA", {}))
 
 
 def familias(nome, notas):
