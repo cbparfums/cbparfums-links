@@ -839,5 +839,26 @@
   "conferido": "2026-12-04T00:15",
   "vendedor": "passosbarbara",
   "parcelas": "12x R$ 13,74"
+ },
+ "https://meli.la/1jaBvJE": {
+  "nome": "Angel",
+  "tamanho": "25 ml",
+  "status": "ok",
+  "por": 447.48,
+  "de": 719,
+  "conferido": "2026-12-04T10:01",
+  "vendedor": "Mugler",
+  "parcelas": "8x R$ 55,94 sem juros"
+ },
+ "https://meli.la/12dzq6P": {
+  "nome": "Angel",
+  "tamanho": "100 ml",
+  "status": "ok",
+  "por": 869,
+  "de": 1339,
+  "conferido": "2026-12-04T10:01",
+  "vendedor": "Mugler",
+  "parcelas": "10x R$ 86,90 sem juros",
+  "obs": "R$ 825,55 com cupom"
  }
 }
