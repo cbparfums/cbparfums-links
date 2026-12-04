@@ -740,47 +740,35 @@ PRINCIPAL_EXTRA = {"Azzaro Sport": "aromatico", "CK One": "citrico", "We Are Tri
 # Fotos: endereço direto do Mercado Livre (IMGURL), sem cópia local.
 ML = "https://http2.mlstatic.com/"
 NOVOS2 = [
-    {"marca": "Maison Alhambra", "nome": "Salvo Intense", "tipo": "Eau de Parfum · 100 ml",
+    {"marca": "Maison Alhambra", "nome": "Salvo Intense", "img": open(f"{DIR}/salvo_intense_b64.txt").read(), "tipo": "Eau de Parfum · 100 ml",
      "frase": "Fresco, apimentado e marcante.", "notas": "Bergamota, lavanda, pimenta, ambroxan, baunilha",
      "ocasiao": "Dia a dia, trabalho e noite", "link": "https://meli.la/1bVtYBN", "genero": "masculino"},
-    {"marca": "Lattafa", "nome": "The Kingdom", "tipo": "Eau de Parfum · 100 ml",
+    {"marca": "Lattafa", "nome": "The Kingdom", "img": open(f"{DIR}/the_kingdom_b64.txt").read(), "tipo": "Eau de Parfum · 100 ml",
      "frase": "Doce, aromático e envolvente.", "notas": "Lavanda, menta, tabaco, baunilha, fava tonka",
      "ocasiao": "Noite, encontros e dias frios", "link": "https://meli.la/2Lpz6Ad", "genero": "masculino"},
-    {"marca": "Lattafa", "nome": "Asad Elixir", "tipo": "Eau de Parfum · 100 ml",
+    {"marca": "Lattafa", "nome": "Asad Elixir", "img": open(f"{DIR}/asad_elixir_b64.txt").read(), "tipo": "Eau de Parfum · 100 ml",
      "frase": "Quente, esfumaçado e intenso.", "notas": "Pimenta rosa, açafrão, tabaco, cedro, baunilha, olíbano",
      "ocasiao": "Noite, eventos e dias frios", "link": "https://meli.la/23Z2SFc", "genero": "masculino"},
-    {"marca": "Al Wataniah", "nome": "Sabah Al Ward", "tipo": "Eau de Parfum · 100 ml",
+    {"marca": "Al Wataniah", "nome": "Sabah Al Ward", "img": open(f"{DIR}/sabah_al_ward_b64.txt").read(), "tipo": "Eau de Parfum · 100 ml",
      "frase": "Floral, doce e achocolatado.", "notas": "Tangerina, flor de laranjeira, cacau, jasmim, baunilha, fava tonka",
      "ocasiao": "Noite, encontros e dias frios", "link": "https://meli.la/2hfFq53", "genero": "feminino"},
-    {"marca": "Al Wataniah", "nome": "Attar Al Wesal", "tipo": "Eau de Parfum · 100 ml",
+    {"marca": "Al Wataniah", "nome": "Attar Al Wesal", "img": open(f"{DIR}/attar_al_wesal_b64.txt").read(), "tipo": "Eau de Parfum · 100 ml",
      "frase": "Doce, fresco e apimentado.", "notas": "Lavanda, pera, menta, canela, baunilha, cedro",
      "ocasiao": "Dia a dia, noite e encontros", "link": "https://meli.la/2ku6eGG", "genero": "masculino"},
-    {"marca": "Al Wataniah", "nome": "Bareeq Al Dhahab", "tipo": "Eau de Parfum · 100 ml",
+    {"marca": "Al Wataniah", "nome": "Bareeq Al Dhahab", "img": open(f"{DIR}/bareeq_b64.txt").read(), "tipo": "Eau de Parfum · 100 ml",
      "frase": "Quente, ambarado e luxuoso.", "notas": "Rosa, açafrão, pimenta, incenso, âmbar, almíscar",
      "ocasiao": "Noite, eventos e dias frios", "link": "https://meli.la/1RZ8RTf", "genero": "masculino"},
-    {"marca": "Afnan", "nome": "Turathi Blue", "tipo": "Eau de Parfum · 90 ml",
+    {"marca": "Afnan", "nome": "Turathi Blue", "img": open(f"{DIR}/turathi_blue_b64.txt").read(), "tipo": "Eau de Parfum · 90 ml",
      "frase": "Cítrico, fresco e magnético.", "notas": "Toranja, bergamota, tangerina, âmbar, madeiras, almíscar",
      "ocasiao": "Dia a dia, trabalho e calor", "link": "https://meli.la/12soRzw", "genero": "masculino"},
-    {"marca": "Al Wataniah", "nome": "Sabah Al Ward Sugar", "tipo": "Eau de Parfum · 100 ml",
+    {"marca": "Al Wataniah", "nome": "Sabah Al Ward Sugar", "img": open(f"{DIR}/sabah_sugar_b64.txt").read(), "tipo": "Eau de Parfum · 100 ml",
      "frase": "Frutado, doce e radiante.", "notas": "Morango, framboesa, cereja, violeta, jasmim, baunilha, almíscar",
      "ocasiao": "Dia a dia, encontros e calor", "link": "https://meli.la/13wD77t", "genero": "feminino"},
-    {"marca": "French Avenue", "nome": "Vulcan Feu", "tipo": "Eau de Parfum · 100 ml",
+    {"marca": "French Avenue", "nome": "Vulcan Feu", "img": open(f"{DIR}/vulcan_feu_b64.txt").read(), "tipo": "Eau de Parfum · 100 ml",
      "frase": "Tropical, frutado e vibrante.", "notas": "Manga, limão, gengibre, jasmim, praliné, fava tonka, cedro",
      "ocasiao": "Dia a dia, praia e calor", "link": "https://meli.la/1WXvhTo", "genero": "compartilhavel"},
 ]
-IMGURL = {
-    "Salvo Intense": ML + "D_NQ_NP_622630-MLA118872271335_102026-O.webp",
-    "The Kingdom": ML + "D_NQ_NP_902829-MLA118703466941_102026-O.webp",
-    "Asad Elixir": ML + "D_NQ_NP_949443-MLA117938891922_102026-O.webp",
-    "Sabah Al Ward": ML + "D_NQ_NP_718533-MLA120742159426_112026-O.webp",
-    "Attar Al Wesal": ML + "D_NQ_NP_974011-MLB119302674737_102026-O-perfume-masculino-al-wataniah-attar-al-wesal-100ml-original.webp",
-    "Bareeq Al Dhahab": ML + "D_NQ_NP_885753-MLB117707696332_102026-O-perfume-arabe-al-wataniah-bareeq-al-dhahab-100ml-eau-de-parf.webp",
-    "Sabah Al Ward Sugar": ML + "D_NQ_NP_668593-MLA119018590799_102026-O.webp",
-    "Vulcan Feu": ML + "D_NQ_NP_779045-MLA122555260631_112026-O.webp",
-    "Turathi Blue": ML + "D_NQ_NP_747112-MLA118591165179_102026-O.webp",
-}
-for _p in NOVOS2:
-    _p["img"] = ""
+IMGURL = {}  # fotos agora locais (estilo do site)
 PERFUMES = PERFUMES + NOVOS2
 ARABES = list(ARABES) + [p["nome"] for p in NOVOS2]
 LEMBRA.update({
