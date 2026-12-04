@@ -60,7 +60,7 @@ PERFUMES = [
         "frase": "Fresco, frutado e aromático.",
         "notas": "Groselha preta, damasco, figo",
         "ocasiao": "Dia a dia, trabalho e calor",
-        "link": "https://meli.la/1JWV2bs",
+        "link": "https://meli.la/2eMn5ey",
         "img": open(f"{DIR}/elliur_b64.txt").read(),
     },
     {
@@ -101,7 +101,7 @@ PERFUMES = [
         "frase": "Cítrico, solar e floral.",
         "notas": "Limão, leite de coco, almíscar",
         "ocasiao": "Dia a dia, praia e verão",
-        "link": "https://meli.la/25BmxWL",
+        "link": "https://meli.la/2y443XH",
         "img": open(f"{DIR}/bossa_b64.txt").read(),
     },
     {
@@ -142,7 +142,7 @@ PERFUMES = [
         "frase": "Doce, cremoso e diferente.",
         "notas": "Pera, ube, matchá, baunilha",
         "ocasiao": "Dia a dia, passeios e baladas",
-        "link": "https://meli.la/1HkiShD",
+        "link": "https://meli.la/1TnxTyQ",
         "img": open(f"{DIR}/egeo_b64.txt").read(),
         "genero": "compartilhavel",
     },
@@ -593,15 +593,15 @@ VENDEDOR = {
     "Stronger With You": ("Armani Beauty", "oficial"),
     "Effervescent": ("LAB8", "oficial"),
     "Supremacy Collector's Edition": ("Lipx", "oficial"),
-    "Elliur": ("CALOOSTORE", ""),
+    "Elliur": ("KLASSEY", "oficial"),
     "Le Male Le Parfum": ("Jean Paul Gaultier", "oficial"),
     "Libre": ("Sieno", "lider"),
     "MYSLF": ("Sieno", "lider"),
-    "Bossa": ("Granado", "oficial"),
+    "Bossa": ("VITRINE DIGITAL SHOP", "lider"),
     "Maktub La Vie": ("SVBPRIME", "lider"),
     "Floratta Red Passion": ("Tascila Presentes", "lider"),
     "Yara": ("Lipx", "oficial"),
-    "Egeo Vanilla Ubesession": ("O Boticário", "oficial"),
+    "Egeo Vanilla Ubesession": ("passosbarbara", "lider"),
     "Le Beau": ("GRIFES & ESTILO", "oficial"),
     "Phantom": ("Rabanne", "oficial"),
     "The Blend Bourbon": ("O Boticário", "oficial"),
@@ -632,7 +632,9 @@ CONFIANCA = {
     "Club Black": ["+500 mil vendas", "NF-e verificada (nota fiscal)", "Envio Full"],
     "Glitch": ["Nota 4,9 · +100 vendidos"],
     "Supremacy Collector's Edition": ["Loja oficial Lipx · +250 mil vendas", "NF-e verificada (nota fiscal)"],
-    "Elliur": ["Nota 4,8 · +5 mil vendidos", "NF-e verificada (nota fiscal)"],
+    "Elliur": ["Nota 4,8 · +5 mil vendidos", "Loja oficial KLASSEY · +50 mil vendas", "NF-e verificada (nota fiscal)"],
+    "Bossa": ["Nota 4,9 · +1000 vendidos", "MercadoLíder Vitrine Digital Shop · +10 mil vendas", "NF-e verificada (nota fiscal)"],
+    "Egeo Vanilla Ubesession": ["Nota 4,8 · +1000 vendidos", "MercadoLíder passosbarbara · +100 mil vendas", "NF-e verificada (nota fiscal)"],
     "Libre": ["+500 mil vendas", "NF-e verificada (nota fiscal)", "Envio Full"],
     "MYSLF": ["+500 mil vendas", "NF-e verificada (nota fiscal)", "Envio Full"],
     "Maktub La Vie": ["Nota 4,9 · +5 mil vendidos", "NF-e verificada (nota fiscal)", "Envio Full"],
@@ -663,7 +665,7 @@ OFERTAS = {  # descontos conferidos em 01/12 (só sem cupom/Pix, mínimo 20%)
     "Stronger With You Powerfully": 24, "Phantom": 24, "Le Beau Le Parfum": 24,
     "Effervescent": 21, "Good Girl Jasmine Absolute": 20,
 }
-OCULTOS = {"Elliur", "Bossa", "Egeo Vanilla Ubesession"}  # anúncio pausado / link quebrado em 01/12
+OCULTOS = set()  # anúncio pausado / link quebrado (Elliur, Bossa e Egeo voltaram em 04/12 com novos vendedores)
 PERFUMES = [p for p in PERFUMES if p["nome"] not in OCULTOS]
 BTN_OF = '<button type="button" id="f-ofertas" data-f="ofertas" aria-pressed="false">Ofertas</button>' if OFERTAS else ''
 INSPIRADO = {
@@ -733,6 +735,81 @@ CONFIANCA.update({
     "We Are Tribe Intense": ["Nota 4,6 · +100 vendidos", "Loja oficial Benetton", "Envio Full"],
 })
 PRINCIPAL_EXTRA = {"Azzaro Sport": "aromatico", "CK One": "citrico", "We Are Tribe Intense": "aromatico"}
+
+# Árabes aprovados pelo Caio em 04/12/2026 (Lipx, Turathi Blue pela Sieno)
+# Fotos: endereço direto do Mercado Livre (IMGURL), sem cópia local.
+ML = "https://http2.mlstatic.com/"
+NOVOS2 = [
+    {"marca": "Maison Alhambra", "nome": "Salvo Intense", "tipo": "Eau de Parfum · 100 ml",
+     "frase": "Fresco, apimentado e marcante.", "notas": "Bergamota, lavanda, pimenta, ambroxan, baunilha",
+     "ocasiao": "Dia a dia, trabalho e noite", "link": "https://meli.la/1bVtYBN", "genero": "masculino"},
+    {"marca": "Lattafa", "nome": "The Kingdom", "tipo": "Eau de Parfum · 100 ml",
+     "frase": "Doce, aromático e envolvente.", "notas": "Lavanda, menta, tabaco, baunilha, fava tonka",
+     "ocasiao": "Noite, encontros e dias frios", "link": "https://meli.la/2Lpz6Ad", "genero": "masculino"},
+    {"marca": "Lattafa", "nome": "Asad Elixir", "tipo": "Eau de Parfum · 100 ml",
+     "frase": "Quente, esfumaçado e intenso.", "notas": "Pimenta rosa, açafrão, tabaco, cedro, baunilha, olíbano",
+     "ocasiao": "Noite, eventos e dias frios", "link": "https://meli.la/23Z2SFc", "genero": "masculino"},
+    {"marca": "Al Wataniah", "nome": "Sabah Al Ward", "tipo": "Eau de Parfum · 100 ml",
+     "frase": "Floral, doce e achocolatado.", "notas": "Tangerina, flor de laranjeira, cacau, jasmim, baunilha, fava tonka",
+     "ocasiao": "Noite, encontros e dias frios", "link": "https://meli.la/2hfFq53", "genero": "feminino"},
+    {"marca": "Al Wataniah", "nome": "Attar Al Wesal", "tipo": "Eau de Parfum · 100 ml",
+     "frase": "Doce, fresco e apimentado.", "notas": "Lavanda, pera, menta, canela, baunilha, cedro",
+     "ocasiao": "Dia a dia, noite e encontros", "link": "https://meli.la/2ku6eGG", "genero": "masculino"},
+    {"marca": "Al Wataniah", "nome": "Bareeq Al Dhahab", "tipo": "Eau de Parfum · 100 ml",
+     "frase": "Quente, ambarado e luxuoso.", "notas": "Rosa, açafrão, pimenta, incenso, âmbar, almíscar",
+     "ocasiao": "Noite, eventos e dias frios", "link": "https://meli.la/1RZ8RTf", "genero": "masculino"},
+    {"marca": "Afnan", "nome": "Turathi Blue", "tipo": "Eau de Parfum · 90 ml",
+     "frase": "Cítrico, fresco e magnético.", "notas": "Toranja, bergamota, tangerina, âmbar, madeiras, almíscar",
+     "ocasiao": "Dia a dia, trabalho e calor", "link": "https://meli.la/12soRzw", "genero": "masculino"},
+    {"marca": "Al Wataniah", "nome": "Sabah Al Ward Sugar", "tipo": "Eau de Parfum · 100 ml",
+     "frase": "Frutado, doce e radiante.", "notas": "Morango, framboesa, cereja, violeta, jasmim, baunilha, almíscar",
+     "ocasiao": "Dia a dia, encontros e calor", "link": "https://meli.la/13wD77t", "genero": "feminino"},
+    {"marca": "French Avenue", "nome": "Vulcan Feu", "tipo": "Eau de Parfum · 100 ml",
+     "frase": "Tropical, frutado e vibrante.", "notas": "Manga, limão, gengibre, jasmim, praliné, fava tonka, cedro",
+     "ocasiao": "Dia a dia, praia e calor", "link": "https://meli.la/1WXvhTo", "genero": "compartilhavel"},
+]
+IMGURL = {
+    "Salvo Intense": ML + "D_NQ_NP_622630-MLA118872271335_102026-O.webp",
+    "The Kingdom": ML + "D_NQ_NP_902829-MLA118703466941_102026-O.webp",
+    "Asad Elixir": ML + "D_NQ_NP_949443-MLA117938891922_102026-O.webp",
+    "Sabah Al Ward": ML + "D_NQ_NP_718533-MLA120742159426_112026-O.webp",
+    "Attar Al Wesal": ML + "D_NQ_NP_974011-MLB119302674737_102026-O-perfume-masculino-al-wataniah-attar-al-wesal-100ml-original.webp",
+    "Bareeq Al Dhahab": ML + "D_NQ_NP_885753-MLB117707696332_102026-O-perfume-arabe-al-wataniah-bareeq-al-dhahab-100ml-eau-de-parf.webp",
+    "Sabah Al Ward Sugar": ML + "D_NQ_NP_668593-MLA119018590799_102026-O.webp",
+    "Vulcan Feu": ML + "D_NQ_NP_779045-MLA122555260631_112026-O.webp",
+    "Turathi Blue": ML + "D_NQ_NP_747112-MLA118591165179_102026-O.webp",
+}
+for _p in NOVOS2:
+    _p["img"] = ""
+PERFUMES = PERFUMES + NOVOS2
+ARABES = list(ARABES) + [p["nome"] for p in NOVOS2]
+LEMBRA.update({
+    "Salvo Intense": ("Lembra o", "Sauvage", "Dior"),
+    "The Kingdom": ("Lembra o", "Le Male Elixir", "Jean Paul Gaultier"),
+    "Attar Al Wesal": ("Lembra o", "Ultra Male", "Jean Paul Gaultier"),
+    "Turathi Blue": ("Lembra o", "Tygar", "Bvlgari"),
+})
+INSPIRADO.update({"Vulcan Feu": ("Inspirado no", "God of Fire", "Stéphane Humbert Lucas")})
+_LIPX = ["Sabah Al Ward Sugar", "Vulcan Feu", "Salvo Intense", "The Kingdom", "Asad Elixir", "Sabah Al Ward", "Attar Al Wesal", "Bareeq Al Dhahab"]
+VENDEDOR.update({n: ("Lipx", "oficial") for n in _LIPX})
+VENDEDOR["Turathi Blue"] = ("Sieno", "lider")
+_NF = "NF-e verificada (nota fiscal)"
+CONFIANCA.update({
+    "Salvo Intense": ["Nota 4,7 · +10 mil vendidos", "Loja oficial Lipx · +250 mil vendas", _NF],
+    "The Kingdom": ["Nota 4,9 · +5 mil vendidos", "Loja oficial Lipx · +250 mil vendas", _NF],
+    "Asad Elixir": ["Nota 4,8 · +10 mil vendidos", "Loja oficial Lipx · +250 mil vendas", _NF],
+    "Sabah Al Ward": ["Nota 4,6 · +10 mil vendidos", "Loja oficial Lipx · +250 mil vendas", _NF],
+    "Attar Al Wesal": ["Nota 4,8 · +10 mil vendidos", "Loja oficial Lipx · +10 mil vendas", _NF],
+    "Bareeq Al Dhahab": ["Nota 4,7 · +10 mil vendidos", "Loja oficial Lipx · +250 mil vendas", _NF],
+    "Sabah Al Ward Sugar": ["Nota 4,8 · +10 mil vendidos", "Loja oficial Lipx · +250 mil vendas", _NF],
+    "Vulcan Feu": ["Nota 4,8 · +5 mil vendidos", "Loja oficial Lipx · +250 mil vendas", _NF],
+    "Turathi Blue": ["Nota 4,8 · +5 mil vendidos", "MercadoLíder Sieno · +750 mil vendas", _NF],
+})
+PRINCIPAL_EXTRA.update({"Elliur": "aromatico",
+    "Salvo Intense": "aromatico", "The Kingdom": "aromatico", "Asad Elixir": "especiado",
+    "Sabah Al Ward": "floral", "Attar Al Wesal": "aromatico", "Bareeq Al Dhahab": "oriental",
+    "Turathi Blue": "citrico", "Sabah Al Ward Sugar": "floral", "Vulcan Feu": "citrico",
+})
 
 cards = []
 for p in PERFUMES:

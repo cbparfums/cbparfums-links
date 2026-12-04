@@ -790,5 +790,54 @@
   "conferido": "2026-12-03T23:50",
   "vendedor": "Sieno",
   "parcelas": "12x R$ 32,18"
+ },
+ "https://meli.la/13wD77t": {
+  "nome": "Sabah Al Ward Sugar",
+  "tamanho": "",
+  "status": "ok",
+  "por": 138.61,
+  "de": 259.9,
+  "conferido": "2026-12-04T00:10",
+  "vendedor": "Lipx",
+  "obs": "R$ 117,82 no Pix"
+ },
+ "https://meli.la/1WXvhTo": {
+  "nome": "Vulcan Feu",
+  "tamanho": "",
+  "status": "ok",
+  "por": 305.18,
+  "de": 599.8,
+  "conferido": "2026-12-04T00:10",
+  "vendedor": "Lipx",
+  "obs": "R$ 274,66 no Pix"
+ },
+ "https://meli.la/2eMn5ey": {
+  "nome": "Elliur",
+  "tamanho": "",
+  "status": "ok",
+  "por": 260.55,
+  "de": 427.14,
+  "conferido": "2026-12-04T00:15",
+  "vendedor": "KLASSEY",
+  "parcelas": "12x R$ 25,49"
+ },
+ "https://meli.la/2y443XH": {
+  "nome": "Bossa",
+  "tamanho": "",
+  "status": "ok",
+  "por": 228,
+  "de": 265,
+  "conferido": "2026-12-04T00:15",
+  "vendedor": "VITRINE DIGITAL SHOP",
+  "parcelas": "12x R$ 22,57"
+ },
+ "https://meli.la/1TnxTyQ": {
+  "nome": "Egeo Vanilla Ubesession",
+  "tamanho": "",
+  "status": "ok",
+  "por": 139,
+  "conferido": "2026-12-04T00:15",
+  "vendedor": "passosbarbara",
+  "parcelas": "12x R$ 13,74"
  }
 }
