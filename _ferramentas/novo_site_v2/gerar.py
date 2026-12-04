@@ -668,7 +668,7 @@ def pg_home():
 
 <section class="section dark"><div class="wrap"><div class="cta-band">
  <div><p class="eyebrow">Descubra seu perfume ideal</p><h2>Não sabe por onde começar?</h2>
- <p class="lead">Responda 7 perguntas rápidas sobre o que você gosta, onde vai usar e quanto quer investir. Mostramos os perfumes que mais combinam e o porquê de cada um.</p></div>
+ <p class="lead">Responda 8 perguntas rápidas sobre o que você gosta, onde vai usar e quanto quer investir. Mostramos os perfumes que mais combinam e o porquê de cada um.</p></div>
  <a class="btn btn-gold" href="{url('descubra/')}">Fazer o teste</a>
 </div></div></section>
 
@@ -807,25 +807,36 @@ def pg_perfume(p):
     write(path + "index.html", h + rodape())
 
 
+def linha(nome):
+    """Linha do perfume (Asad, Khamrah, Invictus...) para não repetir a mesma família no topo do teste."""
+    w = slugify(nome).split("-")
+    return "-".join(w[:2]) if len(w) > 1 and len(w[0]) <= 3 else w[0]
+
+
 def pg_descubra():
     dados = [{"nome": p["nome"], "marca": p["marca"], "genero": p["genero"], "familias": p["familias"], "ocasioes": p["ocasioes"],
               "estacoes": p["estacoes"], "intensidade": p["intensidade"], "preco": p["preco"], "pct": p["pct"], "tipo": p["tipo"].split(" · ")[0],
               "notas": p["notas"], "ocasiaoTxt": p["ocasiao"], "refs": [slugify(p["insp"][1])] if p["insp"] else [],
+              "cats": p["cats"], "linha": linha(p["nome"]),
               "lembra": f'{p["insp"][0]} {p["insp"][1]}, da {p["insp"][2]}' if p["insp"] else "",
               "img": foto(p), "url": url("perfume/" + p["slug"] + "/")} for p in PERF]
-    refs = {}
+    refs, cont = {}, {}
     for p in PERF:
         if p["insp"]:
-            refs[slugify(p["insp"][1])] = [slugify(p["insp"][1]), p["insp"][1], p["insp"][2]]
+            k = slugify(p["insp"][1])
+            refs[k] = [k, p["insp"][1], p["insp"][2]]
+            cont[k] = cont.get(k, 0) + 1
+    # catálogo grande: mostra só as referências mais comuns (mais perfumes parecidos no site)
+    refs = {k: refs[k] for k in sorted(refs, key=lambda k: (-cont[k], refs[k][1]))[:16]}
     fam = [[k, n, d.split(".")[0]] for k, n, d in FAMILIAS if any(k in p["familias"] for p in PERF)]
     j = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
     h = head("Descubra seu perfume ideal | C&B Parfums",
-             "Teste rápido de 7 perguntas: diga o que você gosta, onde vai usar e quanto quer investir, e veja os perfumes que mais combinam com você.",
+             "Teste rápido de 8 perguntas: diga o que você gosta, onde vai usar e quanto quer investir, e veja os perfumes que mais combinam com você.",
              "descubra/", ld=[ld_crumbs(("descubra/", "Descubra seu perfume"))]) + topo("descubra")
     h += f"""<section class="page-head" style="padding-bottom:0"><div class="wrap">
  {crumbs((None, 'Descubra seu perfume ideal'))}
  <p class="eyebrow">Teste de 1 minuto</p><h1>Descubra seu perfume ideal</h1>
- <p class="lead">Sete perguntas sobre o seu gosto. No final, mostramos os perfumes do site que mais combinam com você e explicamos o porquê.</p>
+ <p class="lead">Oito perguntas rápidas sobre o seu gosto. No final, mostramos os perfumes do site que mais combinam com você e explicamos o porquê.</p>
 </div></section>
 <div class="wrap"><div class="quiz" id="quiz" data-catalogo="{url('perfumes/')}" data-wpp="{WHATSAPP}">
  <div class="q-progress" aria-hidden="true"><i></i></div>
