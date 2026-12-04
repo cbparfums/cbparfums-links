@@ -614,5 +614,34 @@
   "de": 399.9,
   "vendedor": "LAB 8",
   "parcelas": "12x R$ 16,90"
+ },
+ "https://meli.la/2qEEmmK": {
+  "nome": "Azzaro Sport",
+  "tamanho": "100 ml",
+  "status": "ok",
+  "por": 253.92,
+  "de": 389,
+  "conferido": "2026-12-03T22:50",
+  "vendedor": "Azzaro",
+  "obs": "R$ 241,22 no Pix"
+ },
+ "https://meli.la/1QvPSiK": {
+  "nome": "CK One",
+  "tamanho": "200 ml",
+  "status": "ok",
+  "por": 284.9,
+  "conferido": "2026-12-03T22:50",
+  "vendedor": "Rocha Importados",
+  "obs": "R$ 256,41 no Pix"
+ },
+ "https://meli.la/2jvjrff": {
+  "nome": "We Are Tribe Intense",
+  "tamanho": "90 ml",
+  "status": "ok",
+  "por": 156,
+  "de": 259,
+  "conferido": "2026-12-03T22:50",
+  "vendedor": "Benetton",
+  "parcelas": "12x R$ 15,42"
  }
 }

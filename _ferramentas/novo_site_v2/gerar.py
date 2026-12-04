@@ -33,6 +33,10 @@ E = lambda s: html.escape(str(s), quote=True)
 _src = open(os.path.join(SITE, "build.py")).read()
 _ns = {"__file__": os.path.join(SITE, "build.py")}
 exec(compile(_src[:_src.index("\ncards = []")], "build.py", "exec"), _ns)
+if PREVIA and os.path.exists(os.path.join(SITE, "previa_novos.py")):  # perfumes em teste, só na prévia
+    _nv = open(os.path.join(SITE, "previa_novos.py")).read()
+    exec(compile(_nv, "previa_novos.py", "exec"), _ns)
+    _src += _nv
 D = _ns
 IMGFILE = dict(re.findall(r'"nome": "([^"]+)",.*?"img": open\(f"\{DIR\}/([a-z0-9_]+)_b64\.txt"\)', _src, re.S))
 PRECOS = json.load(open(os.path.join(SITE, "precos.json")))
@@ -68,6 +72,7 @@ PRINCIPAL = {
     "Floratta Red Passion": "floral", "Club de Nuit Intense Man": "amadeirado", "MYSLF": "floral",
     "Supremacy Collector's Edition": "amadeirado",
 }
+PRINCIPAL.update(_ns.get("PRINCIPAL_EXTRA", {}))
 
 
 def familias(nome, notas):
