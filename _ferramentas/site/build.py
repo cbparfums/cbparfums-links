@@ -815,6 +815,22 @@ VENDEDOR["Angel"] = ("Mugler", "oficial")
 CONFIANCA["Angel"] = ["Nota 4,8 · +5 mil vendidos (100 ml)", "Loja oficial Mugler", "Entrega Full"]
 PRINCIPAL_EXTRA.update({"Angel": "gourmand"})
 
+# Pacific Aura (Rayhaan/Lipx) — aprovado pelo Caio em 04/12/2026
+PERFUMES = PERFUMES + [{
+    "marca": "Rayhaan", "nome": "Pacific Aura", "img": open(f"{DIR}/pacific_aura_b64.txt").read(),
+    "tipo": "Eau de Parfum · 100 ml",
+    "frase": "Cítrico, fresco e frutado.",
+    "notas": "Bergamota, menta, groselha preta, manjericão, figo, âmbar",
+    "ocasiao": "Dia a dia, trabalho e calor",
+    "link": "https://meli.la/2sPssnn",
+    "genero": "masculino",
+}]
+ARABES = list(ARABES) + ["Pacific Aura"]
+LEMBRA["Pacific Aura"] = ("Lembra o", "Pacific Chill", "Louis Vuitton")
+VENDEDOR["Pacific Aura"] = ("Lipx", "oficial")
+CONFIANCA["Pacific Aura"] = ["Nota 4,8 · +500 vendidos", "Loja oficial Lipx · +250 mil vendas", "NF-e verificada (nota fiscal)"]
+PRINCIPAL_EXTRA.update({"Pacific Aura": "citrico"})
+
 cards = []
 for p in PERFUMES:
     g = p.get("genero") or GENERO[p["nome"]]
