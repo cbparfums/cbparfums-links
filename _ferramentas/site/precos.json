@@ -950,5 +950,65 @@
   "nome": "Acqua di Giò",
   "tamanho": "150 ml",
   "conferido": "2026-12-04T11:35"
+ },
+ "https://meli.la/2NVfTuG": {
+  "status": "ok",
+  "vendedor": "Lipx",
+  "de": 389.9,
+  "por": 237.83,
+  "obs": "12x R$ 23,54",
+  "nome": "Fakhar Rose",
+  "tamanho": "",
+  "conferido": "2026-12-04T12:45"
+ },
+ "https://meli.la/33pd3XV": {
+  "status": "ok",
+  "vendedor": "WATHIQ PARFUMS",
+  "de": 345.27,
+  "por": 261.8,
+  "obs": "12x R$ 25,61",
+  "nome": "Eclaire",
+  "tamanho": "",
+  "conferido": "2026-12-04T12:45"
+ },
+ "https://meli.la/2ioWsXc": {
+  "status": "ok",
+  "vendedor": "KID'S LIFE",
+  "de": 299.0,
+  "por": 221.26,
+  "obs": "12x R$ 21,90",
+  "nome": "Asad",
+  "tamanho": "",
+  "conferido": "2026-12-04T12:45"
+ },
+ "https://meli.la/2jB155o": {
+  "status": "ok",
+  "vendedor": "Lipx",
+  "de": 299.0,
+  "por": 189.0,
+  "obs": "R$ 170,10 no Pix",
+  "nome": "Bade'e Al Oud for Glory",
+  "tamanho": "",
+  "conferido": "2026-12-04T12:45"
+ },
+ "https://meli.la/1Em36km": {
+  "status": "ok",
+  "vendedor": "Lipx",
+  "de": 249.9,
+  "por": 166.94,
+  "obs": "R$ 150,25 no Pix",
+  "nome": "Qaed Al Fursan",
+  "tamanho": "",
+  "conferido": "2026-12-04T12:45"
+ },
+ "https://meli.la/2Rs6tAT": {
+  "status": "ok",
+  "vendedor": "Lipx",
+  "de": 253.9,
+  "por": 198.04,
+  "obs": "12x R$ 19,60",
+  "nome": "Khamrah Qahwa",
+  "tamanho": "",
+  "conferido": "2026-12-04T12:45"
  }
 }
