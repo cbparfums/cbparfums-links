@@ -288,9 +288,6 @@ CATEGORIAS = [
     ("perfumes-femininos", "Femininos", "Perfumes femininos", "Perfumes femininos originais com desconto",
      "Florais, gourmands e orientais femininos, de Good Girl a Libre, com preço conferido e loja identificada.",
      lambda p: p["genero"] == "feminino"),
-    ("perfumes-compartilhaveis", "Compartilháveis", "Perfumes compartilháveis (unissex)", "Perfumes unissex e compartilháveis",
-     "Fragrâncias que funcionam em qualquer pele: cítricas, especiadas e gourmands para dividir com quem você quiser.",
-     lambda p: p["genero"] == "compartilhavel"),
     ("perfumes-arabes", "Árabes", "Perfumes árabes", "Perfumes árabes originais: Lattafa, Armaf, Bidaya e mais",
      "Perfumes das casas árabes, conhecidos pela intensidade e pelo preço acessível. Indicamos quando um deles lembra uma fragrância de nicho.",
      lambda p: "arabes" in p["cats"]),
@@ -546,7 +543,7 @@ def catalogo(lista, origem, filtros=True, ordem="destaque", mostrar_genero=True)
     chips = ""
     if filtros:
         g = "".join(f'<button class="chip" type="button" data-f="genero" data-v="{k}" aria-pressed="false">{v}</button>'
-                    for k, v in [("todos", "Todos"), ("masculino", "Masculinos"), ("feminino", "Femininos"), ("compartilhavel", "Compartilháveis")]) if mostrar_genero else ""
+                    for k, v in [("todos", "Todos"), ("masculino", "Masculinos"), ("feminino", "Femininos")]) if mostrar_genero else ""
         c = "".join(f'<button class="chip" type="button" data-f="cat" data-v="{k}" aria-pressed="false">{v}</button>'
                     for k, v in [("ofertas", "Com desconto"), ("arabes", "Árabes"), ("importados", "Importados"), ("nicho", "Inspirados em nicho"), ("nacionais", "Nacionais")])
         fams = "".join(f'<option value="{k}">{n}</option>' for k, n, _ in FAMILIAS if any(k in p["familias"] for p in lista))

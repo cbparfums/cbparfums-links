@@ -8,7 +8,7 @@
   var REFS = JSON.parse(document.getElementById("quiz-refs").textContent);
 
   var steps = [
-    { k: "genero", t: "Para quem é o perfume?", d: "Os compartilháveis (unissex) entram nas duas opções.", two: true, opts: [
+    { k: "genero", t: "Para quem é o perfume?", d: "", two: true, opts: [
       ["masculino", "Masculino", ""], ["feminino", "Feminino", ""], ["todos", "Tanto faz", "Mostro todos os estilos"]] },
     { k: "familias", multi: 3, t: "Que tipo de cheiro te atrai?", d: "Escolha até três.", two: true,
       opts: FAM.map(function (f) { return [f[0], f[1], f[2]]; }) },

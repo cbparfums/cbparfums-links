@@ -873,6 +873,13 @@ CONFIANCA["212 VIP Rosé"] = ["+5 mil vendidos", "Loja oficial Carolina Herrera"
 PRINCIPAL_EXTRA.update({"La Vie Est Belle": "gourmand", "Acqua di Giò": "aquatico", "212 VIP Rosé": "floral"})
 OFERTAS.update({"La Vie Est Belle": 41, "Acqua di Giò": 32, "212 VIP Rosé": 43})
 
+# Sem aba Compartilháveis (Caio 04/12): cada perfume vai para Masculino ou Feminino
+for _p in PERFUMES:
+    _g = _p.get("genero") or GENERO.get(_p["nome"])
+    if _g == "compartilhavel":
+        _p["genero"] = "feminino" if _p["nome"] in ("Maktub Gold", "Maktub La Vie", "Bossa", "Egeo Vanilla Ubesession") else "masculino"
+        GENERO[_p["nome"]] = _p["genero"]
+
 cards = []
 for p in PERFUMES:
     g = p.get("genero") or GENERO[p["nome"]]
