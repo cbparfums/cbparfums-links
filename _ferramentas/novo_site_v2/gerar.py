@@ -284,10 +284,10 @@ CATEGORIAS = [
     # slug, rótulo curto, título h1, título <title>, descrição, filtro
     ("perfumes-masculinos", "Masculinos", "Perfumes masculinos", "Perfumes masculinos originais com desconto",
      "Dos frescos para o trabalho aos ambarados para a noite: perfumes masculinos originais, com o preço conferido no Mercado Livre e a loja que vende cada um.",
-     lambda p: p["genero"] in ("masculino", "compartilhavel")),
+     lambda p: p["genero"] == "masculino"),  # unissex ficam só em Compartilháveis (Caio 04/12)
     ("perfumes-femininos", "Femininos", "Perfumes femininos", "Perfumes femininos originais com desconto",
      "Florais, gourmands e orientais femininos, de Good Girl a Libre, com preço conferido e loja identificada.",
-     lambda p: p["genero"] in ("feminino", "compartilhavel")),
+     lambda p: p["genero"] == "feminino"),
     ("perfumes-compartilhaveis", "Compartilháveis", "Perfumes compartilháveis (unissex)", "Perfumes unissex e compartilháveis",
      "Fragrâncias que funcionam em qualquer pele: cítricas, especiadas e gourmands para dividir com quem você quiser.",
      lambda p: p["genero"] == "compartilhavel"),
