@@ -921,26 +921,6 @@
   "tamanho": "200 ml",
   "conferido": "2026-12-04T11:00"
  },
- "https://meli.la/14PxnK3": {
-  "status": "ok",
-  "vendedor": "Auma Perfumaria",
-  "de": 819.85,
-  "por": 579.99,
-  "obs": "10x R$ 58 sem juros",
-  "nome": "Acqua di Giò",
-  "tamanho": "100 ml",
-  "conferido": "2026-12-04T11:00"
- },
- "https://meli.la/2zo7buK": {
-  "status": "ok",
-  "vendedor": "Auma Perfumaria",
-  "de": 630.85,
-  "por": 482.89,
-  "obs": "9x R$ 53,65 sem juros",
-  "nome": "Acqua di Giò",
-  "tamanho": "50 ml",
-  "conferido": "2026-12-04T11:00"
- },
  "https://meli.la/2kKKL9H": {
   "status": "ok",
   "vendedor": "Carolina Herrera",
@@ -960,5 +940,15 @@
   "nome": "212 VIP Rosé",
   "tamanho": "50 ml",
   "conferido": "2026-12-04T11:00"
+ },
+ "https://meli.la/25QXvy5": {
+  "status": "ok",
+  "vendedor": "Armani Beauty",
+  "de": 1009.0,
+  "por": 679.26,
+  "obs": "R$ 645,29 com cupom",
+  "nome": "Acqua di Giò",
+  "tamanho": "150 ml",
+  "conferido": "2026-12-04T11:35"
  }
 }

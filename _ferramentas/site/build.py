@@ -665,6 +665,7 @@ OFERTAS = {  # descontos conferidos em 01/12 (só sem cupom/Pix, mínimo 20%)
     "Stronger With You Powerfully": 24, "Phantom": 24, "Le Beau Le Parfum": 24,
     "Effervescent": 21, "Good Girl Jasmine Absolute": 20,
 }
+
 OCULTOS = set()  # anúncio pausado / link quebrado (Elliur, Bossa e Egeo voltaram em 04/12 com novos vendedores)
 PERFUMES = [p for p in PERFUMES if p["nome"] not in OCULTOS]
 BTN_OF = '<button type="button" id="f-ofertas" data-f="ofertas" aria-pressed="false">Ofertas</button>' if OFERTAS else ''
@@ -830,6 +831,47 @@ LEMBRA["Pacific Aura"] = ("Lembra o", "Pacific Chill", "Louis Vuitton")
 VENDEDOR["Pacific Aura"] = ("Lipx", "oficial")
 CONFIANCA["Pacific Aura"] = ["Nota 4,8 · +500 vendidos", "Loja oficial Lipx · +250 mil vendas", "NF-e verificada (nota fiscal)"]
 PRINCIPAL_EXTRA.update({"Pacific Aura": "citrico"})
+
+
+# La Vie Est Belle, Acqua di Giò EDT e 212 VIP Rosé — aprovados pelo Caio em 04/12/2026 (só lojas oficiais das marcas)
+PERFUMES = PERFUMES + [{
+    "marca": "Lancôme", "nome": "La Vie Est Belle", "img": open(f"{DIR}/la_vie_est_belle_b64.txt").read(),
+    "tipo": "Eau de Parfum · 30 a 150 ml",
+    "frase": "Doce, elegante e marcante.",
+    "notas": "Íris, pralinê, baunilha, patchouli, pera, groselha preta",
+    "ocasiao": "Noite, encontros e dias frios",
+    "link": "https://meli.la/1maVSZF",
+    "links": [("100 ml", "https://meli.la/1maVSZF"), ("50 ml", "https://meli.la/1GDqh3H"),
+              ("30 ml", "https://meli.la/2sSJJGD"), ("150 ml", "https://meli.la/1SckMmz")],
+    "genero": "feminino",
+}, {
+    "marca": "Giorgio Armani", "nome": "Acqua di Giò", "img": open(f"{DIR}/acqua_di_gio_b64.txt").read(),
+    "tipo": "Eau de Toilette · 150 e 200 ml",
+    "frase": "Fresco, aquático e clássico.",
+    "notas": "Notas marinhas, bergamota, jasmim, alecrim, cedro, patchouli",
+    "ocasiao": "Dia a dia, trabalho e calor",
+    "link": "https://meli.la/25QXvy5",
+    "links": [("150 ml", "https://meli.la/25QXvy5"), ("200 ml", "https://meli.la/2Nv7wKU")],
+    "genero": "masculino",
+}, {
+    "marca": "Carolina Herrera", "nome": "212 VIP Rosé", "img": open(f"{DIR}/vip_rose_b64.txt").read(),
+    "tipo": "Eau de Parfum · 50 e 80 ml",
+    "frase": "Floral, frutado e festivo.",
+    "notas": "Champanhe rosé, pimenta rosa, flor de pêssego, almíscar, madeiras",
+    "ocasiao": "Festas, saídas e dia a dia",
+    "link": "https://meli.la/2kKKL9H",
+    "links": [("80 ml", "https://meli.la/2kKKL9H"), ("50 ml", "https://meli.la/1novcjV")],
+    "genero": "feminino",
+}]
+DESIGNERS = list(DESIGNERS) + ["La Vie Est Belle", "Acqua di Giò", "212 VIP Rosé"]
+VENDEDOR["La Vie Est Belle"] = ("Lancôme", "oficial")
+VENDEDOR["Acqua di Giò"] = ("Armani Beauty", "oficial")
+VENDEDOR["212 VIP Rosé"] = ("Carolina Herrera", "oficial")
+CONFIANCA["La Vie Est Belle"] = ["Nota 4,8 · +50 mil vendidos", "Loja oficial Lancôme", "Entrega Full"]
+CONFIANCA["Acqua di Giò"] = ["Nota 4,7 · +1.000 vendidos (200 ml)", "Loja oficial Armani Beauty", "NF-e verificada (nota fiscal)"]
+CONFIANCA["212 VIP Rosé"] = ["+5 mil vendidos", "Loja oficial Carolina Herrera", "Entrega Full"]
+PRINCIPAL_EXTRA.update({"La Vie Est Belle": "gourmand", "Acqua di Giò": "aquatico", "212 VIP Rosé": "floral"})
+OFERTAS.update({"La Vie Est Belle": 41, "Acqua di Giò": 32, "212 VIP Rosé": 43})
 
 cards = []
 for p in PERFUMES:
