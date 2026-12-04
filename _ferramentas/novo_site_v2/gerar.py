@@ -190,7 +190,8 @@ for ordem, p in enumerate(D["PERFUMES"]):
         "notas": p["notas"], "ocasiao": p["ocasiao"], "genero": g, "ofertas": ofs, "ok": ok, "melhor": melhor,
         "preco": min(o["ref"] for o in ok), "pct": pct, "familias": familias(nome, p["notas"]),
         "ocasioes": oc, "estacoes": est, "intensidade": intensidade(p["tipo"]), "insp": insp,
-        "nicho": nome in D["INSPIRADO"], "cats": cats, "ordem": ordem, "img_b64": IMGFILE[nome],
+        "nicho": nome in D["INSPIRADO"], "cats": cats, "ordem": ordem, "img_b64": IMGFILE.get(nome),
+        "img_url": D.get("IMGURL", {}).get(nome),
         "confianca": D["CONFIANCA"].get(nome, []),
         "conferido": max(o.get("conferido", "") for o in ok),
     })
@@ -205,6 +206,13 @@ def url(path=""):
     return BASE + path.lstrip("/")
 
 
+def foto(p, ext="webp", absoluto=False):
+    """Endereço da foto do perfume: cópia local ou, se houver, a foto do Mercado Livre."""
+    if p.get("img_url"):
+        return p["img_url"] if ext == "webp" else re.sub(r"\.webp$", ".jpg", p["img_url"])
+    return (DOMINIO + "/" if absoluto else BASE) + "assets/img/" + p["slug"] + "." + ext
+
+
 # ---------------------------------------------------------------- arquivos estáticos
 ASSETS = os.path.join(OUT, "assets")
 
@@ -216,6 +224,8 @@ def preparar_assets():
     for f in ("site.css", "site.js", "quiz.js", "hero.webp", "hero-480.webp"):
         shutil.copy(os.path.join(AQUI, "static", f), os.path.join(ASSETS, f))
     for p in PERF:
+        if p["img_url"]:  # foto direto do Mercado Livre (sem cópia local)
+            continue
         raw = open(os.path.join(SITE, p["img_b64"] + "_b64.txt")).read().split(",")[-1]
         im = Image.open(io.BytesIO(base64.b64decode(raw))).convert("RGB")
         im.save(os.path.join(ASSETS, "img", p["slug"] + ".webp"), quality=84, method=6)
@@ -491,7 +501,7 @@ def card(p, origem, i=99, rico=False):
     busca = " ".join([p["nome"], p["marca"], p["notas"], " ".join(FAM_NOME[f] for f in p["familias"]), (p["insp"][1] if p["insp"] else "")])
     lazy = 'loading="lazy" decoding="async"' if i > 3 else 'fetchpriority="high"' if i == 0 else ""
     return f"""<article class="card" data-slug="{p['slug']}" data-nome="{E(p['nome'].lower())}" data-genero="{p['genero']}" data-cats="{' '.join(p['cats'])}" data-familias="{' '.join(p['familias'])}" data-marca="{slugify(p['marca'])}" data-ocasioes="{' '.join(p['ocasioes'])}" data-preco="{p['preco']}" data-pct="{p['pct']}" data-ordem="{p['ordem']}" data-busca="{E(busca)}" data-conferido="{o.get('conferido', '')}">
- <a class="card-img" href="{url('perfume/' + p['slug'] + '/')}" tabindex="-1" aria-hidden="true"><img src="{url('assets/img/' + p['slug'] + '.webp')}" alt="" width="300" height="360" {lazy}></a>
+ <a class="card-img" href="{url('perfume/' + p['slug'] + '/')}" tabindex="-1" aria-hidden="true"><img src="{foto(p)}" alt="" width="300" height="360" {lazy}></a>
  {badges}
  <button class="fav" type="button" data-slug="{p['slug']}" aria-pressed="false" aria-label="Salvar {E(p['nome'])} nos favoritos">{IC['heart']}</button>
  <div class="card-body">
@@ -589,8 +599,8 @@ def pg_home():
             continue
         r = BY.get(pref.get(slug)) if BY.get(pref.get(slug)) in lista else next((p for p in lista if p["slug"] not in usados), lista[0])
         usados.add(r["slug"])
-        tiles.append(f'<a class="tile" href="{url(slug + "/")}"><img src="{url("assets/img/" + r["slug"] + ".webp")}" alt="" width="150" height="180" loading="lazy"><strong>{rot}</strong><span>{len(lista)} perfumes</span></a>')
-    tiles.append(f'<a class="tile" href="{url("ofertas/")}"><img src="{url("assets/img/" + destaque[0]["slug"] + ".webp")}" alt="" width="150" height="180" loading="lazy"><strong>Melhores ofertas</strong><span>{len(ofertas)} com {OFERTA_MIN}% ou mais</span></a>')
+        tiles.append(f'<a class="tile" href="{url(slug + "/")}"><img src="{foto(r)}" alt="" width="150" height="180" loading="lazy"><strong>{rot}</strong><span>{len(lista)} perfumes</span></a>')
+    tiles.append(f'<a class="tile" href="{url("ofertas/")}"><img src="{foto(destaque[0])}" alt="" width="150" height="180" loading="lazy"><strong>Melhores ofertas</strong><span>{len(ofertas)} com {OFERTA_MIN}% ou mais</span></a>')
     fams = ""
     for k, n, d in FAMILIAS:
         c = sum(1 for p in PERF if k in p["familias"])
@@ -760,11 +770,11 @@ def pg_perfume(p):
                   **({"seller": {"@type": "Organization", "name": o["vendedor"]}} if o.get("vendedor") else {})} for o in p["ok"]]
     ld = [ld_crumbs(("perfumes/", "Perfumes"), (path, p["nome"])),
           {"@context": "https://schema.org", "@type": "Product", "name": p["nome"], "brand": {"@type": "Brand", "name": p["marca"]},
-           "image": f"{DOMINIO}/assets/img/{p['slug']}.jpg", "description": f"{p['frase']} Notas principais: {p['notas']}.",
+           "image": foto(p, "jpg", True), "description": f"{p['frase']} Notas principais: {p['notas']}.",
            "category": "Perfume", "offers": offers_ld}]
-    h = head(title + " | C&B Parfums", desc, path, img=f"{DOMINIO}/assets/img/{p['slug']}.jpg", ld=ld) + topo("perfumes")
+    h = head(title + " | C&B Parfums", desc, path, img=foto(p, "jpg", True), ld=ld) + topo("perfumes")
     h += f"""<div class="wrap"><div class="pdp">
- <div class="pdp-media"><img src="{url('assets/img/' + p['slug'] + '.webp')}" alt="Frasco do perfume {E(p['nome'])}, de {E(p['marca'])}" width="300" height="360" fetchpriority="high"></div>
+ <div class="pdp-media"><img src="{foto(p)}" alt="Frasco do perfume {E(p['nome'])}, de {E(p['marca'])}" width="300" height="360" fetchpriority="high"></div>
  <div>
   {crumbs(('perfumes/', 'Perfumes'), (None, p['nome']))}
   <p class="brand">{E(p['marca'])}</p>
@@ -805,7 +815,7 @@ def pg_descubra():
               "estacoes": p["estacoes"], "intensidade": p["intensidade"], "preco": p["preco"], "pct": p["pct"], "tipo": p["tipo"].split(" · ")[0],
               "notas": p["notas"], "ocasiaoTxt": p["ocasiao"], "refs": [slugify(p["insp"][1])] if p["insp"] else [],
               "lembra": f'{p["insp"][0]} {p["insp"][1]}, da {p["insp"][2]}' if p["insp"] else "",
-              "img": url("assets/img/" + p["slug"] + ".webp"), "url": url("perfume/" + p["slug"] + "/")} for p in PERF]
+              "img": foto(p), "url": url("perfume/" + p["slug"] + "/")} for p in PERF]
     refs = {}
     for p in PERF:
         if p["insp"]:
@@ -978,7 +988,7 @@ def pg_comparar(a, b):
         ("Preço por ml", lambda p: (lambda m: f'{brl(m[0])} ({m[2]} ml)' if m else "—")(melhor_por_ml(p))),
     ]
     tabela = "".join(f"<tr><th scope=\"row\">{r}</th><td>{f(a)}</td><td>{f(b)}</td></tr>" for r, f in linhas)
-    cab = "".join(f"""<div class="cmp-head"><a href="{url('perfume/' + p['slug'] + '/')}"><img src="{url('assets/img/' + p['slug'] + '.webp')}" alt="Frasco do {E(p['nome'])}" width="300" height="360"></a>
+    cab = "".join(f"""<div class="cmp-head"><a href="{url('perfume/' + p['slug'] + '/')}"><img src="{foto(p)}" alt="Frasco do {E(p['nome'])}" width="300" height="360"></a>
  <p class="card-brand">{E(p['marca'])}</p><h2 class="cmp-name"><a href="{url('perfume/' + p['slug'] + '/')}">{E(p['nome'])}</a></h2>
  <p class="card-price">{preco_html(p['melhor'])}</p>
  {link_oferta(p, p['melhor'], 'btn btn-gold btn-block', 'Ver oferta na loja', 'comparacao')}</div>""" for p in (a, b))
@@ -1019,7 +1029,7 @@ def secao_orcamento():
         piso = teto
         if not lista:
             continue
-        itens = "".join(f'<li><a href="{url("perfume/" + p["slug"] + "/")}"><img src="{url("assets/img/" + p["slug"] + ".webp")}" alt="" width="60" height="72" loading="lazy"><span><b>{E(p["nome"])}</b><small>{E(p["marca"])}</small></span><em>{brl(p["preco"])}</em></a></li>' for p in faixa[:3])
+        itens = "".join(f'<li><a href="{url("perfume/" + p["slug"] + "/")}"><img src="{foto(p)}" alt="" width="60" height="72" loading="lazy"><span><b>{E(p["nome"])}</b><small>{E(p["marca"])}</small></span><em>{brl(p["preco"])}</em></a></li>' for p in faixa[:3])
         cols += f'<div class="budget"><p class="eyebrow">Até {brl(teto)}</p><ul>{itens}</ul><a class="more" href="{url(slug + "/")}">Ver os {len(lista)} perfumes</a></div>'
     return f"""<section class="section" style="padding-top:8px" aria-labelledby="t-orc"><div class="wrap">
  <div class="section-head"><div><p class="eyebrow">Por orçamento</p><h2 id="t-orc">Quanto você quer investir?</h2>

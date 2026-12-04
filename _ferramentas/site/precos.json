@@ -682,5 +682,74 @@
   "conferido": "2026-12-03T23:40",
   "vendedor": "RAVISTORESP",
   "parcelas": "12x R$ 23,66"
+ },
+ "https://meli.la/1bVtYBN": {
+  "nome": "Salvo Intense",
+  "tamanho": "",
+  "status": "ok",
+  "por": 215.9,
+  "de": 277.9,
+  "conferido": "2026-12-03T23:50",
+  "vendedor": "Lipx",
+  "obs": "R$ 194,31 no Pix"
+ },
+ "https://meli.la/2Lpz6Ad": {
+  "nome": "The Kingdom",
+  "tamanho": "",
+  "status": "ok",
+  "por": 225.5,
+  "de": 299.8,
+  "conferido": "2026-12-03T23:50",
+  "vendedor": "Lipx",
+  "obs": "R$ 202,95 no Pix"
+ },
+ "https://meli.la/23Z2SFc": {
+  "nome": "Asad Elixir",
+  "tamanho": "",
+  "status": "ok",
+  "por": 256.22,
+  "de": 369.9,
+  "conferido": "2026-12-03T23:50",
+  "vendedor": "Lipx",
+  "obs": "R$ 217,79 no Pix"
+ },
+ "https://meli.la/2hfFq53": {
+  "nome": "Sabah Al Ward",
+  "tamanho": "",
+  "status": "ok",
+  "por": 141.98,
+  "de": 214.9,
+  "conferido": "2026-12-03T23:50",
+  "vendedor": "Lipx",
+  "obs": "R$ 123,52 no Pix"
+ },
+ "https://meli.la/2ku6eGG": {
+  "nome": "Attar Al Wesal",
+  "tamanho": "",
+  "status": "ok",
+  "por": 169.99,
+  "de": 325.99,
+  "conferido": "2026-12-03T23:50",
+  "vendedor": "Lipx",
+  "obs": "R$ 152,99 no Pix"
+ },
+ "https://meli.la/1RZ8RTf": {
+  "nome": "Bareeq Al Dhahab",
+  "tamanho": "",
+  "status": "ok",
+  "por": 143.9,
+  "de": 249.9,
+  "conferido": "2026-12-03T23:50",
+  "vendedor": "Lipx",
+  "obs": "R$ 122,31 no Pix"
+ },
+ "https://meli.la/12soRzw": {
+  "nome": "Turathi Blue",
+  "tamanho": "90 ml",
+  "status": "ok",
+  "por": 328.99,
+  "conferido": "2026-12-03T23:50",
+  "vendedor": "Sieno",
+  "parcelas": "12x R$ 32,18"
  }
 }
