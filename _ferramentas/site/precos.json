@@ -860,5 +860,15 @@
   "vendedor": "Mugler",
   "parcelas": "10x R$ 86,90 sem juros",
   "obs": "R$ 825,55 com cupom"
+ },
+ "https://meli.la/2sPssnn": {
+  "nome": "Pacific Aura",
+  "tamanho": "",
+  "status": "ok",
+  "por": 223.44,
+  "de": 399,
+  "conferido": "2026-12-04T10:50",
+  "vendedor": "Lipx",
+  "obs": "R$ 212,27 no Pix"
  }
 }
