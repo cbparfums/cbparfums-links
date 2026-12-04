@@ -643,5 +643,44 @@
   "conferido": "2026-12-03T22:50",
   "vendedor": "Benetton",
   "parcelas": "12x R$ 15,42"
+ },
+ "https://meli.la/1TxyKBx": {
+  "nome": "Yara",
+  "tamanho": "",
+  "status": "ok",
+  "por": 228.38,
+  "de": 258.9,
+  "conferido": "2026-12-03T23:40",
+  "vendedor": "Lipx",
+  "obs": "R$ 194,12 no Pix"
+ },
+ "https://meli.la/1BZvRi8": {
+  "nome": "Supremacy Collector's Edition",
+  "tamanho": "",
+  "status": "ok",
+  "por": 490.1,
+  "de": 689.9,
+  "conferido": "2026-12-03T23:40",
+  "vendedor": "Lipx",
+  "obs": "R$ 450,10 no Pix"
+ },
+ "https://meli.la/1YwrRyZ": {
+  "nome": "Habibi King",
+  "tamanho": "",
+  "status": "ok",
+  "por": 274.54,
+  "de": 289,
+  "conferido": "2026-12-03T23:40",
+  "vendedor": "KLASSEY",
+  "parcelas": "12x R$ 26,86"
+ },
+ "https://meli.la/1dm1LCv": {
+  "nome": "Khamrah",
+  "tamanho": "",
+  "status": "ok",
+  "por": 239,
+  "conferido": "2026-12-03T23:40",
+  "vendedor": "RAVISTORESP",
+  "parcelas": "12x R$ 23,66"
  }
 }
