@@ -870,5 +870,95 @@
   "conferido": "2026-12-04T10:50",
   "vendedor": "Lipx",
   "obs": "R$ 212,27 no Pix"
+ },
+ "https://meli.la/2sSJJGD": {
+  "status": "ok",
+  "vendedor": "Lancôme",
+  "de": 539.0,
+  "por": 318.34,
+  "obs": "5% OFF com cupom",
+  "nome": "La Vie Est Belle",
+  "tamanho": "30 ml",
+  "conferido": "2026-12-04T11:00"
+ },
+ "https://meli.la/1GDqh3H": {
+  "status": "ok",
+  "vendedor": "Lancôme",
+  "de": 829.0,
+  "por": 522.59,
+  "obs": "10x R$ 52,26 sem juros",
+  "nome": "La Vie Est Belle",
+  "tamanho": "50 ml",
+  "conferido": "2026-12-04T11:00"
+ },
+ "https://meli.la/1maVSZF": {
+  "status": "ok",
+  "vendedor": "Lancôme",
+  "de": 1129.0,
+  "por": 664.24,
+  "obs": "R$ 631,03 com cupom",
+  "nome": "La Vie Est Belle",
+  "tamanho": "100 ml",
+  "conferido": "2026-12-04T11:00"
+ },
+ "https://meli.la/1SckMmz": {
+  "status": "ok",
+  "vendedor": "Lancôme",
+  "de": 1429.0,
+  "por": 814.79,
+  "obs": "R$ 733,31 com cupom",
+  "nome": "La Vie Est Belle",
+  "tamanho": "150 ml",
+  "conferido": "2026-12-04T11:00"
+ },
+ "https://meli.la/2Nv7wKU": {
+  "status": "ok",
+  "vendedor": "Armani Beauty",
+  "de": 1129.0,
+  "por": 663.14,
+  "obs": "R$ 629,98 com cupom",
+  "nome": "Acqua di Giò",
+  "tamanho": "200 ml",
+  "conferido": "2026-12-04T11:00"
+ },
+ "https://meli.la/14PxnK3": {
+  "status": "ok",
+  "vendedor": "Auma Perfumaria",
+  "de": 819.85,
+  "por": 579.99,
+  "obs": "10x R$ 58 sem juros",
+  "nome": "Acqua di Giò",
+  "tamanho": "100 ml",
+  "conferido": "2026-12-04T11:00"
+ },
+ "https://meli.la/2zo7buK": {
+  "status": "ok",
+  "vendedor": "Auma Perfumaria",
+  "de": 630.85,
+  "por": 482.89,
+  "obs": "9x R$ 53,65 sem juros",
+  "nome": "Acqua di Giò",
+  "tamanho": "50 ml",
+  "conferido": "2026-12-04T11:00"
+ },
+ "https://meli.la/2kKKL9H": {
+  "status": "ok",
+  "vendedor": "Carolina Herrera",
+  "de": 911.9,
+  "por": 519.0,
+  "obs": "R$ 451,53 no Pix",
+  "nome": "212 VIP Rosé",
+  "tamanho": "80 ml",
+  "conferido": "2026-12-04T11:00"
+ },
+ "https://meli.la/1novcjV": {
+  "status": "ok",
+  "vendedor": "Carolina Herrera",
+  "de": 699.0,
+  "por": 580.16,
+  "obs": "12x R$ 56,10",
+  "nome": "212 VIP Rosé",
+  "tamanho": "50 ml",
+  "conferido": "2026-12-04T11:00"
  }
 }
