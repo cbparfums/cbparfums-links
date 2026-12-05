@@ -119,7 +119,7 @@
     // não repete a mesma linha (ex.: três Asad) no topo; os repetidos vão para o fim
     var seen = {}, top = [], rest = [];
     all.forEach(function (r) { if (seen[r.p.linha]) rest.push(r); else { seen[r.p.linha] = 1; top.push(r); } });
-    var list = top.concat(rest), shown = 9;
+    var list = top.concat(rest), shown = 5;  // só os 5 que mais combinam (Caio 05/12)
     var wrap = el("div", "q-step");
     wrap.appendChild(el("p", "eyebrow", "Sua seleção"));
     var h = el("h2", null, list.length ? "Perfumes que combinam com você" : "Nenhum perfume com esse filtro"); h.tabIndex = -1; wrap.appendChild(h);
@@ -141,14 +141,6 @@
     }
     list.slice(0, shown).forEach(function (r) { grid.appendChild(cardOf(r)); });
     wrap.appendChild(grid);
-    if (list.length > shown) {
-      var more = el("button", "btn btn-ghost", "Ver mais opções"); more.type = "button"; more.style.marginTop = "18px";
-      more.addEventListener("click", function () {
-        list.slice(shown, shown + 9).forEach(function (r) { grid.appendChild(cardOf(r)); });
-        shown += 9; if (shown >= list.length) more.remove();
-      });
-      wrap.appendChild(more);
-    }
     var nav = el("div", "q-nav");
     var again = el("button", "btn btn-ghost", "Refazer"); again.type = "button";
     again.addEventListener("click", function () { ans = {}; i = 0; render(); });

@@ -38,7 +38,7 @@ def parse(texto):
         e["vendedor"] = m.group(1).strip()
     precos = [(m.start(), valor(m.group(1), m.group(2))) for m in re.finditer(r"R\$ " + NUM, principal)]
     obs = []
-    pix = re.search(r"OFF no Pix ou R\$ " + NUM + " em outros meios", principal)
+    pix = re.search(r"OFF no Pix(?: ou Saldo no Mercado Pago)? ou R\$ " + NUM + " em outros meios", principal)
     off = re.search(r"(\d+)% OFF( com Cupom)?", principal)
     parc = re.search(r"(\d+)x R\$ " + NUM + r"( sem juros)?", principal)
     parc_pos = parc.start() if parc else 10**9
