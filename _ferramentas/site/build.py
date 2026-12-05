@@ -656,17 +656,22 @@ OFERTAS = {  # descontos conferidos entre 21 e 26/11
     "Armani Code": 34,
 }
 OFERTAS_BF = OFERTAS  # Black Friday acabou: descontos guardados, fora do site
-OFERTAS = {  # descontos conferidos em 01/12 (só sem cupom/Pix, mínimo 20%)
-    "Effervescent Summer": 57, "Invictus Victory Absolu": 47, "Wanted": 43, "Le Male Elixir": 41,
-    "Stronger With You": 41, "Invictus Parfum": 40, "Le Male Le Parfum": 34, "1 Million": 33,
-    "S*x on the Rocks": 33, "Acqua di Giò Profondo": 33, "Armani Code": 32, "Good Girl": 31,
-    "Bad Boy Extreme": 30, "Acqua di Giò Profondo EDT": 30, "Maktub Gold": 29, "Le Beau": 28,
-    "Scandal Pour Homme Absolu": 27, "Invictus": 25, "Club de Nuit Intense Man": 24,
-    "Stronger With You Powerfully": 24, "Phantom": 24, "Le Beau Le Parfum": 24,
-    "Effervescent": 21, "Good Girl Jasmine Absolute": 20,
+OFERTAS = {  # descontos conferidos em 05/12 (só sem cupom/Pix, mínimo 20%, maior desconto entre os tamanhos)
+    "Effervescent": 57, "The Most Wanted": 54, "Invictus Victory Absolu": 49, "Vulcan Feu": 49,
+    "Attar Al Wesal": 48, "Invictus Parfum": 47, "Sabah Al Ward Sugar": 47, "Pacific Aura": 44,
+    "La Vie Est Belle": 43, "Wanted": 43, "Bareeq Al Dhahab": 42, "Invictus": 42, "Acqua di Giò": 41,
+    "Angel": 41, "Stronger With You": 41, "Acqua di Giò Profondo": 40, "We Are Tribe Intense": 40,
+    "Elliur": 39, "Fakhar Rose": 39, "Armani Code": 37, "Azzaro Sport": 37, "Bade'e Al Oud for Glory": 37,
+    "Le Male Elixir": 37, "Phantom": 35, "S*x on the Rocks": 35, "Bad Boy Extreme": 34,
+    "Le Male Le Parfum": 34, "1 Million": 33, "Acqua di Giò Profondo EDT": 32, "Good Girl": 32,
+    "Maktub Gold": 32, "Asad Elixir": 31, "Liquid Brun": 31, "Sabah Al Ward": 31,
+    "Scandal Pour Homme Absolu": 31, "MYSLF": 30, "Qaed Al Fursan": 30, "Supremacy Collector's Edition": 29,
+    "Le Beau": 28, "Asad": 26, "The Kingdom": 25, "Eclaire": 24, "Le Beau Le Parfum": 24, "Khamrah Qahwa": 22,
+    "Salvo Intense": 22, "Stronger With You Powerfully": 22, "212 VIP Rosé": 21,
+    "Good Girl Jasmine Absolute": 20,
 }
 
-OCULTOS = set()  # anúncio pausado / link quebrado (Elliur, Bossa e Egeo voltaram em 04/12 com novos vendedores)
+OCULTOS = {"Fervo Intenso", "Vibrato"}  # 05/12: Fervo Intenso com link quebrado (abre a lista), Vibrato com anúncio pausado
 PERFUMES = [p for p in PERFUMES if p["nome"] not in OCULTOS]
 BTN_OF = '<button type="button" id="f-ofertas" data-f="ofertas" aria-pressed="false">Ofertas</button>' if OFERTAS else ''
 INSPIRADO = {
@@ -871,7 +876,7 @@ CONFIANCA["La Vie Est Belle"] = ["Nota 4,8 · +50 mil vendidos", "Loja oficial L
 CONFIANCA["Acqua di Giò"] = ["Nota 4,7 · +1.000 vendidos (200 ml)", "Loja oficial Armani Beauty", "NF-e verificada (nota fiscal)"]
 CONFIANCA["212 VIP Rosé"] = ["+5 mil vendidos", "Loja oficial Carolina Herrera", "Entrega Full"]
 PRINCIPAL_EXTRA.update({"La Vie Est Belle": "gourmand", "Acqua di Giò": "aquatico", "212 VIP Rosé": "floral"})
-OFERTAS.update({"La Vie Est Belle": 41, "Acqua di Giò": 32, "212 VIP Rosé": 43})
+OFERTAS.update({"La Vie Est Belle": 43, "Acqua di Giò": 41, "212 VIP Rosé": 21})
 
 # Sem aba Compartilháveis (Caio 04/12): cada perfume vai para Masculino ou Feminino
 for _p in PERFUMES:
@@ -954,7 +959,7 @@ CONFIANCA.update({
 })
 PRINCIPAL_EXTRA.update({"Fakhar Rose": "floral", "Eclaire": "gourmand", "Asad": "especiado",
                         "Bade'e Al Oud for Glory": "amadeirado", "Qaed Al Fursan": "amadeirado", "Khamrah Qahwa": "gourmand"})
-OFERTAS.update({"Fakhar Rose": 39, "Eclaire": 24, "Asad": 26, "Bade'e Al Oud for Glory": 37, "Qaed Al Fursan": 33, "Khamrah Qahwa": 22})
+OFERTAS.update({"Fakhar Rose": 39, "Eclaire": 24, "Asad": 26, "Bade'e Al Oud for Glory": 37, "Qaed Al Fursan": 30, "Khamrah Qahwa": 22})
 
 cards = []
 for p in PERFUMES:
@@ -1137,7 +1142,7 @@ dd {{ margin: 0; }}
       <button type="button" id="f-arabes" data-f="arabes" aria-pressed="false">Árabes</button>
       <button type="button" id="f-nicho" data-f="nicho" aria-pressed="false">Inspirados em nicho</button>
     </div>
-    <p class="nota-of" id="nota-of" hidden>Descontos conferidos em 01/12 no Mercado Livre. Podem mudar a qualquer momento.</p>
+    <p class="nota-of" id="nota-of" hidden>Descontos conferidos em 05/12 no Mercado Livre. Podem mudar a qualquer momento.</p>
     <ul id="lista">{''.join(cards)}
     </ul>
     <p class="vazio" id="vazio" hidden>Nenhum perfume nessa categoria ainda.</p>
