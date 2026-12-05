@@ -659,16 +659,15 @@ OFERTAS_BF = OFERTAS  # Black Friday acabou: descontos guardados, fora do site
 OFERTAS = {  # descontos conferidos em 05/12 (só sem cupom/Pix, mínimo 20%, maior desconto entre os tamanhos)
     "Effervescent": 57, "The Most Wanted": 54, "Invictus Victory Absolu": 49, "Vulcan Feu": 49,
     "Attar Al Wesal": 48, "Invictus Parfum": 47, "Sabah Al Ward Sugar": 47, "Pacific Aura": 44,
-    "La Vie Est Belle": 43, "Wanted": 43, "Bareeq Al Dhahab": 42, "Invictus": 42, "Acqua di Giò": 41,
-    "Angel": 41, "Stronger With You": 41, "Acqua di Giò Profondo": 40, "We Are Tribe Intense": 40,
-    "Elliur": 39, "Fakhar Rose": 39, "Armani Code": 37, "Azzaro Sport": 37, "Bade'e Al Oud for Glory": 37,
-    "Le Male Elixir": 37, "Phantom": 35, "S*x on the Rocks": 35, "Bad Boy Extreme": 34,
-    "Le Male Le Parfum": 34, "1 Million": 33, "Acqua di Giò Profondo EDT": 32, "Good Girl": 32,
-    "Maktub Gold": 32, "Asad Elixir": 31, "Liquid Brun": 31, "Sabah Al Ward": 31,
-    "Scandal Pour Homme Absolu": 31, "MYSLF": 30, "Qaed Al Fursan": 30, "Supremacy Collector's Edition": 29,
-    "Le Beau": 28, "Asad": 26, "The Kingdom": 25, "Eclaire": 24, "Le Beau Le Parfum": 24, "Khamrah Qahwa": 22,
-    "Salvo Intense": 22, "Stronger With You Powerfully": 22, "212 VIP Rosé": 21,
-    "Good Girl Jasmine Absolute": 20,
+    "La Vie Est Belle": 43, "Wanted": 43, "Bareeq Al Dhahab": 42, "Acqua di Giò": 41, "Stronger With You": 41,
+    "We Are Tribe Intense": 40, "Elliur": 39, "Fakhar Rose": 39, "Invictus": 39, "Angel": 38,
+    "Acqua di Giò Profondo": 37, "Azzaro Sport": 37, "Bade'e Al Oud for Glory": 37, "Le Male Elixir": 37,
+    "Phantom": 35, "S*x on the Rocks": 35, "Bad Boy Extreme": 34, "Le Male Le Parfum": 34, "1 Million": 33,
+    "Acqua di Giò Profondo EDT": 32, "Armani Code": 32, "Maktub Gold": 32, "Asad Elixir": 31, "Good Girl": 31,
+    "Liquid Brun": 31, "Sabah Al Ward": 31, "Scandal Pour Homme Absolu": 31, "MYSLF": 30,
+    "Qaed Al Fursan": 30, "Supremacy Collector's Edition": 29, "Le Beau": 28, "Asad": 26, "The Kingdom": 25,
+    "Eclaire": 24, "Le Beau Le Parfum": 24, "Khamrah Qahwa": 22, "Salvo Intense": 22,
+    "Stronger With You Powerfully": 22, "212 VIP Rosé": 21, "Good Girl Jasmine Absolute": 20,
 }
 
 OCULTOS = {"Fervo Intenso", "Vibrato"}  # 05/12: Fervo Intenso com link quebrado (abre a lista), Vibrato com anúncio pausado
