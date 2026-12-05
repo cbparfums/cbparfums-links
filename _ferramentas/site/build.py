@@ -507,7 +507,7 @@ PERFUMES = [
         "notas": "Tangerina, cereja, lavanda, castanha, baunilha",
         "ocasiao": "Noite, encontros e dias frios",
         "link": "https://meli.la/1iQozbG",
-        "links": [("100 ml", "https://meli.la/1iQozbG"), ("50 ml", "https://meli.la/2YrUdmV")],
+        "links": [("100 ml", "https://meli.la/1iQozbG"), ("50 ml", "https://meli.la/2TnMkgN")],
         "img": open(f"{DIR}/swyp_b64.txt").read(),
         "genero": "masculino",
     },
