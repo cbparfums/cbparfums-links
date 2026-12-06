@@ -1,13 +1,42 @@
-# Perfumes em teste: só entram na prévia (/novo/).
-PERFUMES = list(PERFUMES) + [{
-    "marca": "Emporio Armani", "nome": "Stronger With You Intensely", "img": open(f"{DIR}/swy_intensely_b64.txt").read(),
-    "tipo": "Eau de Parfum · 50 ml",
-    "frase": "Doce, quente e envolvente.",
-    "notas": "Pimenta rosa, zimbro, violeta, toffee, canela, lavanda, sálvia, baunilha, âmbar, fava tonka, camurça",
-    "ocasiao": "Noite, encontros e dias frios",
-    "links": [],
-    "genero": "masculino",
-}]
-DESIGNERS = list(DESIGNERS) + ["Stronger With You Intensely"]
-GENERO["Stronger With You Intensely"] = "masculino"
-PRINCIPAL_EXTRA = dict(globals().get("PRINCIPAL_EXTRA", {}), **{"Stronger With You Intensely": "gourmand"})
+# Perfumes em teste (ofertas só da Amazon): entram só na prévia (/novo/).
+IMGFILE_EXTRA = {}
+def _p(marca, nome, img, tipo, frase, notas, ocasiao, genero):
+    IMGFILE_EXTRA[nome] = img
+    return {"marca": marca, "nome": nome, "img": open(f"{DIR}/{img}_b64.txt").read(), "tipo": tipo, "frase": frase,
+            "notas": notas, "ocasiao": ocasiao, "links": [], "genero": genero}
+_NOVOS = [
+    _p("Emporio Armani", "Stronger With You Intensely", "swy_intensely", "Eau de Parfum · 50 ml", "Doce, quente e envolvente.",
+       "Pimenta rosa, zimbro, violeta, toffee, canela, lavanda, sálvia, baunilha, âmbar, fava tonka, camurça", "Noite, encontros e dias frios", "masculino"),
+    _p("Emporio Armani", "Stronger With You Parfum", "swy_parfum", "Parfum · 50 ml", "Castanha, baunilha e couro.",
+       "Pimenta rosa, mandarina, lavanda, canela, sálvia, castanha, baunilha, couro", "Noite, encontros e dias frios", "masculino"),
+    _p("Jean Paul Gaultier", "Le Male", "le_male_edt", "Eau de Toilette · 125 ml", "O clássico de lavanda e baunilha.",
+       "Lavanda, hortelã, cardamomo, bergamota, canela, flor de laranjeira, baunilha, fava tonka, âmbar, sândalo", "Dia a dia, noite e encontros", "masculino"),
+    _p("Armaf", "Club de Nuit Sillage", "cdn_sillage", "Eau de Parfum · 105 ml", "Cítrico, limpo e elegante.",
+       "Bergamota, limão, groselha preta, gengibre, rosa, íris, jasmim, ambroxan, almíscar, sândalo, cedro", "Dia a dia, trabalho e calor", "masculino"),
+    _p("Versace", "Eros Flame", "eros_flame", "Eau de Parfum · 200 ml", "Cítrico apimentado e quente.",
+       "Mandarina, pimenta, limão, alecrim, gerânio, rosa, baunilha, fava tonka, sândalo, cedro, patchouli", "Noite, festas e dias frios", "masculino"),
+    _p("Carolina Herrera", "212 Men", "212_men", "Eau de Toilette · 200 ml", "Fresco, verde e versátil.",
+       "Toranja, bergamota, lavanda, gengibre, violeta, sálvia, almíscar, sândalo, vetiver, incenso", "Dia a dia, trabalho e calor", "masculino"),
+    _p("Azzaro", "Azzaro Pour Homme", "azzaro_ph", "Eau de Toilette · 50 ml", "Fougère clássico e elegante.",
+       "Lavanda, limão, manjericão, bergamota, sálvia, anis, vetiver, patchouli, cedro, musgo de carvalho, couro, âmbar, fava tonka", "Dia a dia e trabalho", "masculino"),
+    _p("Rabanne", "Invictus Victory", "invictus_victory", "Eau de Parfum Extrême · 100 ml", "Olíbano, lavanda e baunilha.",
+       "Pimenta rosa, limão, olíbano, lavanda, baunilha, fava tonka, âmbar", "Noite, festas e baladas", "masculino"),
+    _p("Versace", "Eros Eau de Parfum", "eros_edp", "Eau de Parfum · 100 ml", "Doce, fresco e marcante.",
+       "Hortelã, maçã, limão, mandarina, ambroxan, gerânio, sálvia, baunilha, cedro, sândalo, patchouli, couro", "Noite, festas e encontros", "masculino"),
+    _p("Emporio Armani", "Power of You", "power_of_you", "Eau de Parfum · 90 ml", "Frutado, solar e gourmand.",
+       "Maracujá, laranja amarga, limão, jasmim-manga, notas solares, baunilha, benjoim, ládano", "Dia a dia, encontros e calor", "feminino"),
+    _p("Lancôme", "La Nuit Trésor", "la_nuit_tresor", "Eau de Parfum · 50 ou 100 ml", "Praliné, rosa e baunilha.",
+       "Pera, tangerina, bergamota, morango, rosa, orquídea, maracujá, praliné, caramelo, baunilha, patchouli, incenso, café", "Noite, encontros e dias frios", "feminino"),
+    _p("Lancôme", "Idôle", "idole", "Eau de Parfum · 25, 50 ou 100 ml", "Rosa limpa e luminosa.",
+       "Pera, bergamota, pimenta rosa, rosa, jasmim, almíscar branco, baunilha, patchouli, cedro", "Dia a dia, trabalho e encontros", "feminino"),
+]
+PERFUMES = list(PERFUMES) + _NOVOS
+DESIGNERS = list(DESIGNERS) + [p["nome"] for p in _NOVOS if p["marca"] != "Armaf"]
+ARABES = list(ARABES) + ["Club de Nuit Sillage"]
+LEMBRA["Club de Nuit Sillage"] = ("Lembra o", "Silver Mountain Water", "Creed")
+for _x in _NOVOS:
+    GENERO[_x["nome"]] = _x["genero"]
+PRINCIPAL_EXTRA = dict(globals().get("PRINCIPAL_EXTRA", {}), **{
+    "Stronger With You Intensely": "gourmand", "Stronger With You Parfum": "gourmand", "Le Male": "aromatico",
+    "Club de Nuit Sillage": "citrico", "Eros Flame": "especiado", "212 Men": "citrico", "Azzaro Pour Homme": "aromatico",
+    "Invictus Victory": "oriental", "Eros Eau de Parfum": "aromatico", "Power of You": "floral", "La Nuit Trésor": "gourmand", "Idôle": "floral"})

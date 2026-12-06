@@ -39,6 +39,7 @@ if PREVIA and os.path.exists(os.path.join(SITE, "previa_novos.py")):  # perfumes
     _src += _nv
 D = _ns
 IMGFILE = dict(re.findall(r'"nome": "([^"]+)",.*?"img": open\(f"\{DIR\}/([a-z0-9_]+)_b64\.txt"\)', _src, re.S))
+IMGFILE.update(_ns.get("IMGFILE_EXTRA", {}))
 PRECOS = json.load(open(os.path.join(SITE, "precos.json")))
 AMAZON = {k: v for k, v in json.load(open(os.path.join(SITE, "amazon.json"))).items() if not k.startswith("_")} if os.path.exists(os.path.join(SITE, "amazon.json")) else {}
 HIST = json.load(open(os.path.join(SITE, "historico.json"))) if os.path.exists(os.path.join(SITE, "historico.json")) else []
@@ -732,7 +733,7 @@ def pg_perfume(p):
     notas = "".join(f"<li>{E(n.strip())}</li>" for n in p["notas"].split(","))
     insp = f'<p class="insp">✦ {E(p["insp"][0])} {E(p["insp"][1])}, da {E(p["insp"][2])}</p>' if p["insp"] else ""
     ofs = ""
-    for o in sorted(p["ofertas"], key=lambda o: (o["tamanho"], o.get("ref", 9e9))):
+    for o in sorted(p["ofertas"], key=lambda o: (int((re.findall(r"\d+", o["tamanho"]) or ["0"])[0]), o.get("ref", 9e9))):
         if o["status"] != "ok":
             ofs += f'<div class="offer off"><div class="offer-top"><span class="offer-size">{E(o["tamanho"] or "Frasco")}</span></div><p class="offer-meta">Indisponível na última conferência.</p></div>'
             continue
