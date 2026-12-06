@@ -37,6 +37,9 @@ if PREVIA and os.path.exists(os.path.join(SITE, "previa_novos.py")):  # perfumes
     _nv = open(os.path.join(SITE, "previa_novos.py")).read()
     exec(compile(_nv, "previa_novos.py", "exec"), _ns)
     _src += _nv
+if os.path.exists(os.path.join(SITE, "amazon_novos.py")):  # perfumes com oferta só na Amazon
+    _am = open(os.path.join(SITE, "amazon_novos.py")).read()
+    exec(compile(_am, "amazon_novos.py", "exec"), _ns)
 D = _ns
 IMGFILE = dict(re.findall(r'"nome": "([^"]+)",.*?"img": open\(f"\{DIR\}/([a-z0-9_]+)_b64\.txt"\)', _src, re.S))
 IMGFILE.update(_ns.get("IMGFILE_EXTRA", {}))

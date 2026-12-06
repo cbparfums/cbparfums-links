@@ -33,9 +33,14 @@ E = lambda s: html.escape(str(s), quote=True)
 _src = open(os.path.join(SITE, "build.py")).read()
 _ns = {"__file__": os.path.join(SITE, "build.py")}
 exec(compile(_src[:_src.index("\ncards = []")], "build.py", "exec"), _ns)
+if os.path.exists(os.path.join(SITE, "amazon_novos.py")):  # perfumes com oferta só na Amazon
+    _am = open(os.path.join(SITE, "amazon_novos.py")).read()
+    exec(compile(_am, "amazon_novos.py", "exec"), _ns)
 D = _ns
 IMGFILE = dict(re.findall(r'"nome": "([^"]+)",.*?"img": open\(f"\{DIR\}/([a-z0-9_]+)_b64\.txt"\)', _src, re.S))
+IMGFILE.update(_ns.get("IMGFILE_EXTRA", {}))
 PRECOS = json.load(open(os.path.join(SITE, "precos.json")))
+AMAZON = {k: v for k, v in json.load(open(os.path.join(SITE, "amazon.json"))).items() if not k.startswith("_")} if os.path.exists(os.path.join(SITE, "amazon.json")) else {}
 HIST = json.load(open(os.path.join(SITE, "historico.json"))) if os.path.exists(os.path.join(SITE, "historico.json")) else []
 
 FAMILIAS = [
@@ -137,15 +142,16 @@ def data_br(iso):
 
 
 SELO = {"oficial": "Loja oficial", "lider": "MercadoLíder"}
+LOJA = {"ml": "Mercado Livre", "amazon": "Amazon"}
 PERF = []
 for ordem, p in enumerate(D["PERFUMES"]):
     nome = p["nome"]
-    links = p.get("links") or [("", p["link"])]
+    links = p["links"] if "links" in p else [("", p["link"])]
     vend_padrao = D["VENDEDOR"].get(nome)
     ofs = []
     for tam, url in links:
         e = PRECOS.get(url, {"status": "sem_dados"})
-        o = {"tamanho": tam or re.sub(r".*· ", "", p["tipo"]) if "ml" in p["tipo"] else tam, "url": url, "status": e.get("status", "sem_dados")}
+        o = {"tamanho": tam or re.sub(r".*· ", "", p["tipo"]) if "ml" in p["tipo"] else tam, "url": url, "status": e.get("status", "sem_dados"), "loja": "ml"}
         if not tam and "ml" not in p["tipo"]:
             o["tamanho"] = ""
         if o["status"] == "ok":
@@ -160,7 +166,15 @@ for ordem, p in enumerate(D["PERFUMES"]):
             elif vend_padrao and len(links) == 1:  # loja anotada para o único link do perfume
                 o["vendedor"], o["selo"] = vend_padrao
         ofs.append(o)
+    for a in AMAZON.get(nome, []):  # ofertas da Amazon (preço conferido à mão)
+        pa = round(100 * (1 - a["por"] / a["de"])) if a.get("de") else 0
+        ofs.append({"tamanho": a.get("tamanho", ""), "url": a["url"], "status": "ok", "loja": "amazon", "por": a["por"],
+                    "de": a.get("de") or a["por"], "conferido": a["conferido"], "condicional": False, "pct": pa, "ref": a["por"],
+                    "vendedor": a.get("vendedor", "Amazon.com.br"), "selo": "", "parcelas": a.get("parcelas", ""), "obs": a.get("obs", "")})
     ok = [o for o in ofs if o["status"] == "ok"]
+    for o in ok:  # mesmo tamanho nas duas lojas: marca a mais barata
+        rivais = [q for q in ok if q["loja"] != o["loja"] and q["tamanho"] == o["tamanho"]]
+        o["mais_barato"] = bool(rivais) and all(o["ref"] < q["ref"] for q in rivais)
     if not ok:
         continue  # anúncio pausado ou link quebrado: some do site até voltar
     melhor = max(ok, key=lambda o: (o["pct"] >= OFERTA_MIN, o["pct"], -o["ref"]))
@@ -426,7 +440,7 @@ def rodape(scripts=""):
    </ul></div>
   </div>
   <div class="foot-legal">
-   <p>A C&amp;B Parfums não vende produtos. Indicamos ofertas de lojas do Mercado Livre: a venda, o pagamento, a entrega e o atendimento são feitos pela loja. Quando você compra por um dos nossos links, podemos receber uma comissão, sem custo extra para você.</p>
+   <p>A C&amp;B Parfums não vende produtos. Indicamos ofertas de lojas do Mercado Livre e da Amazon: a venda, o pagamento, a entrega e o atendimento são feitos pela loja. Quando você compra por um dos nossos links, podemos receber uma comissão, sem custo extra para você.</p>
    <p>Última conferência de preços: {data_br(ULTIMA)}. Preços e estoque podem mudar a qualquer momento; o valor que vale é o da loja.</p>
    <p>© {datetime.now().year} C&amp;B Parfums · @cbparfumss</p>
   </div>
@@ -442,7 +456,7 @@ def rodape(scripts=""):
 def link_oferta(p, o, cls, txt, origem):
     return (f'<a class="{cls}" href="{E(o["url"])}" target="_blank" rel="sponsored noopener" data-oferta '
             f'data-perfume="{E(p["nome"])}" data-tamanho="{E(o.get("tamanho", ""))}" data-loja="{E(o.get("vendedor", ""))}" '
-            f'data-preco="{o.get("ref", 0)}" data-origem="{origem}">{txt}</a>')
+            f'data-preco="{o.get("ref", 0)}" data-site="{o.get("loja", "ml")}" data-origem="{origem}">{txt}</a>')
 
 
 def preco_html(o, cls="card-price"):
@@ -465,13 +479,17 @@ def card(p, origem, i=99, rico=False):
     loja = ""
     if o.get("vendedor"):
         selo = f' · {SELO[o["selo"]]}' if o.get("selo") else ""
-        loja = f'<p class="card-store">Vendido por <b>{E(o["vendedor"])}</b>{selo}</p>'
+        loja = f'<p class="card-store">{LOJA[o["loja"]]} · Vendido por <b>{E(o["vendedor"])}</b>{selo}</p>'
+    outras = [q for q in p["ok"] if q["loja"] != o["loja"]]
+    if outras:
+        q = min(outras, key=lambda q: q["ref"])
+        loja += f'<p class="card-alt">Também {"na" if q["loja"] == "amazon" else "no"} {LOJA[q["loja"]]}: {link_oferta(p, q, "alt-link", brl(q["por"]), origem + "_alt")}</p>'
     extra = ""
     if rico:
         if o.get("parcelas"):
             extra += f'<span class="pc">{E(o["parcelas"])}</span>'
         extra += f'<span class="pc price-date">Conferido em {data_br(o["conferido"])}</span>'
-    tam = '<span class="size">Vários tamanhos</span>' if len(p["ok"]) > 1 else ""  # sem ml no card: o cliente achava que só tinha aquele tamanho
+    tam = '<span class="size">Vários tamanhos</span>' if len({q["tamanho"] for q in p["ok"]}) > 1 else ""  # sem ml no card: o cliente achava que só tinha aquele tamanho
     busca = " ".join([p["nome"], p["marca"], p["notas"], " ".join(FAM_NOME[f] for f in p["familias"]), (p["insp"][1] if p["insp"] else "")])
     lazy = 'loading="lazy" decoding="async"' if i > 3 else 'fetchpriority="high"' if i == 0 else ""
     return f"""<article class="card" data-slug="{p['slug']}" data-nome="{E(p['nome'].lower())}" data-genero="{p['genero']}" data-cats="{' '.join(p['cats'])}" data-familias="{' '.join(p['familias'])}" data-preco="{p['preco']}" data-pct="{p['pct']}" data-ordem="{p['ordem']}" data-busca="{E(busca)}" data-conferido="{o.get('conferido', '')}">
@@ -484,7 +502,7 @@ def card(p, origem, i=99, rico=False):
   {insp}
   <p class="card-price">{tam}{preco_html(o)}{extra}</p>
   {loja}
-  {link_oferta(p, o, 'btn btn-ink', 'Ver oferta na loja', origem)}
+  {link_oferta(p, o, 'btn btn-ink', ("Ver na Amazon" if o.get("loja") == "amazon" else "Ver no Mercado Livre"), origem)}
  </div>
 </article>"""
 
@@ -654,7 +672,7 @@ def pg_home():
   <div class="step"><h3>Conferimos</h3><p>Conferimos o preço de cada link com frequência e mostramos a data. Só chamamos de oferta o que está com {OFERTA_MIN}% ou mais de desconto, sem depender de cupom.</p></div>
   <div class="step"><h3>Você compra na loja</h3><p>O botão leva direto ao anúncio. A venda, o pagamento, a entrega e o atendimento são da loja que vende no Mercado Livre.</p></div>
  </div>
- <p class="disclosure">Transparência: quando você compra por um link da C&amp;B Parfums, podemos receber uma comissão do Mercado Livre, sem custo extra para você. Isso não muda o preço nem a nossa seleção.</p>
+ <p class="disclosure">Transparência: quando você compra por um link da C&amp;B Parfums, podemos receber uma comissão do Mercado Livre ou da Amazon, sem custo extra para você. Isso não muda o preço nem a nossa seleção.</p>
 </div></section>
 """
     write("index.html", h + rodape())
@@ -680,11 +698,13 @@ def pg_perfume(p):
     notas = "".join(f"<li>{E(n.strip())}</li>" for n in p["notas"].split(","))
     insp = f'<p class="insp">✦ {E(p["insp"][0])} {E(p["insp"][1])}, da {E(p["insp"][2])}</p>' if p["insp"] else ""
     ofs = ""
-    for o in p["ofertas"]:
+    for o in sorted(p["ofertas"], key=lambda o: (int((re.findall(r"\d+", o["tamanho"]) or ["0"])[0]), o.get("ref", 9e9))):
         if o["status"] != "ok":
             ofs += f'<div class="offer off"><div class="offer-top"><span class="offer-size">{E(o["tamanho"] or "Frasco")}</span></div><p class="offer-meta">Indisponível na última conferência.</p></div>'
             continue
         pct = f'<span class="offer-pct">-{o["pct"]}%</span>' if o["pct"] >= 5 else ""
+        if o.get("mais_barato"):
+            pct = '<span class="offer-best">Mais barato</span>' + pct
         meta = []
         if o.get("parcelas"):
             meta.append(E(o["parcelas"]))
@@ -695,10 +715,10 @@ def pg_perfume(p):
             meta.append(E(o["obs"]))
         meta.append(f'<span class="price-date">Preço conferido em {data_br(o["conferido"])}</span>')
         ofs += f"""<div class="offer" data-conferido="{o['conferido']}">
- <div class="offer-top"><span class="offer-size">{E(o['tamanho'] or p['tipo'])}</span>{pct}</div>
+ <div class="offer-top"><span class="offer-size">{E(o['tamanho'] or p['tipo'])} <span class="offer-site site-{o['loja']}">{LOJA[o['loja']]}</span></span><span>{pct}</span></div>
  <p class="offer-price">{preco_html(o)}</p>
  <p class="offer-meta">{'<br>'.join(meta)}</p>
- {link_oferta(p, o, 'btn btn-gold btn-block', 'Ver oferta na loja ' + IC['out'], 'pagina_perfume')}
+ {link_oferta(p, o, 'btn btn-gold btn-block', ("Ver na Amazon" if o.get("loja") == "amazon" else "Ver no Mercado Livre") + ' ' + IC['out'], 'pagina_perfume')}
 </div>"""
     hist_pts = {}
     for h_ in HIST:
@@ -755,7 +775,7 @@ def pg_perfume(p):
    <div><dt>Clima</dt><dd>{est}</dd></div>
   </dl>
   <p class="note-small">A família e a intensidade são a nossa classificação a partir das notas principais e da concentração. Fixação e projeção variam com a pele e o clima.</p>
-  <p class="disclosure">A venda, o pagamento, a entrega e o atendimento são feitos pela loja no Mercado Livre. Podemos receber uma comissão quando você compra pelo link, sem custo extra para você.</p>
+  <p class="disclosure">A venda, o pagamento, a entrega e o atendimento são feitos pela loja no Mercado Livre ou na Amazon. Podemos receber uma comissão quando você compra pelo link, sem custo extra para você.</p>
  </div>
 </div></div>
 <section class="section" style="padding-top:20px"><div class="wrap">
@@ -829,7 +849,7 @@ def pg_institucionais():
 <p>Também mantemos um <a href="{WHATSAPP}" target="_blank" rel="noopener">canal de ofertas no WhatsApp</a> e publicamos dicas no <a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a> e no <a href="{TIKTOK}" target="_blank" rel="noopener">TikTok</a>.</p>
 <h2>Metodologia de curadoria</h2>
 <ul>
- <li><b>Perfumes originais.</b> Só indicamos anúncios de perfumes originais, de lojas oficiais das marcas ou de lojas bem avaliadas no Mercado Livre.</li>
+ <li><b>Perfumes originais.</b> Só indicamos anúncios de perfumes originais, de lojas oficiais das marcas ou de lojas bem avaliadas no Mercado Livre, ou vendidos pela própria Amazon.</li>
  <li><b>Preço conferido.</b> Conferimos o preço de cada link com frequência e mostramos a data da conferência em cada oferta. A última foi em {data_br(ULTIMA)}.</li>
  <li><b>Oferta de verdade.</b> Só chamamos de oferta o desconto de {OFERTA_MIN}% ou mais em relação ao preço anterior mostrado pela loja, sem depender de cupom ou de pagamento no Pix. Quando há cupom, avisamos à parte.</li>
  <li><b>Indisponível sai do ar.</b> Se o anúncio é pausado ou o link para de funcionar, o perfume sai do site até voltar.</li>
@@ -840,8 +860,8 @@ def pg_institucionais():
 <p>Estas são as lojas que vendiam os perfumes indicados na última conferência. Elas não são parceiras da C&amp;B: são lojas do Mercado Livre, e cada uma é responsável pela sua venda.</p>
 <ul class="stores">{lojas_html}</ul>
 <h2 id="transparencia">Transparência sobre os links</h2>
-<p>A C&amp;B Parfums não vende produtos. Os botões "Ver oferta na loja" levam ao anúncio no Mercado Livre por um link de afiliado. Se você comprar por ele, o Mercado Livre pode nos pagar uma comissão. Você não paga nada a mais por isso, e a comissão não decide quais perfumes entram no site.</p>
-<p>A venda, o pagamento, a nota fiscal, a entrega, as trocas e o atendimento são responsabilidade da loja e do Mercado Livre.</p>
+<p>A C&amp;B Parfums não vende produtos. Os botões "Ver no Mercado Livre" e "Ver na Amazon" levam ao anúncio por um link de afiliado. Se você comprar por ele, a loja pode nos pagar uma comissão. Você não paga nada a mais por isso, e a comissão não decide quais perfumes entram no site.</p>
+<p>A venda, o pagamento, a nota fiscal, a entrega, as trocas e o atendimento são responsabilidade da loja e do Mercado Livre ou da Amazon.</p>
 <h2>Contato</h2>
 <p>Fale com a gente pelo Instagram <a href="{INSTAGRAM}" target="_blank" rel="noopener">@cbparfumss</a>.</p>"""
     pg_texto("sobre/", "Sobre a C&B Parfums", "Quem somos, como selecionamos os perfumes, como conferimos os preços e como funcionam os links de afiliado.",
@@ -856,7 +876,7 @@ def pg_institucionais():
 <ul>
  <li><b>Hospedagem:</b> o site é hospedado no GitHub Pages, que registra dados técnicos de acesso, como o endereço IP, para segurança e funcionamento.</li>
  <li><b>Fontes:</b> as fontes do site são carregadas do Google Fonts.</li>
- <li><b>Mercado Livre:</b> ao clicar em uma oferta, você vai para o Mercado Livre, que tem a sua própria política de privacidade e usa cookies para identificar que a visita veio de um link de afiliado.</li>
+ <li><b>Mercado Livre e Amazon:</b> ao clicar em uma oferta, você vai para o Mercado Livre ou para a Amazon, que têm suas próprias políticas de privacidade e usam cookies para identificar que a visita veio de um link de afiliado.</li>
  {'<li><b>Google Analytics 4:</b> medimos visitas e cliques de forma estatística, para melhorar o site.</li>' if GA_ID else ''}
 </ul>
 <h2>Contato</h2>
@@ -869,7 +889,7 @@ def pg_institucionais():
 <h2>Preços e disponibilidade</h2>
 <p>Os preços, descontos, parcelas e vendedores mostrados são os que conferimos na data indicada. Eles podem mudar a qualquer momento. O preço, o estoque e as condições que valem são sempre os da loja no momento da compra.</p>
 <h2>Compras</h2>
-<p>A compra é feita no Mercado Livre, com a loja vendedora. A venda, o pagamento, a nota fiscal, a entrega, a troca, a devolução e o atendimento são responsabilidade da loja e do Mercado Livre, conforme as regras deles.</p>
+<p>A compra é feita no Mercado Livre ou na Amazon, com a loja vendedora. A venda, o pagamento, a nota fiscal, a entrega, a troca, a devolução e o atendimento são responsabilidade da loja e do Mercado Livre ou da Amazon, conforme as regras deles.</p>
 <h2>Links de afiliado</h2>
 <p>Os links para as lojas são links de afiliado. Podemos receber uma comissão pelas compras feitas por eles, sem custo extra para você.</p>
 <h2>Informações sobre os perfumes</h2>

@@ -1,4 +1,4 @@
-# Perfumes em teste (ofertas só da Amazon): entram só na prévia (/novo/).
+# Perfumes com oferta só na Amazon (entram no site e na prévia).
 IMGFILE_EXTRA = {}
 def _p(marca, nome, img, tipo, frase, notas, ocasiao, genero):
     IMGFILE_EXTRA[nome] = img
