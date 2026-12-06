@@ -170,7 +170,7 @@ for ordem, p in enumerate(D["PERFUMES"]):
         pa = round(100 * (1 - a["por"] / a["de"])) if a.get("de") else 0
         ofs.append({"tamanho": a.get("tamanho", ""), "url": a["url"], "status": "ok", "loja": "amazon", "por": a["por"],
                     "de": a.get("de") or a["por"], "conferido": a["conferido"], "condicional": False, "pct": pa, "ref": a["por"],
-                    "vendedor": a.get("vendedor", "Amazon.com.br"), "selo": "", "parcelas": a.get("parcelas", "")})
+                    "vendedor": a.get("vendedor", "Amazon.com.br"), "selo": "", "parcelas": a.get("parcelas", ""), "obs": a.get("obs", "")})
     ok = [o for o in ofs if o["status"] == "ok"]
     for o in ok:  # mesmo tamanho nas duas lojas: marca a mais barata
         rivais = [q for q in ok if q["loja"] != o["loja"] and q["tamanho"] == o["tamanho"]]
@@ -502,13 +502,13 @@ def card(p, origem, i=99, rico=False):
     outras = [q for q in p["ok"] if q["loja"] != o["loja"]]
     if outras:
         q = min(outras, key=lambda q: q["ref"])
-        loja += f'<p class="card-alt">Também na {LOJA[q["loja"]]}: {link_oferta(p, q, "alt-link", brl(q["por"]), origem + "_alt")}</p>'
+        loja += f'<p class="card-alt">Também {"na" if q["loja"] == "amazon" else "no"} {LOJA[q["loja"]]}: {link_oferta(p, q, "alt-link", brl(q["por"]), origem + "_alt")}</p>'
     extra = ""
     if rico:
         if o.get("parcelas"):
             extra += f'<span class="pc">{E(o["parcelas"])}</span>'
         extra += f'<span class="pc price-date">Conferido em {data_br(o["conferido"])}</span>'
-    tam = '<span class="size">Vários tamanhos</span>' if len(p["ok"]) > 1 else ""  # sem ml no card: o cliente achava que só tinha aquele tamanho
+    tam = '<span class="size">Vários tamanhos</span>' if len({q["tamanho"] for q in p["ok"]}) > 1 else ""  # sem ml no card: o cliente achava que só tinha aquele tamanho
     busca = " ".join([p["nome"], p["marca"], p["notas"], " ".join(FAM_NOME[f] for f in p["familias"]), (p["insp"][1] if p["insp"] else "")])
     lazy = 'loading="lazy" decoding="async"' if i > 3 else 'fetchpriority="high"' if i == 0 else ""
     return f"""<article class="card" data-slug="{p['slug']}" data-nome="{E(p['nome'].lower())}" data-genero="{p['genero']}" data-cats="{' '.join(p['cats'])}" data-familias="{' '.join(p['familias'])}" data-marca="{slugify(p['marca'])}" data-ocasioes="{' '.join(p['ocasioes'])}" data-preco="{p['preco']}" data-pct="{p['pct']}" data-ordem="{p['ordem']}" data-busca="{E(busca)}" data-conferido="{o.get('conferido', '')}">

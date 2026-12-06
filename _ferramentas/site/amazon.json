@@ -1,7 +1,82 @@
 {
-  "_leia": "Ofertas da Amazon (links do Associados). Preço conferido à mão: atualize 'por', 'de' e 'conferido' quando mudar.",
-  "Stronger With You Intensely": [
-    {"tamanho": "50 ml", "url": "https://link.amazon/B0gv1ADSg", "por": 392.23, "de": 609.00,
-     "vendedor": "Amazon.com.br", "conferido": "2026-12-05T21:50"}
-  ]
+ "_leia": "Ofertas da Amazon (links do Associados). Preço conferido à mão: atualize 'por', 'de' e 'conferido' quando mudar.",
+ "Stronger With You Intensely": [
+  {
+   "tamanho": "50 ml",
+   "url": "https://link.amazon/B0gv1ADSg",
+   "por": 392.23,
+   "de": 609.0,
+   "vendedor": "Amazon.com.br",
+   "conferido": "2026-12-05T21:50"
+  }
+ ],
+ "Stronger With You": [
+  {
+   "tamanho": "100 ml",
+   "url": "https://link.amazon/B01Wk9d0s",
+   "por": 421.87,
+   "de": 689.0,
+   "vendedor": "Amazon.com.br",
+   "conferido": "2026-12-05T22:10"
+  }
+ ],
+ "Bossa": [
+  {
+   "tamanho": "100 ml",
+   "url": "https://link.amazon/B05lfqEpe",
+   "por": 199.99,
+   "de": 199.99,
+   "vendedor": "Amazon.com.br",
+   "conferido": "2026-12-05T22:10"
+  }
+ ],
+ "Wanted": [
+  {
+   "tamanho": "50 ml",
+   "url": "https://link.amazon/B08vzBqiE",
+   "por": 473.32,
+   "de": 809.0,
+   "vendedor": "Amazon.com.br",
+   "conferido": "2026-12-05T22:10"
+  }
+ ],
+ "CK One": [
+  {
+   "tamanho": "50 ml",
+   "url": "https://link.amazon/B0doAwy1Q",
+   "por": 323.9,
+   "de": 323.9,
+   "vendedor": "Amazon.com.br",
+   "conferido": "2026-12-05T22:10"
+  }
+ ],
+ "Armani Code": [
+  {
+   "tamanho": "50 ml",
+   "url": "https://link.amazon/B0getT4PH",
+   "por": 409.8,
+   "de": 679.0,
+   "vendedor": "Amazon.com.br",
+   "conferido": "2026-12-05T22:10"
+  },
+  {
+   "tamanho": "125 ml",
+   "url": "https://link.amazon/B08HRJhaT",
+   "por": 640.65,
+   "de": 899.0,
+   "vendedor": "Amazon.com.br",
+   "conferido": "2026-12-05T22:10",
+   "obs": "R$ 578,19 no Pix"
+  }
+ ],
+ "Acqua di Giò": [
+  {
+   "tamanho": "100 ml",
+   "url": "https://link.amazon/B0iAKEggN",
+   "por": 649.0,
+   "de": 819.0,
+   "vendedor": "Amazon.com.br",
+   "conferido": "2026-12-05T22:10"
+  }
+ ]
 }
