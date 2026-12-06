@@ -502,7 +502,7 @@ def card(p, origem, i=99, rico=False):
     loja = ""
     if o.get("vendedor"):
         selo = f' · {SELO[o["selo"]]}' if o.get("selo") else ""
-        loja = f'<p class="card-store">{LOJA[o["loja"]]} · Vendido por <b>{E(o["vendedor"])}</b>{selo}</p>'
+        loja = f'<p class="card-store">Vendido por <b>{E(o["vendedor"])}</b>{selo}</p>'
     outras = [q for q in p["ok"] if q["loja"] != o["loja"]]
     if outras:
         q = min(outras, key=lambda q: q["ref"])
@@ -515,8 +515,9 @@ def card(p, origem, i=99, rico=False):
     tam = '<span class="size">Vários tamanhos</span>' if len({q["tamanho"] for q in p["ok"]}) > 1 else ""  # sem ml no card: o cliente achava que só tinha aquele tamanho
     busca = " ".join([p["nome"], p["marca"], p["notas"], " ".join(FAM_NOME[f] for f in p["familias"]), (p["insp"][1] if p["insp"] else "")])
     lazy = 'loading="lazy" decoding="async"' if i > 3 else 'fetchpriority="high"' if i == 0 else ""
+    sitetag = f'<span class="site-tag site-{o["loja"]}">{LOJA[o["loja"]]}</span>'
     return f"""<article class="card" data-slug="{p['slug']}" data-nome="{E(p['nome'].lower())}" data-genero="{p['genero']}" data-cats="{' '.join(p['cats'])}" data-familias="{' '.join(p['familias'])}" data-marca="{slugify(p['marca'])}" data-ocasioes="{' '.join(p['ocasioes'])}" data-preco="{p['preco']}" data-pct="{p['pct']}" data-ordem="{p['ordem']}" data-busca="{E(busca)}" data-conferido="{o.get('conferido', '')}">
- <a class="card-img" href="{url('perfume/' + p['slug'] + '/')}" tabindex="-1" aria-hidden="true"><img src="{foto(p)}" alt="" width="300" height="360" {lazy}></a>
+ <a class="card-img" href="{url('perfume/' + p['slug'] + '/')}" tabindex="-1" aria-hidden="true"><img src="{foto(p)}" alt="" width="300" height="360" {lazy}>{sitetag}</a>
  {badges}
  <button class="fav" type="button" data-slug="{p['slug']}" aria-pressed="false" aria-label="Salvar {E(p['nome'])} nos favoritos">{IC['heart']}</button>
  <div class="card-body">
@@ -525,7 +526,7 @@ def card(p, origem, i=99, rico=False):
   {insp}
   <p class="card-price">{tam}{preco_html(o)}{extra}</p>
   {loja}
-  {link_oferta(p, o, 'btn btn-ink', ("Ver na Amazon" if o.get("loja") == "amazon" else "Ver no Mercado Livre"), origem)}
+  {link_oferta(p, o, 'btn btn-ink', 'Ver oferta', origem)}
  </div>
 </article>"""
 
