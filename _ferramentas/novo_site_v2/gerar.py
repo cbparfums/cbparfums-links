@@ -515,7 +515,8 @@ def card(p, origem, i=99, rico=False):
     tam = '<span class="size">Vários tamanhos</span>' if len({q["tamanho"] for q in p["ok"]}) > 1 else ""  # sem ml no card: o cliente achava que só tinha aquele tamanho
     busca = " ".join([p["nome"], p["marca"], p["notas"], " ".join(FAM_NOME[f] for f in p["familias"]), (p["insp"][1] if p["insp"] else "")])
     lazy = 'loading="lazy" decoding="async"' if i > 3 else 'fetchpriority="high"' if i == 0 else ""
-    sitetag = f'<span class="site-tag site-{o["loja"]}">{LOJA[o["loja"]]}</span>'
+    lojas = [o["loja"]] + sorted({q["loja"] for q in p["ok"]} - {o["loja"]})
+    sitetag = '<span class="site-tags">' + "".join(f'<span class="site-tag site-{l}">{LOJA[l]}</span>' for l in lojas) + '</span>'
     return f"""<article class="card" data-slug="{p['slug']}" data-nome="{E(p['nome'].lower())}" data-genero="{p['genero']}" data-cats="{' '.join(p['cats'])}" data-familias="{' '.join(p['familias'])}" data-marca="{slugify(p['marca'])}" data-ocasioes="{' '.join(p['ocasioes'])}" data-preco="{p['preco']}" data-pct="{p['pct']}" data-ordem="{p['ordem']}" data-busca="{E(busca)}" data-conferido="{o.get('conferido', '')}">
  <a class="card-img" href="{url('perfume/' + p['slug'] + '/')}" tabindex="-1" aria-hidden="true"><img src="{foto(p)}" alt="" width="300" height="360" {lazy}>{sitetag}</a>
  {badges}
