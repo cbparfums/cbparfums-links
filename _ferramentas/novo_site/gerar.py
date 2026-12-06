@@ -220,7 +220,8 @@ def foto(p, ext="webp", absoluto=False):
     """Endereço da foto do perfume: cópia local ou, se houver, a foto do Mercado Livre."""
     if p.get("img_url"):
         return p["img_url"] if ext == "webp" else re.sub(r"\.webp$", ".jpg", p["img_url"])
-    return (DOMINIO + "/" if absoluto else BASE) + "assets/img/" + p["slug"] + "." + ext
+    v = hashlib.md5(open(os.path.join(SITE, p["img_b64"] + "_b64.txt"), "rb").read()).hexdigest()[:8] if p.get("img_b64") else ""
+    return (DOMINIO + "/" if absoluto else BASE) + "assets/img/" + p["slug"] + "." + ext + (f"?v={v}" if v else "")
 
 
 # ---------------------------------------------------------------- arquivos estáticos
