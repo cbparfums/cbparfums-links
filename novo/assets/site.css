@@ -340,3 +340,8 @@ body.com-barra{padding-bottom:76px}
 .cmp-links{margin-top:18px}
 .cmp-links .chips{flex-wrap:wrap;overflow:visible}
 .cmp-links .chip{text-decoration:none}
+.card-alt{font-size:.74rem;color:var(--ink-2);margin:-2px 0 8px}
+.card-alt .alt-link{font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.offer-site{display:inline-block;margin-left:6px;font-size:.7rem;font-weight:600;padding:2px 8px;border-radius:999px;vertical-align:middle;background:#fff159;color:#2d3277}
+.offer-site.site-amazon{background:#232f3e;color:#ff9900}
+.offer-best{background:#1f7a4d;color:#fff;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-right:6px}
