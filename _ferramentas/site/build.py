@@ -354,12 +354,12 @@ PERFUMES = [
     {
         "marca": "Rabanne",
         "nome": "1 Million Black",
-        "tipo": "Eau de Parfum · 30, 50 ou 100 ml",
+        "tipo": "Eau de Parfum · 30, 50, 100 ou 200 ml",
         "frase": "Doce, quente e amadeirado.",
-        "notas": "Abacaxi, baunilha, coco, madeira de ébano",
+        "notas": "Abacaxi, cardamomo, laranja sanguínea, baunilha, coco, sálvia, fava tonka, madeira de ébano, patchouli",
         "ocasiao": "Noite, festas e dias frios",
-        "link": "https://meli.la/2PXL2Pn",
-        "links": [("100 ml", "https://meli.la/2PXL2Pn"), ("50 ml", "https://meli.la/2N3hArG"), ("30 ml", "https://meli.la/288dMaB")],
+        "link": "https://meli.la/2XA2UAr",
+        "links": [("100 ml", "https://meli.la/2XA2UAr"), ("200 ml", "https://meli.la/1HMH1MQ"), ("50 ml", "https://meli.la/1GHhuGB"), ("30 ml", "https://meli.la/2bhmBAE")],
         "img": open(f"{DIR}/million_black_b64.txt").read(),
         "genero": "masculino",
     },
@@ -974,6 +974,39 @@ PERFUMES.append({
 })
 GENERO["1 Million Lucky"] = "masculino"
 DESIGNERS = list(DESIGNERS) + ["1 Million Lucky"]
+
+# Linha 1 Million (loja oficial Rabanne, 07/12)
+IMGFILE_EXTRA = globals().get("IMGFILE_EXTRA", {})
+def _m(nome, img, tipo, frase, notas, ocasiao, links):
+    IMGFILE_EXTRA[nome] = img
+    return {"marca": "Rabanne", "nome": nome, "img": open(f"{DIR}/{img}_b64.txt").read(), "tipo": tipo, "frase": frase,
+            "notas": notas, "ocasiao": ocasiao, "link": links[0][1], "links": links, "genero": "masculino"}
+_MILLION = [
+    _m("1 Million Parfum", "million_parfum", "Parfum · 50 ou 200 ml", "Tuberosa salgada e couro.",
+       "Tuberosa, óleo de monói, notas salgadas, couro, ládano, âmbar cinzento, madeiras", "Noite, verão e encontros",
+       [("50 ml", "https://meli.la/2XqpYU9"), ("200 ml", "https://meli.la/1AN7EeB")]),
+    _m("1 Million Golden Oud", "million_golden_oud", "Parfum Intense · 100 ml", "Oud, couro e açafrão.",
+       "Açafrão, noz-moscada, pimenta-preta, bergamota, bálsamo de gurjun, sândalo, patchouli, oud, couro, cedro, ládano", "Noite e dias frios",
+       [("100 ml", "https://meli.la/2y315vc")]),
+    _m("1 Million Elixir", "million_elixir", "Parfum Intense · 100 ml", "Maçã, rosa e baunilha.",
+       "Maçã, davana, rosa damascena, cedro, osmanthus, baunilha, fava tonka, patchouli", "Noite, festas e dias frios",
+       [("100 ml", "https://meli.la/2yyc7JQ")]),
+    _m("Million Gold", "million_gold", "Eau de Parfum Intense · 50, 100 ou 200 ml", "Mandarina e sândalo cremoso.",
+       "Mandarina, especiarias, cedro, sândalo", "Dia a dia, trabalho e encontros",
+       [("100 ml", "https://meli.la/1cqEQZP"), ("50 ml", "https://meli.la/2mNU9Xz"), ("200 ml", "https://meli.la/1Dc7gBV")]),
+    _m("Million Gold Elixir", "million_gold_elixir", "Parfum Intense · 100 ou 200 ml", "Baunilha licorosa e sândalo.",
+       "Mandarina amarela, sândalo, baunilha", "Noite, encontros e dias frios",
+       [("200 ml", "https://meli.la/32s9fo8"), ("100 ml", "https://meli.la/1RwbLHm")]),
+    _m("1 Million Royal", "million_royal", "Parfum · 50 ml", "Lavanda, cardamomo e benjoim.",
+       "Cardamomo, tangerina, bergamota, lavanda, sálvia, folha de violeta, benjoim, cedro, patchouli", "Noite, encontros e dias frios",
+       [("50 ml", "https://meli.la/2vatz1B")]),
+]
+PERFUMES.extend(_MILLION)
+for _x in _MILLION:
+    GENERO[_x["nome"]] = "masculino"
+DESIGNERS = list(DESIGNERS) + [_x["nome"] for _x in _MILLION]
+for _x in _MILLION:
+    VENDEDOR[_x["nome"]] = ("Jean Paul Gaultier" if "Oud" in _x["nome"] else "Rabanne", "oficial")
 
 cards = []
 for p in PERFUMES:

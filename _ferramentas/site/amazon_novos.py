@@ -1,5 +1,5 @@
 # Perfumes com oferta só na Amazon (entram no site e na prévia).
-IMGFILE_EXTRA = {}
+IMGFILE_EXTRA = globals().get("IMGFILE_EXTRA", {})
 def _p(marca, nome, img, tipo, frase, notas, ocasiao, genero):
     IMGFILE_EXTRA[nome] = img
     return {"marca": marca, "nome": nome, "img": open(f"{DIR}/{img}_b64.txt").read(), "tipo": tipo, "frase": frase,

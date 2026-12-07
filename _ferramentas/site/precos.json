@@ -1017,5 +1017,145 @@
   "nome": "1 Million Lucky",
   "tamanho": "100 ml",
   "conferido": "2026-12-07T10:11"
+ },
+ "https://meli.la/2XA2UAr": {
+  "status": "ok",
+  "vendedor": "Rabanne",
+  "de": 819.0,
+  "por": 753.99,
+  "parcelas": "12x R$ 72,91",
+  "nome": "1 Million Black",
+  "tamanho": "100 ml",
+  "conferido": "2026-12-07T10:47"
+ },
+ "https://meli.la/1HMH1MQ": {
+  "status": "ok",
+  "vendedor": "Rabanne",
+  "de": 1079.0,
+  "por": 992.68,
+  "parcelas": "12x R$ 96,36",
+  "nome": "1 Million Black",
+  "tamanho": "200 ml",
+  "conferido": "2026-12-07T10:47"
+ },
+ "https://meli.la/1GHhuGB": {
+  "status": "ok",
+  "vendedor": "Rabanne",
+  "de": 629.85,
+  "por": 629.85,
+  "parcelas": "10x R$ 62,98",
+  "nome": "1 Million Black",
+  "tamanho": "50 ml",
+  "conferido": "2026-12-07T10:47"
+ },
+ "https://meli.la/2bhmBAE": {
+  "status": "ok",
+  "vendedor": "Rabanne",
+  "de": 439.85,
+  "por": 439.85,
+  "parcelas": "8x R$ 54,98",
+  "nome": "1 Million Black",
+  "tamanho": "30 ml",
+  "conferido": "2026-12-07T10:47"
+ },
+ "https://meli.la/2XqpYU9": {
+  "status": "ok",
+  "vendedor": "Rabanne",
+  "de": 698.85,
+  "por": 552.08,
+  "parcelas": "10x R$ 55,21",
+  "nome": "1 Million Parfum",
+  "tamanho": "50 ml",
+  "conferido": "2026-12-07T10:47"
+ },
+ "https://meli.la/1AN7EeB": {
+  "status": "ok",
+  "vendedor": "Rabanne",
+  "de": 1175.9,
+  "por": 799.0,
+  "parcelas": "10x R$ 79,90",
+  "nome": "1 Million Parfum",
+  "tamanho": "200 ml",
+  "conferido": "2026-12-07T10:47"
+ },
+ "https://meli.la/2y315vc": {
+  "status": "ok",
+  "vendedor": "Jean Paul Gaultier",
+  "de": 828.85,
+  "por": 609.99,
+  "parcelas": "10x R$ 61,00",
+  "nome": "1 Million Golden Oud",
+  "tamanho": "100 ml",
+  "conferido": "2026-12-07T10:47"
+ },
+ "https://meli.la/2yyc7JQ": {
+  "status": "ok",
+  "vendedor": "Rabanne",
+  "de": 898.85,
+  "por": 666.11,
+  "parcelas": "10x R$ 66,61",
+  "nome": "1 Million Elixir",
+  "tamanho": "100 ml",
+  "conferido": "2026-12-07T10:47"
+ },
+ "https://meli.la/2mNU9Xz": {
+  "status": "ok",
+  "vendedor": "Rabanne",
+  "de": 698.85,
+  "por": 489.19,
+  "parcelas": "9x R$ 54,35",
+  "nome": "Million Gold",
+  "tamanho": "50 ml",
+  "conferido": "2026-12-07T10:47"
+ },
+ "https://meli.la/1cqEQZP": {
+  "status": "ok",
+  "vendedor": "Rabanne",
+  "de": 829.0,
+  "por": 513.98,
+  "parcelas": "12x R$ 49,70",
+  "nome": "Million Gold",
+  "tamanho": "100 ml",
+  "conferido": "2026-12-07T10:47"
+ },
+ "https://meli.la/1Dc7gBV": {
+  "status": "ok",
+  "vendedor": "Rabanne",
+  "de": 1159.85,
+  "por": 811.89,
+  "parcelas": "10x R$ 81,19",
+  "nome": "Million Gold",
+  "tamanho": "200 ml",
+  "conferido": "2026-12-07T10:47"
+ },
+ "https://meli.la/1RwbLHm": {
+  "status": "ok",
+  "vendedor": "Rabanne",
+  "de": 928.85,
+  "por": 724.5,
+  "parcelas": "12x R$ 70,06",
+  "nome": "Million Gold Elixir",
+  "tamanho": "100 ml",
+  "conferido": "2026-12-07T10:47"
+ },
+ "https://meli.la/32s9fo8": {
+  "status": "ok",
+  "vendedor": "Rabanne",
+  "de": 1259.85,
+  "por": 699.99,
+  "parcelas": "10x R$ 70,00",
+  "nome": "Million Gold Elixir",
+  "tamanho": "200 ml",
+  "conferido": "2026-12-07T10:47"
+ },
+ "https://meli.la/2vatz1B": {
+  "status": "ok",
+  "vendedor": "Rabanne",
+  "de": 699.0,
+  "por": 375.0,
+  "parcelas": "12x R$ 36,68",
+  "nome": "1 Million Royal",
+  "tamanho": "50 ml",
+  "conferido": "2026-12-07T10:47"
  }
 }
