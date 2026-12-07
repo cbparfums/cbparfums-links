@@ -966,7 +966,7 @@ PERFUMES.append({
         "nome": "1 Million Lucky",
         "tipo": "Eau de Toilette · 100 ml",
         "frase": "Avelã, mel e madeiras.",
-        "notas": "Ameixa, notas ozônicas, toranja, bergamota, avelã, mel, cedro, flor de laranjeira, madeira de âmbar, patchouli, vetiver",
+        "notas": "Ameixa, notas ozônicas, toranja, bergamota, avelã, mel, cedro, madeira de cashmere, flor de laranjeira, jasmim, madeira de âmbar, patchouli, vetiver, musgo de carvalho",
         "ocasiao": "Dia a dia, encontros e noite",
         "link": "https://meli.la/1AWcsrZ",
         "img": open(f"{DIR}/million_lucky_b64.txt").read(),
