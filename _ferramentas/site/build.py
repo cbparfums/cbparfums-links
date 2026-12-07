@@ -960,6 +960,21 @@ PRINCIPAL_EXTRA.update({"Fakhar Rose": "floral", "Eclaire": "gourmand", "Asad": 
                         "Bade'e Al Oud for Glory": "amadeirado", "Qaed Al Fursan": "amadeirado", "Khamrah Qahwa": "gourmand"})
 OFERTAS.update({"Fakhar Rose": 39, "Eclaire": 24, "Asad": 26, "Bade'e Al Oud for Glory": 37, "Qaed Al Fursan": 30, "Khamrah Qahwa": 22})
 
+# 1 Million Lucky (loja oficial Rabanne, 07/12)
+PERFUMES.append({
+        "marca": "Rabanne",
+        "nome": "1 Million Lucky",
+        "tipo": "Eau de Toilette · 100 ml",
+        "frase": "Avelã, mel e madeiras.",
+        "notas": "Ameixa, notas ozônicas, toranja, bergamota, avelã, mel, cedro, flor de laranjeira, madeira de âmbar, patchouli, vetiver",
+        "ocasiao": "Dia a dia, encontros e noite",
+        "link": "https://meli.la/1AWcsrZ",
+        "img": open(f"{DIR}/million_lucky_b64.txt").read(),
+        "genero": "masculino",
+})
+GENERO["1 Million Lucky"] = "masculino"
+DESIGNERS = list(DESIGNERS) + ["1 Million Lucky"]
+
 cards = []
 for p in PERFUMES:
     g = p.get("genero") or GENERO[p["nome"]]
