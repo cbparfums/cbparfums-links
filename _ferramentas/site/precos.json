@@ -1157,5 +1157,58 @@
   "nome": "1 Million Royal",
   "tamanho": "50 ml",
   "conferido": "2026-12-07T10:47"
+ },
+ "https://meli.la/2n3AB1y": {
+  "status": "ok",
+  "vendedor": "Lipx",
+  "de": 429.99,
+  "por": 291.99,
+  "parcelas": "12x R$ 28,56",
+  "nome": "Hawas Black",
+  "tamanho": "",
+  "conferido": "2026-12-08T00:35"
+ },
+ "https://meli.la/2FSGrRU": {
+  "status": "ok",
+  "vendedor": "Lipx",
+  "de": 258.9,
+  "por": 188.99,
+  "parcelas": "",
+  "nome": "Philos Pura",
+  "tamanho": "",
+  "conferido": "2026-12-08T00:35",
+  "pix": 170.09
+ },
+ "https://meli.la/14fgsrM": {
+  "status": "ok",
+  "vendedor": "Lipx",
+  "de": 324.9,
+  "por": 219.9,
+  "parcelas": "",
+  "nome": "9pm",
+  "tamanho": "",
+  "conferido": "2026-12-08T00:35",
+  "pix": 197.91
+ },
+ "https://meli.la/2Zq4dur": {
+  "status": "ok",
+  "vendedor": "Lipx",
+  "de": 322.9,
+  "por": 259.9,
+  "parcelas": "",
+  "nome": "9am Dive",
+  "tamanho": "",
+  "conferido": "2026-12-08T00:35",
+  "pix": 233.91
+ },
+ "https://meli.la/1VpZ1Uf": {
+  "status": "ok",
+  "vendedor": "Lipx",
+  "de": 318.22,
+  "por": 302.3,
+  "parcelas": "12x R$ 29,57",
+  "nome": "Spectre Ghost",
+  "tamanho": "",
+  "conferido": "2026-12-08T00:35"
  }
 }

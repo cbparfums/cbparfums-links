@@ -1008,6 +1008,32 @@ DESIGNERS = list(DESIGNERS) + [_x["nome"] for _x in _MILLION]
 for _x in _MILLION:
     VENDEDOR[_x["nome"]] = ("Jean Paul Gaultier" if "Oud" in _x["nome"] else "Rabanne", "oficial")
 
+# Árabes (loja oficial Lipx, 08/12)
+IMGFILE_EXTRA = globals().get("IMGFILE_EXTRA", {})
+def _a(marca, nome, img, tipo, frase, notas, ocasiao, link):
+    IMGFILE_EXTRA[nome] = img
+    return {"marca": marca, "nome": nome, "img": open(f"{DIR}/{img}_b64.txt").read(), "tipo": tipo, "frase": frase,
+            "notas": notas, "ocasiao": ocasiao, "link": link, "genero": "masculino"}
+_ARAB8 = [
+    _a("Rasasi", "Hawas Black", "hawas_black", "Eau de Parfum · 100 ml", "Abacaxi cítrico e musgo.",
+       "Bergamota, abacaxi, toranja, patchouli, cedro, jasmim, musgo de carvalho, notas amadeiradas, âmbar", "Dia a dia, trabalho e noite", "https://meli.la/2n3AB1y"),
+    _a("Maison Alhambra", "Philos Pura", "philos_pura", "Eau de Parfum · 100 ml", "Cítrico frutado e baunilha.",
+       "Laranja siciliana, bergamota, limão siciliano, frutas, almíscar branco, baunilha, âmbar", "Dia a dia, encontros e calor", "https://meli.la/2FSGrRU"),
+    _a("Afnan", "9pm", "afnan_9pm", "Eau de Parfum · 100 ml", "Maçã, canela e baunilha.",
+       "Maçã, canela, lavanda, bergamota, flor de laranjeira, lírio-do-vale, baunilha, fava tonka, âmbar, patchouli", "Noite, festas e dias frios", "https://meli.la/14fgsrM"),
+    _a("Afnan", "9am Dive", "afnan_9am_dive", "Eau de Parfum · 100 ml", "Fresco, aquático e cítrico.",
+       "Limão, pimenta rosa, hortelã, groselha preta, maçã, incenso, cedro, gengibre, sândalo, patchouli, jasmim", "Dia a dia, calor e academia", "https://meli.la/2Zq4dur"),
+    _a("French Avenue", "Spectre Ghost", "spectre_ghost", "Eau de Parfum · 80 ml", "Gengibre, cardamomo e baunilha.",
+       "Gengibre, bergamota, pimenta rosa, cardamomo, groselha preta, rosa, baunilha, sândalo, benjoim, cedro, âmbar", "Noite, encontros e dias frios", "https://meli.la/1VpZ1Uf"),
+]
+PERFUMES.extend(_ARAB8)
+ARABES = list(ARABES) + [_x["nome"] for _x in _ARAB8]
+LEMBRA.update({"Hawas Black": ("Lembra o", "Hacivat", "Nishane"), "Philos Pura": ("Lembra o", "Erba Pura", "Xerjoff"),
+               "9pm": ("Lembra o", "Ultra Male", "Jean Paul Gaultier"), "Spectre Ghost": ("Lembra o", "Ani", "Nishane")})
+for _x in _ARAB8:
+    GENERO[_x["nome"]] = "masculino"
+    VENDEDOR[_x["nome"]] = ("Lipx", "oficial")
+
 cards = []
 for p in PERFUMES:
     g = p.get("genero") or GENERO[p["nome"]]
