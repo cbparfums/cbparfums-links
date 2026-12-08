@@ -1034,6 +1034,12 @@ for _x in _ARAB8:
     GENERO[_x["nome"]] = "masculino"
     VENDEDOR[_x["nome"]] = ("Lipx", "oficial")
 
+_CDNE = _a("Armaf", "Club de Nuit Elite", "club_elite", "Eau de Parfum · 105 ml", "Chá verde, maçã e rosa.",
+    "Maçã, bergamota, chá verde, pimenta rosa, pimenta de Sichuan, gerânio, groselha preta, rosa, notas terrosas, vetiver, cedro, âmbar, almíscar",
+    "Dia a dia, trabalho e calor", "https://meli.la/2ofRbLC")
+PERFUMES.append(_CDNE); ARABES = list(ARABES) + ["Club de Nuit Elite"]
+GENERO["Club de Nuit Elite"] = "masculino"; VENDEDOR["Club de Nuit Elite"] = ("Lipx", "oficial")
+
 cards = []
 for p in PERFUMES:
     g = p.get("genero") or GENERO[p["nome"]]
