@@ -1035,7 +1035,7 @@ for _x in _ARAB8:
     VENDEDOR[_x["nome"]] = ("Lipx", "oficial")
 
 _CDNE = _a("Armaf", "Club de Nuit Elite", "club_elite", "Eau de Parfum · 105 ml", "Chá verde, maçã e rosa.",
-    "Maçã, bergamota, chá verde, pimenta rosa, pimenta de Sichuan, gerânio, groselha preta, rosa, notas terrosas, vetiver, cedro, âmbar, almíscar",
+    "Chá verde, bergamota, pimenta de Sichuan, maçã, pimenta rosa, rosa de maio, groselha preta, notas aromáticas, gerânio, notas terrosas, vetiver, almíscar, cedro, cashmeran, âmbar",
     "Dia a dia, trabalho e calor", "https://meli.la/2ofRbLC")
 PERFUMES.append(_CDNE); ARABES = list(ARABES) + ["Club de Nuit Elite"]
 GENERO["Club de Nuit Elite"] = "masculino"; VENDEDOR["Club de Nuit Elite"] = ("Lipx", "oficial")
