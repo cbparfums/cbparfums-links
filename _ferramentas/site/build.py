@@ -670,7 +670,7 @@ OFERTAS = {  # descontos conferidos em 05/12 (só sem cupom/Pix, mínimo 20%, ma
     "Stronger With You Powerfully": 22, "212 VIP Rosé": 21, "Good Girl Jasmine Absolute": 20,
 }
 
-OCULTOS = {"Fervo Intenso", "Vibrato"}  # 05/12: Fervo Intenso com link quebrado (abre a lista), Vibrato com anúncio pausado
+OCULTOS = {"Fervo Intenso", "Fakhar Black", "Salvo Intense", "Sabah Al Ward Sugar", "Pacific Aura", "Yara"}  # 09/12: links que abrem a lista; Yara com anúncio em revisão
 PERFUMES = [p for p in PERFUMES if p["nome"] not in OCULTOS]
 BTN_OF = '<button type="button" id="f-ofertas" data-f="ofertas" aria-pressed="false">Ofertas</button>' if OFERTAS else ''
 INSPIRADO = {
@@ -1221,7 +1221,7 @@ dd {{ margin: 0; }}
       <button type="button" id="f-arabes" data-f="arabes" aria-pressed="false">Árabes</button>
       <button type="button" id="f-nicho" data-f="nicho" aria-pressed="false">Inspirados em nicho</button>
     </div>
-    <p class="nota-of" id="nota-of" hidden>Descontos conferidos em 05/12 no Mercado Livre. Podem mudar a qualquer momento.</p>
+    <p class="nota-of" id="nota-of" hidden>Descontos conferidos em 09/12 no Mercado Livre. Podem mudar a qualquer momento.</p>
     <ul id="lista">{''.join(cards)}
     </ul>
     <p class="vazio" id="vazio" hidden>Nenhum perfume nessa categoria ainda.</p>
