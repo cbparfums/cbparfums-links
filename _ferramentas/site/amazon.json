@@ -7,7 +7,7 @@
    "por": 392.23,
    "de": 609.0,
    "vendedor": "Amazon.com.br",
-   "conferido": "2026-12-05T21:50"
+   "conferido": "2026-12-09T20:15"
   }
  ],
  "Stronger With You": [
@@ -17,7 +17,7 @@
    "por": 421.87,
    "de": 689.0,
    "vendedor": "Amazon.com.br",
-   "conferido": "2026-12-05T22:10"
+   "conferido": "2026-12-09T20:15"
   }
  ],
  "Bossa": [
@@ -27,7 +27,7 @@
    "por": 199.99,
    "de": 199.99,
    "vendedor": "Amazon.com.br",
-   "conferido": "2026-12-05T22:10"
+   "conferido": "2026-12-09T16:25"
   }
  ],
  "Wanted": [
@@ -37,17 +37,7 @@
    "por": 473.32,
    "de": 809.0,
    "vendedor": "Amazon.com.br",
-   "conferido": "2026-12-05T22:10"
-  }
- ],
- "CK One": [
-  {
-   "tamanho": "50 ml",
-   "url": "https://link.amazon/B0doAwy1Q",
-   "por": 323.9,
-   "de": 323.9,
-   "vendedor": "Amazon.com.br",
-   "conferido": "2026-12-05T22:10"
+   "conferido": "2026-12-09T20:15"
   }
  ],
  "Armani Code": [
@@ -107,10 +97,10 @@
   {
    "tamanho": "50 ml",
    "url": "https://link.amazon/B032DfKwb",
-   "por": 421.75,
+   "por": 399.98,
    "de": 699,
    "vendedor": "Amazon.com.br",
-   "conferido": "2026-12-05T22:35"
+   "conferido": "2026-12-09T20:15"
   }
  ],
  "Le Male": [
@@ -193,7 +183,7 @@
    "por": 579.49,
    "de": 959,
    "vendedor": "Amazon.com.br",
-   "conferido": "2026-12-05T22:35"
+   "conferido": "2026-12-09T16:25"
   }
  ],
  "La Nuit Trésor": [
@@ -203,8 +193,7 @@
    "por": 545.7,
    "de": 999,
    "vendedor": "Amazon.com.br",
-   "conferido": "2026-12-05T22:35",
-   "obs": "R$ 463,84 no Pix"
+   "conferido": "2026-12-09T16:25"
   },
   {
    "tamanho": "100 ml",
@@ -212,7 +201,7 @@
    "por": 765.71,
    "de": 1299,
    "vendedor": "Amazon.com.br",
-   "conferido": "2026-12-05T22:35"
+   "conferido": "2026-12-09T16:25"
   }
  ],
  "Idôle": [
@@ -222,8 +211,7 @@
    "por": 307.55,
    "de": 509,
    "vendedor": "Amazon.com.br",
-   "conferido": "2026-12-05T22:35",
-   "obs": "Entrega prevista para depois do Natal"
+   "conferido": "2026-12-09T16:25"
   },
   {
    "tamanho": "50 ml",
@@ -231,15 +219,16 @@
    "por": 470.83,
    "de": 779,
    "vendedor": "Amazon.com.br",
-   "conferido": "2026-12-05T22:35"
+   "conferido": "2026-12-09T16:25",
+   "obs": "Entrega prevista para depois do Natal"
   },
   {
    "tamanho": "100 ml",
    "url": "https://link.amazon/B006fllhG",
-   "por": 646.09,
+   "por": 613.79,
    "de": 1069,
    "vendedor": "Amazon.com.br",
-   "conferido": "2026-12-05T22:35"
+   "conferido": "2026-12-09T16:25"
   }
  ]
 }
