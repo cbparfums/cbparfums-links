@@ -1066,7 +1066,7 @@ _KLN = [
 ]
 PERFUMES.extend(_KLN); ARABES = list(ARABES) + [_x["nome"] for _x in _KLN]
 LEMBRA["Nocturno Elixir"] = ("Lembra o", "Bleu de Chanel L'Exclusif", "Chanel")
-LEMBRA["Bade'e Al Oud Amethyst"] = ("Lembra o", "Atomic Rose", "Initio")
+LEMBRA["9pm Rebel"] = ("Lembra uma mistura de", "Aventus e Baccarat Rouge 540", "Creed e da Maison Francis Kurkdjian")
 for _x, _c in zip(_KLN, ["Nota 4,8 · +5 mil vendidos", "Nota 4,8 · +5 mil vendidos", "Nota 4,8 · +1.000 vendidos"]):
     GENERO[_x["nome"]] = "masculino"; VENDEDOR[_x["nome"]] = ("KLASSEY", "oficial")
     CONFIANCA[_x["nome"]] = [_c, "Loja oficial KLASSEY · +50 mil vendas", "NF-e verificada (nota fiscal)"]
