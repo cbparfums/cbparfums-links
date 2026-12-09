@@ -1071,6 +1071,13 @@ for _x, _c in zip(_KLN, ["Nota 4,8 · +5 mil vendidos", "Nota 4,8 · +5 mil vend
     GENERO[_x["nome"]] = "masculino"; VENDEDOR[_x["nome"]] = ("KLASSEY", "oficial")
     CONFIANCA[_x["nome"]] = [_c, "Loja oficial KLASSEY · +50 mil vendas", "NF-e verificada (nota fiscal)"]
 
+# 09/12: GOAT body splash (loja oficial Barbours Beauty)
+_GOAT = _a("Barbour's", "GOAT Body Splash", "goat_barbours", "Body Splash Intense · 200 ml", "Toranja, gengibre e âmbar.",
+    "Toranja, gengibre, âmbar", "Dia a dia, calor e academia", "https://meli.la/1PXkWQX")
+PERFUMES.append(_GOAT); NACIONAIS = list(NACIONAIS) + ["GOAT Body Splash"]
+GENERO["GOAT Body Splash"] = "masculino"; VENDEDOR["GOAT Body Splash"] = ("Barbours Beauty", "oficial")
+CONFIANCA["GOAT Body Splash"] = ["+100 vendidos", "Loja oficial Barbours Beauty", "Body splash by Matheus Ueta"]
+
 cards = []
 for p in PERFUMES:
     g = p.get("genero") or GENERO[p["nome"]]

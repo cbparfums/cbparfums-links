@@ -31,7 +31,7 @@ h1{{position:absolute;top:660px;width:100%;margin:0;text-align:center;color:#f4e
 .por i{{font-family:LoraI;font-weight:400;font-size:44px;color:#f4ece3;margin-right:14px}}
 .rod{{position:absolute;top:988px;width:100%;text-align:center;color:#d8c3a5;font-size:24px}}
 </style></head><body><div class="moldura"></div>
-<div class="topo">OFERTA DO DIA &nbsp;·&nbsp; C&amp;B PARFUMS</div>
+<div class="topo">{d.get("topo", "OFERTA DO DIA")} &nbsp;·&nbsp; C&amp;B PARFUMS</div>
 <div class="card"><img src="{tmp}/b.png"></div>
 <div class="selo"><b>-{d["pct"]}%</b><span>OFF</span></div>
 <div class="marca">{d["marca"]}</div><h1>{d["nome"]}</h1><div class="linha">{d["linha"]}</div>
