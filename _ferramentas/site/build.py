@@ -131,7 +131,7 @@ PERFUMES = [
         "frase": "Doce, cremoso e atalcado.",
         "notas": "Orquídea, frutas tropicais, baunilha",
         "ocasiao": "Dia a dia, primavera e verão",
-        "link": "https://meli.la/1TxyKBx",
+        "link": "https://meli.la/21wxU1A",
         "img": open(f"{DIR}/yara_b64.txt").read(),
         "genero": "feminino",
     },
@@ -449,7 +449,7 @@ PERFUMES = [
         "frase": "Fresco, aromático e amadeirado.",
         "notas": "Maçã, bergamota, lavanda, fava tonka",
         "ocasiao": "Dia a dia, trabalho e encontros",
-        "link": "https://meli.la/2c7NyWu",
+        "link": "https://meli.la/1rAZSav",
         "img": open(f"{DIR}/fakhar_b64.txt").read(),
         "genero": "masculino",
     },
@@ -670,7 +670,7 @@ OFERTAS = {  # descontos conferidos em 09/12 (só sem cupom/Pix, mínimo 20%, ma
     "Le Beau Le Parfum": 24, "9am Dive": 20, "Good Girl Jasmine Absolute": 20,
 }
 
-OCULTOS = {"Fervo Intenso", "Vibrato", "Fakhar Black", "Salvo Intense", "Sabah Al Ward Sugar", "Pacific Aura", "Yara"}  # 09/12: Fervo e Vibrato fora a pedido do Caio; os outros com link que abre a lista (Yara: anúncio em revisão)
+OCULTOS = {"Fervo Intenso", "Vibrato", "Salvo Intense"}  # 09/12: fora a pedido do Caio
 PERFUMES = [p for p in PERFUMES if p["nome"] not in OCULTOS]
 BTN_OF = '<button type="button" id="f-ofertas" data-f="ofertas" aria-pressed="false">Ofertas</button>' if OFERTAS else ''
 INSPIRADO = {
@@ -768,7 +768,7 @@ NOVOS2 = [
      "ocasiao": "Dia a dia, trabalho e calor", "link": "https://meli.la/12soRzw", "genero": "masculino"},
     {"marca": "Al Wataniah", "nome": "Sabah Al Ward Sugar", "img": open(f"{DIR}/sabah_sugar_b64.txt").read(), "tipo": "Eau de Parfum · 100 ml",
      "frase": "Frutado, doce e radiante.", "notas": "Morango, framboesa, cereja, violeta, jasmim, baunilha, almíscar",
-     "ocasiao": "Dia a dia, encontros e calor", "link": "https://meli.la/13wD77t", "genero": "feminino"},
+     "ocasiao": "Dia a dia, encontros e calor", "link": "https://meli.la/2pG7bgn", "genero": "feminino"},
     {"marca": "French Avenue", "nome": "Vulcan Feu", "img": open(f"{DIR}/vulcan_feu_b64.txt").read(), "tipo": "Eau de Parfum · 100 ml",
      "frase": "Tropical, frutado e vibrante.", "notas": "Manga, limão, gengibre, jasmim, praliné, fava tonka, cedro",
      "ocasiao": "Dia a dia, praia e calor", "link": "https://meli.la/1WXvhTo", "genero": "compartilhavel"},
@@ -827,7 +827,7 @@ PERFUMES = PERFUMES + [{
     "frase": "Cítrico, fresco e frutado.",
     "notas": "Bergamota, menta, groselha preta, manjericão, figo, âmbar",
     "ocasiao": "Dia a dia, trabalho e calor",
-    "link": "https://meli.la/2sPssnn",
+    "link": "https://meli.la/1ovyrk8",
     "genero": "masculino",
 }]
 ARABES = list(ARABES) + ["Pacific Aura"]
@@ -1039,6 +1039,18 @@ _CDNE = _a("Armaf", "Club de Nuit Elite", "club_elite", "Eau de Parfum · 105 ml
     "Dia a dia, trabalho e calor", "https://meli.la/2ofRbLC")
 PERFUMES.append(_CDNE); ARABES = list(ARABES) + ["Club de Nuit Elite"]
 GENERO["Club de Nuit Elite"] = "masculino"; VENDEDOR["Club de Nuit Elite"] = ("Lipx", "oficial")
+
+# 09/12: Fakhar Black, Yara, Sabah Al Ward Sugar e Pacific Aura voltam com links da loja oficial KLASSEY; 9pm Elixir novo
+_KL = "Loja oficial KLASSEY · +50 mil vendas"
+for _n, _c in [("Fakhar Black", "Nota 4,8 · +5 mil vendidos"), ("Yara", "Nota 4,8 · +50 mil vendidos"),
+               ("Sabah Al Ward Sugar", "Nota 4,8 · +10 mil vendidos"), ("Pacific Aura", "Nota 4,8 · +10 mil vendidos")]:
+    VENDEDOR[_n] = ("KLASSEY", "oficial"); CONFIANCA[_n] = [_c, _KL, "NF-e verificada (nota fiscal)"]
+_9E = _a("Afnan", "9pm Elixir", "afnan_9pm_elixir", "Parfum Intense · 100 ml", "Cardamomo, couro e baunilha.",
+    "Cardamomo, noz-moscada, elemi, pimenta-da-jamaica, couro, lavanda, baunilha, patchouli, ládano, cisto",
+    "Noite, encontros e dias frios", "https://meli.la/29abpA7")
+PERFUMES.append(_9E); ARABES = list(ARABES) + ["9pm Elixir"]
+GENERO["9pm Elixir"] = "masculino"; VENDEDOR["9pm Elixir"] = ("KLASSEY", "oficial")
+CONFIANCA["9pm Elixir"] = ["Nota 4,8 · +100 vendidos", _KL, "NF-e verificada (nota fiscal)"]
 
 cards = []
 for p in PERFUMES:

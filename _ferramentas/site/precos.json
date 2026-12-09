@@ -1235,5 +1235,56 @@
   "nome": "Club de Nuit Elite",
   "tamanho": "",
   "conferido": "2026-12-09T12:51"
+ },
+ "https://meli.la/29abpA7": {
+  "status": "ok",
+  "vendedor": "KLASSEY",
+  "de": 464.0,
+  "por": 341.9,
+  "parcelas": "12x R$ 33,45",
+  "obs": "Últimas 4 unidades",
+  "nome": "9pm Elixir",
+  "tamanho": "",
+  "conferido": "2026-12-09T13:15"
+ },
+ "https://meli.la/1rAZSav": {
+  "status": "ok",
+  "vendedor": "KLASSEY",
+  "de": 299.9,
+  "por": 208.9,
+  "obs": "R$ 188,01 no Pix",
+  "nome": "Fakhar Black",
+  "tamanho": "",
+  "conferido": "2026-12-09T13:15"
+ },
+ "https://meli.la/21wxU1A": {
+  "status": "ok",
+  "vendedor": "KLASSEY",
+  "de": 269.9,
+  "por": 209.9,
+  "parcelas": "12x R$ 20,78",
+  "nome": "Yara",
+  "tamanho": "",
+  "conferido": "2026-12-09T13:15"
+ },
+ "https://meli.la/1ovyrk8": {
+  "status": "ok",
+  "vendedor": "KLASSEY",
+  "de": 489.9,
+  "por": 239.9,
+  "parcelas": "12x R$ 23,75",
+  "nome": "Pacific Aura",
+  "tamanho": "",
+  "conferido": "2026-12-09T13:15"
+ },
+ "https://meli.la/2pG7bgn": {
+  "status": "ok",
+  "vendedor": "KLASSEY",
+  "de": 199.0,
+  "por": 159.9,
+  "obs": "R$ 143,91 no Pix",
+  "nome": "Sabah Al Ward Sugar",
+  "tamanho": "",
+  "conferido": "2026-12-09T13:15"
  }
 }
