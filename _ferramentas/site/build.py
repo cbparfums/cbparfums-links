@@ -1052,6 +1052,25 @@ PERFUMES.append(_9E); ARABES = list(ARABES) + ["9pm Elixir"]
 GENERO["9pm Elixir"] = "masculino"; VENDEDOR["9pm Elixir"] = ("KLASSEY", "oficial")
 CONFIANCA["9pm Elixir"] = ["Nota 4,8 · +100 vendidos", _KL, "NF-e verificada (nota fiscal)"]
 
+# 09/12: novos da loja oficial KLASSEY
+_KLN = [
+    _a("Afnan", "9pm Rebel", "afnan_9pm_rebel", "Eau de Parfum · 100 ml", "Abacaxi, maçã verde e caramelo.",
+       "Abacaxi, maçã verde, tangerina, musgo de carvalho, cedro, baunilha, madeiras secas, âmbar cinza, caramelo, almíscar",
+       "Dia a dia, festas e encontros", "https://meli.la/1qu52Gx"),
+    _a("Lattafa", "Bade'e Al Oud Amethyst", "badee_amethyst", "Eau de Parfum · 100 ml", "Rosa, oud e baunilha.",
+       "Pimenta rosa, bergamota, rosa turca, rosa búlgara, jasmim, oud, âmbar, baunilha",
+       "Noite, encontros e dias frios", "https://meli.la/2jwnPZP"),
+    _a("Rayhaan", "Nocturno Elixir", "nocturno_elixir", "Eau de Parfum · 100 ml", "Limão, lavanda e sândalo.",
+       "Raspas de limão, bergamota, hortelã, artemísia, lavanda, gerânio, abacaxi, sândalo",
+       "Dia a dia, trabalho e encontros", "https://meli.la/1i1MwDR"),
+]
+PERFUMES.extend(_KLN); ARABES = list(ARABES) + [_x["nome"] for _x in _KLN]
+LEMBRA["Nocturno Elixir"] = ("Lembra o", "Bleu de Chanel L'Exclusif", "Chanel")
+LEMBRA["Bade'e Al Oud Amethyst"] = ("Lembra o", "Atomic Rose", "Initio")
+for _x, _c in zip(_KLN, ["Nota 4,8 · +5 mil vendidos", "Nota 4,8 · +5 mil vendidos", "Nota 4,8 · +1.000 vendidos"]):
+    GENERO[_x["nome"]] = "masculino"; VENDEDOR[_x["nome"]] = ("KLASSEY", "oficial")
+    CONFIANCA[_x["nome"]] = [_c, "Loja oficial KLASSEY · +50 mil vendas", "NF-e verificada (nota fiscal)"]
+
 cards = []
 for p in PERFUMES:
     g = p.get("genero") or GENERO[p["nome"]]
