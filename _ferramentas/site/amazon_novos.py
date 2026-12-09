@@ -29,6 +29,8 @@ _NOVOS = [
        "Pera, tangerina, bergamota, morango, rosa, orquídea, maracujá, praliné, caramelo, baunilha, patchouli, incenso, café", "Noite, encontros e dias frios", "feminino"),
     _p("Lancôme", "Idôle", "idole", "Eau de Parfum · 25, 50 ou 100 ml", "Rosa limpa e luminosa.",
        "Pera, bergamota, pimenta rosa, rosa, jasmim, almíscar branco, baunilha, patchouli, cedro", "Dia a dia, trabalho e encontros", "feminino"),
+    _p("Calvin Klein", "CK One Essence", "ck_one_essence", "Parfum Intense · 100 ml", "Chá, cítricos e almíscar.",
+       "Chá branco, bergamota, laranja sanguínea, pimenta preta, chá verde, hortelã, gerânio, almíscar, sândalo, incenso, musgo", "Dia a dia, trabalho e calor", "masculino"),
 ]
 PERFUMES = list(PERFUMES) + _NOVOS
 DESIGNERS = list(DESIGNERS) + [p["nome"] for p in _NOVOS if p["marca"] != "Armaf"]
@@ -39,4 +41,4 @@ for _x in _NOVOS:
 PRINCIPAL_EXTRA = dict(globals().get("PRINCIPAL_EXTRA", {}), **{
     "Stronger With You Intensely": "gourmand", "Stronger With You Parfum": "gourmand", "Le Male": "aromatico",
     "Club de Nuit Sillage": "citrico", "Eros Flame": "especiado", "212 Men": "citrico", "Azzaro Pour Homme": "aromatico",
-    "Invictus Victory": "oriental", "Eros Eau de Parfum": "aromatico", "Power of You": "floral", "La Nuit Trésor": "gourmand", "Idôle": "floral"})
+    "Invictus Victory": "oriental", "Eros Eau de Parfum": "aromatico", "Power of You": "floral", "La Nuit Trésor": "gourmand", "Idôle": "floral", "CK One Essence": "citrico"})
