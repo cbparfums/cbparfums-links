@@ -656,18 +656,18 @@ OFERTAS = {  # descontos conferidos entre 21 e 26/11
     "Armani Code": 34,
 }
 OFERTAS_BF = OFERTAS  # Black Friday acabou: descontos guardados, fora do site
-OFERTAS = {  # descontos conferidos em 05/12 (só sem cupom/Pix, mínimo 20%, maior desconto entre os tamanhos)
-    "Effervescent": 57, "The Most Wanted": 54, "Invictus Victory Absolu": 49, "Vulcan Feu": 49,
-    "Attar Al Wesal": 48, "Invictus Parfum": 47, "Sabah Al Ward Sugar": 47, "Pacific Aura": 44,
-    "La Vie Est Belle": 43, "Wanted": 43, "Bareeq Al Dhahab": 42, "Acqua di Giò": 41, "Stronger With You": 41,
-    "We Are Tribe Intense": 40, "Elliur": 39, "Fakhar Rose": 39, "Invictus": 39, "Angel": 38,
-    "Acqua di Giò Profondo": 37, "Azzaro Sport": 37, "Bade'e Al Oud for Glory": 37, "Le Male Elixir": 37,
-    "Phantom": 35, "S*x on the Rocks": 35, "Bad Boy Extreme": 34, "Le Male Le Parfum": 34, "1 Million": 33,
-    "Acqua di Giò Profondo EDT": 32, "Armani Code": 32, "Maktub Gold": 32, "Asad Elixir": 31, "Good Girl": 31,
-    "Liquid Brun": 31, "Sabah Al Ward": 31, "Scandal Pour Homme Absolu": 31, "MYSLF": 30,
-    "Qaed Al Fursan": 30, "Supremacy Collector's Edition": 29, "Le Beau": 28, "Asad": 26, "The Kingdom": 25,
-    "Eclaire": 24, "Le Beau Le Parfum": 24, "Khamrah Qahwa": 22, "Salvo Intense": 22,
-    "Stronger With You Powerfully": 22, "212 VIP Rosé": 21, "Good Girl Jasmine Absolute": 20,
+OFERTAS = {  # descontos conferidos em 09/12 (só sem cupom/Pix, mínimo 20%, maior desconto entre os tamanhos)
+    "Effervescent": 56, "Club de Nuit Elite": 50, "The Most Wanted": 49, "Vulcan Feu": 49, "Attar Al Wesal": 48,
+    "Invictus Victory Absolu": 48, "Invictus Parfum": 47, "1 Million Royal": 46, "La Vie Est Belle": 43, "Wanted": 43,
+    "Invictus": 42, "Acqua di Giò": 41, "Azzaro Sport": 41, "Stronger With You": 41, "We Are Tribe Intense": 40,
+    "Fakhar Rose": 39, "Le Male Le Parfum": 39, "Million Gold Elixir": 39, "Angel": 38, "Million Gold": 38,
+    "Bade'e Al Oud for Glory": 37, "Le Male Elixir": 37, "Stronger With You Powerfully": 37, "Armani Code": 36,
+    "Liquid Brun": 36, "1 Million Parfum": 35, "Bad Boy Extreme": 34, "Acqua di Giò Profondo": 33, "9pm": 32,
+    "Acqua di Giò Profondo EDT": 32, "Bareeq Al Dhahab": 32, "Hawas Black": 32, "Maktub Gold": 32, "Qaed Al Fursan": 32,
+    "Asad Elixir": 31, "Sabah Al Ward": 31, "Good Girl": 30, "Philos Pura": 30, "1 Million": 29, "Phantom": 29,
+    "Asad": 28, "Scandal Pour Homme Absolu": 28, "1 Million Elixir": 26, "1 Million Golden Oud": 26, "Le Beau": 26,
+    "Supremacy Collector's Edition": 25, "The Kingdom": 25, "1 Million Lucky": 24, "Eclaire": 24,
+    "Le Beau Le Parfum": 24, "9am Dive": 20, "Good Girl Jasmine Absolute": 20,
 }
 
 OCULTOS = {"Fervo Intenso", "Vibrato", "Fakhar Black", "Salvo Intense", "Sabah Al Ward Sugar", "Pacific Aura", "Yara"}  # 09/12: Fervo e Vibrato fora a pedido do Caio; os outros com link que abre a lista (Yara: anúncio em revisão)
