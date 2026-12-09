@@ -670,7 +670,7 @@ OFERTAS = {  # descontos conferidos em 05/12 (só sem cupom/Pix, mínimo 20%, ma
     "Stronger With You Powerfully": 22, "212 VIP Rosé": 21, "Good Girl Jasmine Absolute": 20,
 }
 
-OCULTOS = {"Fervo Intenso", "Fakhar Black", "Salvo Intense", "Sabah Al Ward Sugar", "Pacific Aura", "Yara"}  # 09/12: links que abrem a lista; Yara com anúncio em revisão
+OCULTOS = {"Fervo Intenso", "Vibrato", "Fakhar Black", "Salvo Intense", "Sabah Al Ward Sugar", "Pacific Aura", "Yara"}  # 09/12: Fervo e Vibrato fora a pedido do Caio; os outros com link que abre a lista (Yara: anúncio em revisão)
 PERFUMES = [p for p in PERFUMES if p["nome"] not in OCULTOS]
 BTN_OF = '<button type="button" id="f-ofertas" data-f="ofertas" aria-pressed="false">Ofertas</button>' if OFERTAS else ''
 INSPIRADO = {
