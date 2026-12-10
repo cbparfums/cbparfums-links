@@ -1117,6 +1117,21 @@ PERFUMES.append(_KOB); ARABES = list(ARABES) + ["Hawas Kobra"]; GENERO["Hawas Ko
 LEMBRA["Hawas Kobra"] = ("Lembra o", "Imagination", "Louis Vuitton")
 VENDEDOR["Hawas Kobra"] = ("Rocha Importados", "oficial"); CONFIANCA["Hawas Kobra"] = ["Nota 4,8 · +1.000 vendidos", "Loja oficial Rocha Importados · +50 mil vendas", "NF-e verificada (nota fiscal)"]
 
+# 09/12: Khadlaj Island (loja oficial JLD Magazine)
+_ISL = _a("Khadlaj", "Island", "khadlaj_island", "Extrait de Parfum · 100 ml", "Abacaxi, coco e fava tonka.",
+    "Abacaxi, íris, gengibre, cipreste, coco, notas amadeiradas, fava tonka, sândalo, âmbar, âmbar cinza",
+    "Dia a dia, calor e encontros", "https://meli.la/2tPU3P5")
+PERFUMES.append(_ISL); ARABES = list(ARABES) + ["Island"]; GENERO["Island"] = "masculino"
+LEMBRA["Island"] = ("Lembra o", "Le Beau Le Parfum", "Jean Paul Gaultier")
+VENDEDOR["Island"] = ("JLD Magazine", "oficial"); CONFIANCA["Island"] = ["Nota 4,8 · +100 vendidos", "Loja oficial JLD Magazine · +10 mil vendas", "NF-e verificada · enviado pelo Full"]
+
+# 09/12: Khadlaj Island Dreams (Central dos Perfumes, MercadoLíder Platinum)
+_ISD = _a("Khadlaj", "Island Dreams", "khadlaj_island_dreams", "Extrait de Parfum · 100 ml", "Gengibre, toranja e almíscar.",
+    "Gengibre, bergamota, toranja, almíscar, ambroxan", "Dia a dia, trabalho e calor", "https://meli.la/2DAAArj")
+PERFUMES.append(_ISD); ARABES = list(ARABES) + ["Island Dreams"]; GENERO["Island Dreams"] = "masculino"
+LEMBRA["Island Dreams"] = ("Lembra o", "Symphony", "Louis Vuitton")
+CONFIANCA["Island Dreams"] = ["Nota 4,8 · +1.000 vendidos", "Central dos Perfumes · MercadoLíder Platinum · +10 mil vendas", "NF-e verificada · enviado pelo Full"]
+
 cards = []
 for p in PERFUMES:
     g = p.get("genero") or GENERO[p["nome"]]

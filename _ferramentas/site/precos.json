@@ -1375,5 +1375,25 @@
   "nome": "Hawas Kobra",
   "tamanho": "",
   "conferido": "2026-12-09T22:10"
+ },
+ "https://meli.la/2tPU3P5": {
+  "status": "ok",
+  "vendedor": "JLD MAGAZINE",
+  "de": 418.9,
+  "por": 239.9,
+  "parcelas": "12x R$ 23,75",
+  "nome": "Island",
+  "tamanho": "",
+  "conferido": "2026-12-09T22:18"
+ },
+ "https://meli.la/2DAAArj": {
+  "status": "ok",
+  "vendedor": "Central dos Perfumes",
+  "de": 299.99,
+  "por": 194.0,
+  "parcelas": "6x R$ 32,33 sem juros",
+  "nome": "Island Dreams",
+  "tamanho": "",
+  "conferido": "2026-12-09T22:20"
  }
 }
