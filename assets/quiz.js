@@ -24,8 +24,8 @@
     { k: "intensidade", t: "Que intensidade você prefere?", d: "Estimada pela concentração do perfume (Eau de Toilette, Eau de Parfum, Parfum).", opts: [
       ["leve", "Leve e discreto", "Eau de Toilette e similares"], ["media", "Equilibrado", "Eau de Parfum"], ["forte", "Marcante", "Parfum, Intense, Elixir, Extrait"]] },
     { k: "orcamento", t: "Quanto quer investir?", d: "Pelo menor preço que conferimos no Mercado Livre.", two: true, opts: [
-      ["0-200", "Até R$ 200", ""], ["0-350", "Até R$ 350", ""], ["0-600", "Até R$ 600", ""], ["0-99999", "Sem limite", ""]] },
-    { k: "refs", multi: 4, optional: true, t: "Já usa ou gosta de algum destes?", d: "Opcional. Ajuda a achar perfumes parecidos.", two: true,
+      ["0-250", "Até R$ 250", ""], ["0-350", "Até R$ 350", ""], ["0-500", "Até R$ 500", ""], ["0-600", "Até R$ 600", ""], ["0-99999", "Sem limite", ""]] },
+    { k: "refs", multi: 4, optional: true, t: "Gosta do cheiro de algum destes?", d: "Opcional. Marque só os que você gosta, e mostramos os parecidos.", two: true,
       opts: REFS.map(function (r) { return [r[0], r[1], r[2]]; }) }
   ];
   var ans = {}, i = 0, primeira = true;
@@ -43,7 +43,10 @@
     if (s.d) wrap.appendChild(el("p", "lead", s.d));
     var opts = el("div", "q-opts" + (s.two ? " two" : ""));
     var cur = ans[s.k] || (s.multi ? [] : "");
-    s.opts.forEach(function (o) {
+    var lista = s.k === "refs" ? s.opts.filter(function (o) {  // só referências que tenham perfume para o gênero escolhido
+      return P.some(function (p) { return p.refs.indexOf(o[0]) > -1 && okGenero(p); });
+    }) : s.opts;
+    lista.forEach(function (o) {
       var b = el("button", "q-opt"); b.type = "button";
       b.appendChild(el("strong", null, o[1])); if (o[2]) b.appendChild(el("span", null, o[2]));
       var on = s.multi ? cur.indexOf(o[0]) > -1 : cur === o[0];
@@ -80,10 +83,14 @@
 
   function brl(v) { return "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
 
+  function okGenero(p) {
+    var g = ans.genero;
+    return !g || g === "todos" || p.genero === g || p.genero === "compartilhavel" || p.unissex;
+  }
+
   function score(p) {
     var s = 0, why = [];
-    var g = ans.genero;
-    if (g && g !== "todos" && p.genero !== g && p.genero !== "compartilhavel") return null;
+    if (!okGenero(p)) return null;
     var r = (ans.orcamento || "0-99999").split("-"), lo = +r[0], hi = +r[1];
     if (p.preco && (p.preco > hi)) return null;
     if (p.preco && p.preco >= lo) { s += 1 + (hi < 99999 ? p.preco / hi * .5 : 0); if (hi < 99999) why.push("Cabe no orçamento: " + brl(p.preco) + " no Mercado Livre"); }
@@ -108,14 +115,14 @@
       else if (Math.abs(["leve", "media", "forte"].indexOf(p.intensidade) - ["leve", "media", "forte"].indexOf(ans.intensidade)) === 2) s -= 1;
     }
     var rf = (ans.refs || []).filter(function (x) { return p.refs.indexOf(x) > -1; });
-    if (rf.length) { s += 5; why.push(p.lembra || "Parecido com o que você já gosta"); }
+    if (rf.length) { s += 5; why.push(p.lembra || "Parecido com o que você gosta"); }
     if (p.pct >= 20) { s += .5; why.push(p.pct + "% OFF na última conferência"); }
     return { p: p, s: s, why: why.slice(0, 4) };
   }
 
   function result() {
     bar.style.width = "100%";
-    var all = P.map(score).filter(Boolean).sort(function (a, b) { return b.s - a.s; });
+    var all = P.map(score).filter(Boolean).sort(function (a, b) { return b.s - a.s || b.p.pct - a.p.pct; });  // empate: maior desconto primeiro
     // não repete a mesma linha (ex.: três Asad) no topo; os repetidos vão para o fim
     var seen = {}, top = [], rest = [];
     all.forEach(function (r) { if (seen[r.p.linha]) rest.push(r); else { seen[r.p.linha] = 1; top.push(r); } });

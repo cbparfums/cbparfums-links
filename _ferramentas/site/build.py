@@ -1132,6 +1132,25 @@ PERFUMES.append(_ISD); ARABES = list(ARABES) + ["Island Dreams"]; GENERO["Island
 LEMBRA["Island Dreams"] = ("Lembra o", "Symphony", "Louis Vuitton")
 CONFIANCA["Island Dreams"] = ["Nota 4,8 · +1.000 vendidos", "Central dos Perfumes · MercadoLíder Platinum · +10 mil vendas", "NF-e verificada · enviado pelo Full"]
 
+# Teste "Descubra seu perfume" (Caio 10/12): unissex aparecem para homem e mulher; referências = perfumes famosos
+UNISSEX = {"Khamrah", "Khamrah Qahwa", "S*x on the Rocks", "Maktub Gold", "Maktub La Vie", "Effervescent", "Effervescent Summer",
+           "Elliur", "Supremacy Collector's Edition", "Bossa", "CK One", "Philos Pura", "Opulent Dubai", "Island",
+           "Island Dreams", "Bade'e Al Oud Amethyst", "Bade'e Al Oud for Glory", "9pm Rebel", "Vulcan Feu", "Eclaire"}
+REFS_FAMOSOS = [  # chave, nome, marca, perfumes do site que são ou lembram esse
+    ("1-million", "1 Million", "Rabanne", ["1 Million", "1 Million Black", "1 Million Parfum", "1 Million Elixir", "1 Million Lucky", "1 Million Royal", "1 Million Golden Oud", "Million Gold", "Million Gold Elixir"]),
+    ("invictus", "Invictus", "Rabanne", ["Invictus", "Invictus Parfum", "Invictus Victory", "Invictus Victory Absolu", "Hawas For Him"]),
+    ("sauvage", "Sauvage", "Dior", ["Asad", "Asad Elixir", "Y", "Fakhar Black"]),
+    ("bleu-de-chanel", "Bleu de Chanel", "Chanel", ["Nocturno Elixir"]),
+    ("le-male", "Le Male", "Jean Paul Gaultier", ["Le Male", "Le Male Le Parfum", "Le Male Elixir", "The Kingdom", "9pm", "Attar Al Wesal"]),
+    ("stronger-with-you", "Stronger With You", "Armani", ["Stronger With You", "Stronger With You Powerfully", "Stronger With You Intensely", "Stronger With You Parfum"]),
+    ("aventus", "Aventus", "Creed", ["Club de Nuit Intense Man", "Qaed Al Fursan", "Glitch", "9pm Rebel"]),
+    ("acqua-di-gio", "Acqua di Giò", "Armani", ["Acqua di Giò", "Acqua di Giò Profondo", "Acqua di Giò Profondo EDT"]),
+    ("good-girl", "Good Girl", "Carolina Herrera", ["Good Girl", "Good Girl Jasmine Absolute"]),
+    ("la-vie-est-belle", "La Vie Est Belle", "Lancôme", ["La Vie Est Belle"]),
+    ("libre", "Libre", "Yves Saint Laurent", ["Libre"]),
+    ("angel", "Angel", "Mugler", ["Angel"]),
+]
+
 cards = []
 for p in PERFUMES:
     g = p.get("genero") or GENERO[p["nome"]]

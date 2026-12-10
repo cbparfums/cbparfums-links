@@ -839,18 +839,13 @@ def linha(nome):
 def pg_descubra():
     dados = [{"nome": p["nome"], "marca": p["marca"], "genero": p["genero"], "familias": p["familias"], "ocasioes": p["ocasioes"],
               "estacoes": p["estacoes"], "intensidade": p["intensidade"], "preco": p["preco"], "pct": p["pct"], "tipo": p["tipo"].split(" · ")[0],
-              "notas": p["notas"], "ocasiaoTxt": p["ocasiao"], "refs": [slugify(p["insp"][1])] if p["insp"] else [],
+              "notas": p["notas"], "ocasiaoTxt": p["ocasiao"], "unissex": p["nome"] in D.get("UNISSEX", set()),
+              "refs": [k for k, _n, _m, lst in D.get("REFS_FAMOSOS", []) if p["nome"] in lst],
               "cats": p["cats"], "linha": linha(p["nome"]),
               "lembra": f'{p["insp"][0]} {p["insp"][1]}, da {p["insp"][2]}' if p["insp"] else "",
               "img": foto(p), "url": url("perfume/" + p["slug"] + "/")} for p in PERF]
-    refs, cont = {}, {}
-    for p in PERF:
-        if p["insp"]:
-            k = slugify(p["insp"][1])
-            refs[k] = [k, p["insp"][1], p["insp"][2]]
-            cont[k] = cont.get(k, 0) + 1
-    # catálogo grande: mostra só as referências mais comuns (mais perfumes parecidos no site)
-    refs = {k: refs[k] for k in sorted(refs, key=lambda k: (-cont[k], refs[k][1]))[:16]}
+    nomes = {p["nome"] for p in PERF}
+    refs = {k: [k, n, m] for k, n, m, lst in D.get("REFS_FAMOSOS", []) if nomes & set(lst)}
     fam = [[k, n, d.split(".")[0]] for k, n, d in FAMILIAS if any(k in p["familias"] for p in PERF)]
     j = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
     h = head("Descubra seu perfume ideal | C&B Parfums",
