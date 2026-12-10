@@ -4030,5 +4030,40 @@
 "por": 59.9,
 "de": 71.9,
 "status": "ok"
+},
+{
+"data": "2026-12-09",
+"url": "https://meli.la/2rcUja9",
+"por": 406.9,
+"de": 544.9,
+"status": "ok"
+},
+{
+"data": "2026-12-09",
+"url": "https://meli.la/1hiUmyK",
+"por": 398.88,
+"de": null,
+"status": "ok"
+},
+{
+"data": "2026-12-09",
+"url": "https://meli.la/1P2jf4w",
+"por": 339.54,
+"de": 429.8,
+"status": "ok"
+},
+{
+"data": "2026-12-09",
+"url": "https://meli.la/22s9mrb",
+"por": 321.91,
+"de": 499.9,
+"status": "ok"
+},
+{
+"data": "2026-12-09",
+"url": "https://meli.la/2yzdeyo",
+"por": 203.9,
+"de": 277.9,
+"status": "ok"
 }
 ]

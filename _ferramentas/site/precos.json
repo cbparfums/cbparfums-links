@@ -1327,5 +1327,44 @@
   "nome": "GOAT Body Splash",
   "tamanho": "",
   "conferido": "2026-12-09T20:40"
+ },
+ "https://meli.la/2rcUja9": {
+  "status": "ok",
+  "vendedor": "KLASSEY",
+  "de": 544.9,
+  "por": 406.9,
+  "parcelas": "12x R$ 39,35",
+  "nome": "Italia",
+  "tamanho": "",
+  "conferido": "2026-12-09T21:35"
+ },
+ "https://meli.la/1hiUmyK": {
+  "status": "ok",
+  "vendedor": "O Boticário",
+  "por": 398.88,
+  "parcelas": "12x R$ 39,02",
+  "nome": "The Blend",
+  "tamanho": "",
+  "conferido": "2026-12-09T21:35"
+ },
+ "https://meli.la/22s9mrb": {
+  "status": "ok",
+  "vendedor": "Lattafa",
+  "de": 499.9,
+  "por": 321.91,
+  "obs": "R$ 291,91 no Pix",
+  "nome": "Maahir Honor",
+  "tamanho": "",
+  "conferido": "2026-12-09T22:05"
+ },
+ "https://meli.la/2yzdeyo": {
+  "status": "ok",
+  "vendedor": "KLASSEY",
+  "de": 277.9,
+  "por": 203.9,
+  "parcelas": "12x R$ 20,18",
+  "nome": "Opulent Dubai",
+  "tamanho": "",
+  "conferido": "2026-12-09T22:05"
  }
 }

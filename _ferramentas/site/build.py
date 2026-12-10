@@ -1078,6 +1078,37 @@ PERFUMES.append(_GOAT); NACIONAIS = list(NACIONAIS) + ["GOAT Body Splash"]
 GENERO["GOAT Body Splash"] = "masculino"; VENDEDOR["GOAT Body Splash"] = ("Barbours Beauty", "oficial")
 CONFIANCA["GOAT Body Splash"] = ["+100 vendidos", "Loja oficial Barbours Beauty", "Body splash by Matheus Ueta"]
 
+# 09/12 noite: Rayhaan Italia (KLASSEY), The Blend EDP (O Boticário)
+_N3 = [
+    _a("Rayhaan", "Italia", "rayhaan_italia", "Eau de Parfum · 100 ml", "Mel, lavanda e tabaco.",
+       "Lavanda, limão, bergamota, mel, canela, cashmeran, jasmim, baunilha, folha de tabaco, fava tonka",
+       "Noite, encontros e dias frios", "https://meli.la/2rcUja9"),
+    _a("O Boticário", "The Blend", "the_blend_edp", "Eau de Parfum · 100 ml", "Especiado, quente e amadeirado.",
+       "Rum, açafrão, lavanda, bergamota, toranja, canela, noz-moscada, cravo, pimenta preta, sândalo, íris, vetiver, ládano, tuberosa, âmbar, guaiaco, benjoim, musgo",
+       "Noite, trabalho e dias frios", "https://meli.la/1hiUmyK"),
+]
+PERFUMES.extend(_N3)
+ARABES = list(ARABES) + ["Italia"]; NACIONAIS = list(NACIONAIS) + ["The Blend"]
+LEMBRA["Italia"] = ("Lembra o", "Naxos", "Xerjoff")
+for _x in _N3: GENERO[_x["nome"]] = "masculino"
+VENDEDOR["Italia"] = ("KLASSEY", "oficial"); CONFIANCA["Italia"] = ["Lançamento", "Loja oficial KLASSEY · +50 mil vendas", "NF-e verificada (nota fiscal)"]
+VENDEDOR["The Blend"] = ("O Boticário", "oficial"); CONFIANCA["The Blend"] = ["Nota 4,8 · +10 mil vendidos", "Loja oficial O Boticário · +50 mil vendas", "NF-e verificada (nota fiscal)"]
+
+# 09/12 noite: Maahir Honor (loja oficial Lattafa) e Opulent Dubai (KLASSEY)
+_N4 = [
+    _a("Lattafa", "Maahir Honor", "maahir_honor", "Eau de Parfum · 100 ml", "Hortelã, limão e lavanda.",
+       "Hortelã, limão, bergamota, tomilho, alecrim, lavanda, jasmim, flor de moringa, almíscar, cedro, âmbar",
+       "Dia a dia, trabalho e calor", "https://meli.la/22s9mrb"),
+    _a("Lattafa", "Opulent Dubai", "opulent_dubai", "Eau de Parfum · 100 ml", "Manga, toranja e gengibre.",
+       "Limão, gengibre, toranja, manga, jasmim, violeta, cedro, âmbar cinza, notas amadeiradas, musgo de carvalho, benjoim",
+       "Dia a dia, calor e encontros", "https://meli.la/2yzdeyo"),
+]
+PERFUMES.extend(_N4); ARABES = list(ARABES) + [_x["nome"] for _x in _N4]
+LEMBRA["Maahir Honor"] = ("Lembra o", "Torino21", "Xerjoff"); LEMBRA["Opulent Dubai"] = ("Lembra o", "God of Fire", "Stéphane Humbert Lucas")
+for _x in _N4: GENERO[_x["nome"]] = "masculino"
+VENDEDOR["Maahir Honor"] = ("Lattafa", "oficial"); CONFIANCA["Maahir Honor"] = ["Nota 4,9 · +1.000 vendidos", "Loja oficial Lattafa · +5 mil vendas", "NF-e verificada (nota fiscal)"]
+VENDEDOR["Opulent Dubai"] = ("KLASSEY", "oficial"); CONFIANCA["Opulent Dubai"] = ["Lançamento", "Loja oficial KLASSEY · +50 mil vendas", "NF-e verificada (nota fiscal)"]
+
 cards = []
 for p in PERFUMES:
     g = p.get("genero") or GENERO[p["nome"]]
