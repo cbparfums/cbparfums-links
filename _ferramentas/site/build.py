@@ -1109,6 +1109,14 @@ for _x in _N4: GENERO[_x["nome"]] = "masculino"
 VENDEDOR["Maahir Honor"] = ("Lattafa", "oficial"); CONFIANCA["Maahir Honor"] = ["Nota 4,9 · +1.000 vendidos", "Loja oficial Lattafa · +5 mil vendas", "NF-e verificada (nota fiscal)"]
 VENDEDOR["Opulent Dubai"] = ("KLASSEY", "oficial"); CONFIANCA["Opulent Dubai"] = ["Lançamento", "Loja oficial KLASSEY · +50 mil vendas", "NF-e verificada (nota fiscal)"]
 
+# 09/12: Hawas Kobra (Hagens Store, MercadoLíder Platinum)
+_KOB = _a("Rasasi", "Hawas Kobra", "hawas_kobra", "Eau de Parfum · 100 ml", "Cítrico, gengibre e chá verde.",
+    "Gengibre, bergamota, tangerina, chá verde, neroli, canela, almíscar, notas amadeiradas, âmbar",
+    "Dia a dia, trabalho e calor", "https://meli.la/1P2jf4w")
+PERFUMES.append(_KOB); ARABES = list(ARABES) + ["Hawas Kobra"]; GENERO["Hawas Kobra"] = "masculino"
+LEMBRA["Hawas Kobra"] = ("Lembra o", "Imagination", "Louis Vuitton")
+CONFIANCA["Hawas Kobra"] = ["Nota 4,8 · +5 mil vendidos", "Hagens Store · MercadoLíder Platinum · +10 mil vendas", "NF-e verificada · enviado pelo Full"]
+
 cards = []
 for p in PERFUMES:
     g = p.get("genero") or GENERO[p["nome"]]
