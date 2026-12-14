@@ -656,24 +656,26 @@ OFERTAS = {  # descontos conferidos entre 21 e 26/11
     "Armani Code": 34,
 }
 OFERTAS_BF = OFERTAS  # Black Friday acabou: descontos guardados, fora do site
-OFERTAS = {  # descontos conferidos em 13/12 (só sem cupom/Pix, mínimo 20%, maior desconto entre os tamanhos)
-    "Effervescent": 56, "Effervescent Summer": 56, "Club de Nuit Elite": 50, "The Most Wanted": 49,
-    "Vulcan Feu": 49, "Attar Al Wesal": 48, "1 Million Royal": 46, "Maahir Honor": 45, "Island": 43,
-    "La Vie Est Belle": 43, "Wanted": 43, "Invictus": 42, "Acqua di Giò": 41, "Acqua di Giò Profondo": 41,
-    "Million Gold Elixir": 41, "Stronger With You": 41, "Invictus Victory Absolu": 40,
-    "We Are Tribe Intense": 40, "Angel": 39, "Fakhar Rose": 39, "Le Male Le Parfum": 39, "Invictus Parfum": 38,
-    "Million Gold": 38, "1 Million Parfum": 37, "Good Girl": 36, "Liquid Brun": 36, "Spectre Ghost": 36,
-    "Acqua di Giò Profondo EDT": 35, "Bad Boy Extreme": 35, "Island Dreams": 35, "Philos Pura": 35,
-    "1 Million Golden Oud": 34, "Nocturno Elixir": 33, "9pm": 32, "Qaed Al Fursan": 32, "Asad Elixir": 31,
-    "Sabah Al Ward": 31, "Elliur": 30, "1 Million": 29, "Maktub La Vie": 29, "Phantom": 29,
-    "Supremacy Collector's Edition": 29, "Asad": 28, "Scandal Pour Homme Absolu": 28, "1 Million Lucky": 27,
-    "9pm Elixir": 26, "Italia": 25, "Le Beau": 25, "The Blend": 25, "The Kingdom": 25, "Le Beau Le Parfum": 24,
-    "9am Dive": 23, "Le Male Elixir": 23, "Yara": 22, "Armani Code": 21, "212 VIP Rosé": 20, "Eclaire": 20,
-    "Good Girl Jasmine Absolute": 20, "Sabah Al Ward Sugar": 20,
+OFERTAS = {  # descontos conferidos em 14/12 (só sem cupom/Pix, mínimo 20%, maior desconto entre os tamanhos)
+    "Effervescent": 56, "Effervescent Summer": 56, "Club de Nuit Elite": 50, "Vulcan Feu": 49,
+    "Attar Al Wesal": 48, "Invictus Victory Absolu": 47, "1 Million Royal": 45, "Pacific Aura": 45,
+    "Island": 43, "La Vie Est Belle": 43, "Wanted": 43, "The Most Wanted": 42, "Acqua di Giò": 41,
+    "Acqua di Giò Profondo": 41, "Bareeq Al Dhahab": 41, "Million Gold Elixir": 41, "Stronger With You": 41,
+    "1 Million Golden Oud": 40, "We Are Tribe Intense": 40, "Angel": 39, "Bossa": 39, "Fakhar Rose": 39,
+    "Good Girl": 38, "Invictus Parfum": 38, "Million Gold": 38, "Invictus": 37, "Le Male Elixir": 37,
+    "Liquid Brun": 36, "Spectre Ghost": 36, "Acqua di Giò Profondo EDT": 35, "Bad Boy Extreme": 35,
+    "Island Dreams": 35, "Essencial Sentir Intenso": 34, "Le Male Le Parfum": 34, "Nocturno Elixir": 33,
+    "1 Million Parfum": 32, "9pm": 32, "Asad Elixir": 31, "S*x on the Rocks": 31, "Sabah Al Ward": 31,
+    "Elliur": 30, "Philos Pura": 30, "1 Million": 29, "Phantom": 29, "Supremacy Collector's Edition": 29,
+    "Asad": 28, "Maktub Gold": 28, "Scandal Pour Homme Absolu": 28, "Essencial Sentir": 27, "9pm Elixir": 26,
+    "Good Girl Jasmine Absolute": 25, "Italia": 25, "Le Beau": 25, "The Blend": 25, "The Kingdom": 25,
+    "Le Beau Le Parfum": 24, "9am Dive": 23, "1 Million Lucky": 22, "Yara": 22, "Armani Code": 21,
+    "Egeo Vanilla Ubesession": 21, "Sabah Al Ward Sugar": 20,
 }
 
 OCULTOS = {"Fervo Intenso", "Vibrato", "Salvo Intense",  # 09/12: fora a pedido do Caio
-           "Bade'e Al Oud for Glory", "Hawas Black", "9pm Rebel", "Opulent Dubai", "Fakhar Black"}  # 13/12: pausado ou link quebrado
+           "Bade'e Al Oud for Glory", "Hawas Black", "9pm Rebel", "Opulent Dubai", "Fakhar Black",  # 13/12: pausado ou link quebrado
+           "Qaed Al Fursan"}  # 14/12: link quebrado
 PERFUMES = [p for p in PERFUMES if p["nome"] not in OCULTOS]
 BTN_OF = '<button type="button" id="f-ofertas" data-f="ofertas" aria-pressed="false">Ofertas</button>' if OFERTAS else ''
 INSPIRADO = {
@@ -1172,7 +1174,6 @@ _ESS = _a("Natura", "Essencial Sentir", "essencial_sentir", "Deo Parfum · 100 m
 PERFUMES.append(_ESS); NACIONAIS = list(NACIONAIS) + ["Essencial Sentir"]; GENERO["Essencial Sentir"] = "masculino"
 VENDEDOR["Essencial Sentir"] = ("O Rei dos Catalogos", "oficial")
 CONFIANCA["Essencial Sentir"] = ["Nota 4,6 · +100 vendidos", "Loja oficial O Rei dos Catalogos · +50 mil vendas", "NF-e verificada · enviado pelo Full"]
-OFERTAS["Essencial Sentir"] = 26
 
 # 13/12: Essencial Sentir Intenso (OUD, MercadoLíder Platinum)
 _ESI = _a("Natura", "Essencial Sentir Intenso", "essencial_sentir_intenso", "Deo Parfum · 100 ml", "Âmbar, fava tonka e sândalo.",
@@ -1181,7 +1182,6 @@ _ESI = _a("Natura", "Essencial Sentir Intenso", "essencial_sentir_intenso", "Deo
 PERFUMES.append(_ESI); NACIONAIS = list(NACIONAIS) + ["Essencial Sentir Intenso"]; GENERO["Essencial Sentir Intenso"] = "masculino"
 VENDEDOR["Essencial Sentir Intenso"] = ("OUD", "lider")
 CONFIANCA["Essencial Sentir Intenso"] = ["Nota 4,6 · +100 vendidos", "OUD · MercadoLíder Platinum · +100 mil vendas", "Bom atendimento · entrega no prazo"]
-OFERTAS["Essencial Sentir Intenso"] = 34
 
 cards = []
 for p in PERFUMES:
@@ -1364,7 +1364,7 @@ dd {{ margin: 0; }}
       <button type="button" id="f-arabes" data-f="arabes" aria-pressed="false">Árabes</button>
       <button type="button" id="f-nicho" data-f="nicho" aria-pressed="false">Inspirados em nicho</button>
     </div>
-    <p class="nota-of" id="nota-of" hidden>Descontos conferidos em 13/12 no Mercado Livre. Podem mudar a qualquer momento.</p>
+    <p class="nota-of" id="nota-of" hidden>Descontos conferidos em 14/12 no Mercado Livre. Podem mudar a qualquer momento.</p>
     <ul id="lista">{''.join(cards)}
     </ul>
     <p class="vazio" id="vazio" hidden>Nenhum perfume nessa categoria ainda.</p>
