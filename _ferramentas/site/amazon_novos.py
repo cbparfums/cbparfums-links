@@ -32,6 +32,11 @@ _NOVOS = [
     _p("Calvin Klein", "CK One Essence", "ck_one_essence", "Parfum Intense · 100 ml", "Chá, cítricos e almíscar.",
        "Chá branco, bergamota, laranja sanguínea, pimenta preta, chá verde, hortelã, gerânio, almíscar, sândalo, incenso, musgo", "Dia a dia, trabalho e calor", "masculino"),
 ]
+for _x in _NOVOS:  # 14/12: CK One Essence sai da Amazon (R$ 557) e entra pelo Mercado Livre, loja oficial Bagatelle
+    if _x["nome"] == "CK One Essence":
+        _x.pop("links", None); _x["link"] = "https://meli.la/1uep6Ct"
+VENDEDOR["CK One Essence"] = ("Bagatelle Perfumaria", "oficial")
+CONFIANCA["CK One Essence"] = ["Nota 4,7 · +500 vendidos", "Loja oficial Bagatelle Perfumaria · +50 mil vendas", "NF-e verificada · enviado pelo Full"]
 PERFUMES = list(PERFUMES) + _NOVOS
 DESIGNERS = list(DESIGNERS) + [p["nome"] for p in _NOVOS if p["marca"] != "Armaf"]
 ARABES = list(ARABES) + ["Club de Nuit Sillage"]

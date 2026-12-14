@@ -674,8 +674,7 @@ OFERTAS = {  # descontos conferidos em 14/12 (só sem cupom/Pix, mínimo 20%, ma
 }
 
 OCULTOS = {"Fervo Intenso", "Vibrato", "Salvo Intense",  # 09/12: fora a pedido do Caio
-           "Hawas Black", "9pm Rebel", "Opulent Dubai",
-           "CK One Essence"}  # 14/12: link da Amazon abre o CK One tradicional  # 13/12: pausado ou link quebrado (Fakhar Black, Qaed e Bade'e for Glory voltaram em 14/12 com links novos)
+           "Hawas Black", "9pm Rebel", "Opulent Dubai"}  # 13/12: pausado ou link quebrado (Fakhar Black, Qaed e Bade'e for Glory voltaram em 14/12 com links novos)
 PERFUMES = [p for p in PERFUMES if p["nome"] not in OCULTOS]
 BTN_OF = '<button type="button" id="f-ofertas" data-f="ofertas" aria-pressed="false">Ofertas</button>' if OFERTAS else ''
 INSPIRADO = {
