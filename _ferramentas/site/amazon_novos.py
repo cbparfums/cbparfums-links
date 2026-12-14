@@ -42,3 +42,5 @@ PRINCIPAL_EXTRA = dict(globals().get("PRINCIPAL_EXTRA", {}), **{
     "Stronger With You Intensely": "gourmand", "Stronger With You Parfum": "gourmand", "Le Male": "aromatico",
     "Club de Nuit Sillage": "citrico", "Eros Flame": "especiado", "212 Men": "citrico", "Azzaro Pour Homme": "aromatico",
     "Invictus Victory": "oriental", "Eros Eau de Parfum": "aromatico", "Power of You": "floral", "La Nuit Trésor": "gourmand", "Idôle": "floral", "CK One Essence": "citrico"})
+
+PERFUMES = [p for p in PERFUMES if p["nome"] not in OCULTOS]  # oculta também os perfumes só da Amazon

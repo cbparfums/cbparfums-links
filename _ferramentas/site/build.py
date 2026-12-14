@@ -449,7 +449,7 @@ PERFUMES = [
         "frase": "Fresco, aromático e amadeirado.",
         "notas": "Maçã, bergamota, lavanda, fava tonka",
         "ocasiao": "Dia a dia, trabalho e encontros",
-        "link": "https://meli.la/1rAZSav",
+        "link": "https://meli.la/2VybkuP",
         "img": open(f"{DIR}/fakhar_b64.txt").read(),
         "genero": "masculino",
     },
@@ -674,8 +674,8 @@ OFERTAS = {  # descontos conferidos em 14/12 (só sem cupom/Pix, mínimo 20%, ma
 }
 
 OCULTOS = {"Fervo Intenso", "Vibrato", "Salvo Intense",  # 09/12: fora a pedido do Caio
-           "Bade'e Al Oud for Glory", "Hawas Black", "9pm Rebel", "Opulent Dubai", "Fakhar Black",  # 13/12: pausado ou link quebrado
-           "Qaed Al Fursan"}  # 14/12: link quebrado
+           "Hawas Black", "9pm Rebel", "Opulent Dubai",
+           "CK One Essence"}  # 14/12: link da Amazon abre o CK One tradicional  # 13/12: pausado ou link quebrado (Fakhar Black, Qaed e Bade'e for Glory voltaram em 14/12 com links novos)
 PERFUMES = [p for p in PERFUMES if p["nome"] not in OCULTOS]
 BTN_OF = '<button type="button" id="f-ofertas" data-f="ofertas" aria-pressed="false">Ofertas</button>' if OFERTAS else ''
 INSPIRADO = {
@@ -921,7 +921,7 @@ PERFUMES = PERFUMES + [{
     "frase": "Amadeirado, defumado e intenso.",
     "notas": "Açafrão, noz-moscada, lavanda, oud, patchouli, almíscar",
     "ocasiao": "Noite, eventos e dias frios",
-    "link": "https://meli.la/2jB155o",
+    "link": "https://meli.la/1MvYiY9",
     "genero": "masculino",
 }, {
     "marca": "Lattafa", "nome": "Qaed Al Fursan", "img": open(f"{DIR}/qaed_al_fursan_b64.txt").read(),
@@ -929,7 +929,7 @@ PERFUMES = PERFUMES + [{
     "frase": "Frutado, tropical e amadeirado.",
     "notas": "Abacaxi, açafrão, abeto, jasmim, cedro, âmbar, oud",
     "ocasiao": "Dia a dia, trabalho e calor",
-    "link": "https://meli.la/1Em36km",
+    "link": "https://meli.la/2jKLrs2",
     "genero": "masculino",
 }, {
     "marca": "Lattafa", "nome": "Khamrah Qahwa", "img": open(f"{DIR}/khamrah_qahwa_b64.txt").read(),
@@ -1182,6 +1182,14 @@ _ESI = _a("Natura", "Essencial Sentir Intenso", "essencial_sentir_intenso", "Deo
 PERFUMES.append(_ESI); NACIONAIS = list(NACIONAIS) + ["Essencial Sentir Intenso"]; GENERO["Essencial Sentir Intenso"] = "masculino"
 VENDEDOR["Essencial Sentir Intenso"] = ("OUD", "lider")
 CONFIANCA["Essencial Sentir Intenso"] = ["Nota 4,6 · +100 vendidos", "OUD · MercadoLíder Platinum · +100 mil vendas", "Bom atendimento · entrega no prazo"]
+
+# 14/12: links novos de lojas oficiais para Fakhar Black (Lipx), Qaed Al Fursan (KLASSEY) e Bade'e Al Oud for Glory (WATHIQ PARFUMS)
+VENDEDOR["Fakhar Black"] = ("Lipx", "oficial")
+CONFIANCA["Fakhar Black"] = ["Nota 4,8 · +5 mil vendidos", "Loja oficial Lipx · +100 mil vendas", "NF-e verificada (nota fiscal)"]
+VENDEDOR["Qaed Al Fursan"] = ("KLASSEY", "oficial")
+CONFIANCA["Qaed Al Fursan"] = ["Loja oficial KLASSEY · +50 mil vendas", "NF-e verificada (nota fiscal)"]
+VENDEDOR["Bade'e Al Oud for Glory"] = ("WATHIQ PARFUMS", "oficial")
+CONFIANCA["Bade'e Al Oud for Glory"] = ["Nota 4,7 · +10 mil vendidos", "Loja oficial WATHIQ PARFUMS · +100 mil vendas", "NF-e verificada (nota fiscal)"]
 
 cards = []
 for p in PERFUMES:
