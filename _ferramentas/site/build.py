@@ -1156,6 +1156,33 @@ REFS_FAMOSOS = [  # chave, nome, marca, perfumes do site que são ou lembram ess
 
 PERFUMES = [p for p in PERFUMES if p["nome"] not in OCULTOS]  # vale também para os perfumes acrescentados depois
 
+# 13/12: Coffee Woman Seduction (GLAMOURVARIEDADES, MercadoLíder · NF-e · Full)
+_CWS = _a("O Boticário", "Coffee Woman Seduction", "coffee_woman_seduction", "Desodorante Colônia · 100 ml", "Doce, frutado e com café.",
+    "Lichia, kiwi, marmelo, chocolate branco, cupcake, ameixa, jasmim, café, notas amadeiradas, almíscar, raiz de íris",
+    "Noite, encontros e festas", "https://meli.la/2mphbSg")
+_CWS["genero"] = "feminino"
+PERFUMES.append(_CWS); NACIONAIS = list(NACIONAIS) + ["Coffee Woman Seduction"]; GENERO["Coffee Woman Seduction"] = "feminino"
+LEMBRA["Coffee Woman Seduction"] = ("Lembra o", "Fantasy", "Britney Spears")
+VENDEDOR["Coffee Woman Seduction"] = ("GLAMOURVARIEDADES", "lider")
+CONFIANCA["Coffee Woman Seduction"] = ["Nota 4,8 · +10 mil vendidos", "MercadoLíder GLAMOURVARIEDADES · +10 mil vendas", "NF-e verificada · enviado pelo Full"]
+
+# 13/12: Essencial Sentir (loja oficial O Rei dos Catalogos)
+_ESS = _a("Natura", "Essencial Sentir", "essencial_sentir", "Deo Parfum · 100 ml", "Amadeirado, sândalo e pimenta.",
+    "Bergamota, lavanda, pimenta, patchouli, sândalo", "Dia a dia, trabalho e noite", "https://meli.la/2kVt2bq")
+PERFUMES.append(_ESS); NACIONAIS = list(NACIONAIS) + ["Essencial Sentir"]; GENERO["Essencial Sentir"] = "masculino"
+VENDEDOR["Essencial Sentir"] = ("O Rei dos Catalogos", "oficial")
+CONFIANCA["Essencial Sentir"] = ["Nota 4,6 · +100 vendidos", "Loja oficial O Rei dos Catalogos · +50 mil vendas", "NF-e verificada · enviado pelo Full"]
+OFERTAS["Essencial Sentir"] = 26
+
+# 13/12: Essencial Sentir Intenso (OUD, MercadoLíder Platinum)
+_ESI = _a("Natura", "Essencial Sentir Intenso", "essencial_sentir_intenso", "Deo Parfum · 100 ml", "Âmbar, fava tonka e sândalo.",
+    "Pimenta brasileira, groselha preta, bergamota, lavanda, pimenta rosa, lírio-do-vale, cardamomo, âmbar, fava tonka, almíscar, sândalo, patchouli",
+    "Noite, encontros e dias frios", "https://meli.la/14LnzK4")
+PERFUMES.append(_ESI); NACIONAIS = list(NACIONAIS) + ["Essencial Sentir Intenso"]; GENERO["Essencial Sentir Intenso"] = "masculino"
+VENDEDOR["Essencial Sentir Intenso"] = ("OUD", "lider")
+CONFIANCA["Essencial Sentir Intenso"] = ["Nota 4,6 · +100 vendidos", "OUD · MercadoLíder Platinum · +100 mil vendas", "Bom atendimento · entrega no prazo"]
+OFERTAS["Essencial Sentir Intenso"] = 34
+
 cards = []
 for p in PERFUMES:
     g = p.get("genero") or GENERO[p["nome"]]

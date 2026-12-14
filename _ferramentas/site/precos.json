@@ -1356,5 +1356,34 @@
   "nome": "Angel",
   "tamanho": "Refil 100 ml",
   "conferido": "2026-12-13T11:10"
+ },
+ "https://meli.la/2mphbSg": {
+  "status": "ok",
+  "vendedor": "GLAMOURVARIEDADES",
+  "por": 189.99,
+  "parcelas": "12x R$ 18,81",
+  "nome": "Coffee Woman Seduction",
+  "tamanho": "",
+  "conferido": "2026-12-13T21:04"
+ },
+ "https://meli.la/2kVt2bq": {
+  "status": "ok",
+  "vendedor": "O Rei dos Catalogos",
+  "de": 259.9,
+  "por": 189.74,
+  "parcelas": "12x R$ 18,78",
+  "nome": "Essencial Sentir",
+  "tamanho": "",
+  "conferido": "2026-12-13T21:07"
+ },
+ "https://meli.la/14LnzK4": {
+  "status": "ok",
+  "vendedor": "OUD",
+  "de": 289.9,
+  "por": 189.9,
+  "parcelas": "12x R$ 18,80",
+  "nome": "Essencial Sentir Intenso",
+  "tamanho": "",
+  "conferido": "2026-12-13T21:08"
  }
 }
