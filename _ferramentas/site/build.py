@@ -1190,6 +1190,32 @@ CONFIANCA["Qaed Al Fursan"] = ["Loja oficial KLASSEY · +50 mil vendas", "NF-e v
 VENDEDOR["Bade'e Al Oud for Glory"] = ("WATHIQ PARFUMS", "oficial")
 CONFIANCA["Bade'e Al Oud for Glory"] = ["Nota 4,7 · +10 mil vendidos", "Loja oficial WATHIQ PARFUMS · +100 mil vendas", "NF-e verificada (nota fiscal)"]
 
+# 15/12: Bidaya na loja oficial KLASSEY (Blind Ecstasy, Ayat, Habibi Prince) e Voux Alma Verde (vitorperfumes, MercadoLíder +10 mil vendas, NF-e). Notas: Fragrantica.
+_BE = _a("Bidaya Parfums", "Blind Ecstasy", "blind_ecstasy", "Eau de Parfum · 100 ml", "Conhaque, frutas vermelhas e madeiras.",
+    "Frutas vermelhas, conhaque, toranja, bergamota, zimbro, sálvia-esclareia, cipreste, pimenta, gengibre, sândalo, baunilha, âmbar, almíscar, cedro, cardamomo, vetiver",
+    "Noite, encontros e dias frios", "https://meli.la/1HRw4Zw")
+_BE["genero"] = "compartilhavel"
+_AY = _a("Bidaya Parfums", "Ayat", "ayat", "Eau de Parfum · 100 ml", "Rosa, hibisco e baunilha.",
+    "Hibisco, hortelã-pimenta, groselha preta, rosa damascena, baunilha, canela, ambreta, âmbar, couro",
+    "Encontros, noite e festas", "https://meli.la/1YBmWf6")
+_AY["genero"] = "compartilhavel"
+_HP = _a("Bidaya Parfums", "Habibi Prince", "habibi_prince", "Eau de Parfum · 100 ml", "Verde, aquático e tropical.",
+    "Notas verdes, bergamota, hortelã, notas aquáticas, coco, figo, gengibre, pimenta-preta, canela, almíscar, sândalo, âmbar, vetiver, fava tonka",
+    "Dia a dia, trabalho e calor", "https://meli.la/18FSjak")
+_AV = _a("Paris Corner", "Voux Alma Verde", "alma_verde", "Eau de Parfum · 100 ml", "Cítrico, limpo e amadeirado.",
+    "Aldeídos, bergamota, tangerina, sândalo, gengibre, almíscar branco, vetiver, âmbar",
+    "Dia a dia, trabalho e calor", "https://meli.la/12gbXoj")
+_AV["genero"] = "compartilhavel"
+for _p in (_BE, _AY, _HP):  # _AV (Voux Alma Verde) pronto, fora até achar vendedor que entregue (15/12)
+    PERFUMES.append(_p); GENERO[_p["nome"]] = _p["genero"]
+ARABES = list(ARABES) + ["Blind Ecstasy", "Ayat", "Habibi Prince"]
+for _n, _v in (("Blind Ecstasy", "+100 vendidos"), ("Ayat", "+1.000 vendidos"), ("Habibi Prince", "+500 vendidos")):
+    VENDEDOR[_n] = ("KLASSEY", "oficial")
+    CONFIANCA[_n] = [_v, "Loja oficial Bidaya (KLASSEY) · +50 mil vendas"]
+VENDEDOR["Voux Alma Verde"] = ("vitorperfumes", "lider")
+CONFIANCA["Voux Alma Verde"] = ["MercadoLíder vitorperfumes · +10 mil vendas", "NF-e verificada (nota fiscal)"]
+LEMBRA["Voux Alma Verde"] = ("Lembra o", "Vibrato", "Sospiro")
+
 cards = []
 for p in PERFUMES:
     g = p.get("genero") or GENERO[p["nome"]]
