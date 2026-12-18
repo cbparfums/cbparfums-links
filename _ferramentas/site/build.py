@@ -656,25 +656,28 @@ OFERTAS = {  # descontos conferidos entre 21 e 26/11
     "Armani Code": 34,
 }
 OFERTAS_BF = OFERTAS  # Black Friday acabou: descontos guardados, fora do site
-OFERTAS = {  # descontos conferidos em 14/12 (só sem cupom/Pix, mínimo 20%, maior desconto entre os tamanhos)
-    "Effervescent": 56, "Effervescent Summer": 56, "Club de Nuit Elite": 50, "Vulcan Feu": 49,
-    "Attar Al Wesal": 48, "Invictus Victory Absolu": 47, "1 Million Royal": 45, "Pacific Aura": 45,
-    "Island": 43, "La Vie Est Belle": 43, "Wanted": 43, "The Most Wanted": 42, "Acqua di Giò": 41,
-    "Acqua di Giò Profondo": 41, "Bareeq Al Dhahab": 41, "Million Gold Elixir": 41, "Stronger With You": 41,
-    "1 Million Golden Oud": 40, "We Are Tribe Intense": 40, "Angel": 39, "Bossa": 39, "Fakhar Rose": 39,
-    "Good Girl": 38, "Invictus Parfum": 38, "Million Gold": 38, "Invictus": 37, "Le Male Elixir": 37,
-    "Liquid Brun": 36, "Spectre Ghost": 36, "Acqua di Giò Profondo EDT": 35, "Bad Boy Extreme": 35,
-    "Island Dreams": 35, "Essencial Sentir Intenso": 34, "Le Male Le Parfum": 34, "Nocturno Elixir": 33,
-    "1 Million Parfum": 32, "9pm": 32, "Asad Elixir": 31, "S*x on the Rocks": 31, "Sabah Al Ward": 31,
-    "Elliur": 30, "Philos Pura": 30, "1 Million": 29, "Phantom": 29, "Supremacy Collector's Edition": 29,
-    "Asad": 28, "Maktub Gold": 28, "Scandal Pour Homme Absolu": 28, "Essencial Sentir": 27, "9pm Elixir": 26,
-    "Good Girl Jasmine Absolute": 25, "Italia": 25, "Le Beau": 25, "The Blend": 25, "The Kingdom": 25,
-    "Le Beau Le Parfum": 24, "9am Dive": 23, "1 Million Lucky": 22, "Yara": 22, "Armani Code": 21,
-    "Egeo Vanilla Ubesession": 21, "Sabah Al Ward Sugar": 20,
+OFERTAS = {  # descontos conferidos em 17/12 (só sem cupom/Pix, mínimo 20%, maior desconto entre os tamanhos)
+    "Effervescent": 55, "Philos Pura": 53, "Attar Al Wesal": 51, "Club de Nuit Elite": 50,
+    "La Vie Est Belle": 48, "Wanted": 48, "Acqua di Giò": 47, "Acqua di Giò Profondo": 47,
+    "Stronger With You": 47, "The Most Wanted": 47, "Angel": 45, "Le Male Elixir": 45, "Pacific Aura": 45,
+    "Invictus Parfum": 43, "Island": 43, "Million Gold": 43, "Stronger With You Powerfully": 43,
+    "Habibi Prince": 42, "Acqua di Giò Profondo EDT": 41, "Bareeq Al Dhahab": 41, "1 Million Parfum": 40,
+    "Invictus": 40, "We Are Tribe Intense": 40, "1 Million Golden Oud": 38, "Invictus Victory Absolu": 38,
+    "Spectre Ghost": 38, "1 Million": 37, "Maahir Honor": 36, "Island Dreams": 35, "Liquid Brun": 35,
+    "9pm": 34, "Essencial Sentir Intenso": 34, "Good Girl": 34, "Le Male Le Parfum": 34,
+    "Million Gold Elixir": 34, "Nocturno Elixir": 33, "S*x on the Rocks": 32, "Sabah Al Ward": 31,
+    "Bad Boy Extreme": 30, "Blind Ecstasy": 30, "Elliur": 30, "Phantom": 29, "Asad": 28, "Asad Elixir": 28,
+    "Maktub Gold": 28, "Essencial Sentir": 27, "Scandal Pour Homme Absolu": 27, "9pm Elixir": 26,
+    "The Blend": 26, "1 Million Royal": 25, "Le Beau": 25, "Supremacy Collector's Edition": 25,
+    "Armani Code": 24, "Good Girl Jasmine Absolute": 23, "1 Million Lucky": 22, "The Kingdom": 22,
+    "212 VIP Rosé": 21, "Club de Nuit Intense Man": 21, "GOAT Body Splash": 20, "Le Beau Le Parfum": 20,
+    "Sabah Al Ward Sugar": 20, "Y": 20,
 }
 
 OCULTOS = {"Fervo Intenso", "Vibrato", "Salvo Intense",  # 09/12: fora a pedido do Caio
-           "Hawas Black", "9pm Rebel", "Opulent Dubai"}  # 13/12: pausado ou link quebrado (Fakhar Black, Qaed e Bade'e for Glory voltaram em 14/12 com links novos)
+           "Hawas Black", "9pm Rebel", "Opulent Dubai",  # 13/12: pausado ou link quebrado
+           "Glitch", "Yara",  # 17/12: anúncio pausado
+           "Vulcan Feu", "Fakhar Rose"}  # 17/12: link quebrado (abre a lista do afiliado)
 PERFUMES = [p for p in PERFUMES if p["nome"] not in OCULTOS]
 BTN_OF = '<button type="button" id="f-ofertas" data-f="ofertas" aria-pressed="false">Ofertas</button>' if OFERTAS else ''
 INSPIRADO = {
@@ -1397,7 +1400,7 @@ dd {{ margin: 0; }}
       <button type="button" id="f-arabes" data-f="arabes" aria-pressed="false">Árabes</button>
       <button type="button" id="f-nicho" data-f="nicho" aria-pressed="false">Inspirados em nicho</button>
     </div>
-    <p class="nota-of" id="nota-of" hidden>Descontos conferidos em 14/12 no Mercado Livre. Podem mudar a qualquer momento.</p>
+    <p class="nota-of" id="nota-of" hidden>Descontos conferidos em 17/12 no Mercado Livre. Podem mudar a qualquer momento.</p>
     <ul id="lista">{''.join(cards)}
     </ul>
     <p class="vazio" id="vazio" hidden>Nenhum perfume nessa categoria ainda.</p>
