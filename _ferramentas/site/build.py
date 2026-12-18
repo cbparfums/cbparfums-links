@@ -437,7 +437,7 @@ PERFUMES = [
         "frase": "Frutado, defumado e amadeirado.",
         "notas": "Abacaxi defumado, bergamota, lavanda, patchouli",
         "ocasiao": "Dia a dia, trabalho e encontros",
-        "link": "https://meli.la/1c3s2u1",
+        "link": "https://meli.la/2Nhdkj5",
         "img": open(f"{DIR}/glitch_b64.txt").read(),
         "genero": "masculino",
     },
@@ -581,7 +581,7 @@ VENDEDOR = {
     "Fervo Intenso": ("Beleza na Web", "oficial"),
     "Bad Boy Extreme": ("Glam Perfumes", "oficial"),
     "Club Black": ("Sieno", "lider"),
-    "Glitch": ("KLASSEY", "oficial"),
+    "Glitch": ("VICAZ", "oficial"),  # 17/12: link novo na loja oficial VICAZ
     "Asad Bourbon": ("KID'S LIFE", "oficial"),
     "Liquid Brun": ("Lipx", "oficial"),
     "Vibrato": ("KLASSEY", "oficial"),
@@ -630,7 +630,7 @@ CONFIANCA = {
     "Fakhar Black": ["Nota 4,8 · +10 mil vendidos"],
     "Fervo Intenso": ["Nota 4,9 · +1.000 vendidos"],
     "Club Black": ["+500 mil vendas", "NF-e verificada (nota fiscal)", "Envio Full"],
-    "Glitch": ["Nota 4,9 · +100 vendidos"],
+    "Glitch": ["Nota 5,0 · +50 vendidos", "Loja oficial VICAZ · +5 mil vendas"],
     "Supremacy Collector's Edition": ["Loja oficial Lipx · +250 mil vendas", "NF-e verificada (nota fiscal)"],
     "Elliur": ["Nota 4,8 · +5 mil vendidos", "Loja oficial KLASSEY · +50 mil vendas", "NF-e verificada (nota fiscal)"],
     "Bossa": ["Nota 4,9 · +1000 vendidos", "MercadoLíder Vitrine Digital Shop · +10 mil vendas", "NF-e verificada (nota fiscal)"],
@@ -676,7 +676,7 @@ OFERTAS = {  # descontos conferidos em 17/12 (só sem cupom/Pix, mínimo 20%, ma
 
 OCULTOS = {"Fervo Intenso", "Vibrato", "Salvo Intense",  # 09/12: fora a pedido do Caio
            "Hawas Black", "9pm Rebel", "Opulent Dubai",  # 13/12: pausado ou link quebrado
-           "Glitch", "Yara"}  # 17/12: anúncio pausado (Vulcan Feu, Fakhar Rose e La Vie 50 ml voltaram em 17/12 com links novos de lojas oficiais)
+           "Yara"}  # 17/12: anúncio pausado (Glitch, Vulcan Feu, Fakhar Rose e La Vie 50 ml voltaram em 17/12 com links novos de lojas oficiais)
 PERFUMES = [p for p in PERFUMES if p["nome"] not in OCULTOS]
 BTN_OF = '<button type="button" id="f-ofertas" data-f="ofertas" aria-pressed="false">Ofertas</button>' if OFERTAS else ''
 INSPIRADO = {

@@ -1441,5 +1441,15 @@
   "nome": "La Vie Est Belle",
   "tamanho": "50 ml",
   "conferido": "2026-12-17T23:20"
+ },
+ "https://meli.la/2Nhdkj5": {
+  "status": "ok",
+  "vendedor": "VICAZ",
+  "de": 329.0,
+  "por": 279.21,
+  "parcelas": "12x R$ 27,31",
+  "nome": "Glitch",
+  "tamanho": "",
+  "conferido": "2026-12-17T23:40"
  }
 }
