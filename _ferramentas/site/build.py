@@ -663,7 +663,7 @@ OFERTAS = {  # descontos conferidos em 17/12 (só sem cupom/Pix, mínimo 20%, ma
     "Invictus Parfum": 43, "Island": 43, "Million Gold": 43, "Stronger With You Powerfully": 43,
     "Habibi Prince": 42, "Acqua di Giò Profondo EDT": 41, "Bareeq Al Dhahab": 41, "1 Million Parfum": 40,
     "Invictus": 40, "We Are Tribe Intense": 40, "1 Million Golden Oud": 38, "Invictus Victory Absolu": 38,
-    "Spectre Ghost": 38, "1 Million": 37, "Maahir Honor": 36, "Island Dreams": 35, "Liquid Brun": 35,
+    "Spectre Ghost": 38, "1 Million": 37, "Fakhar Rose": 36, "Maahir Honor": 36, "Island Dreams": 35, "Liquid Brun": 35,
     "9pm": 34, "Essencial Sentir Intenso": 34, "Good Girl": 34, "Le Male Le Parfum": 34,
     "Million Gold Elixir": 34, "Nocturno Elixir": 33, "S*x on the Rocks": 32, "Sabah Al Ward": 31,
     "Bad Boy Extreme": 30, "Blind Ecstasy": 30, "Elliur": 30, "Phantom": 29, "Asad": 28, "Asad Elixir": 28,
@@ -676,8 +676,7 @@ OFERTAS = {  # descontos conferidos em 17/12 (só sem cupom/Pix, mínimo 20%, ma
 
 OCULTOS = {"Fervo Intenso", "Vibrato", "Salvo Intense",  # 09/12: fora a pedido do Caio
            "Hawas Black", "9pm Rebel", "Opulent Dubai",  # 13/12: pausado ou link quebrado
-           "Glitch", "Yara",  # 17/12: anúncio pausado
-           "Vulcan Feu", "Fakhar Rose"}  # 17/12: link quebrado (abre a lista do afiliado)
+           "Glitch", "Yara"}  # 17/12: anúncio pausado (Vulcan Feu, Fakhar Rose e La Vie 50 ml voltaram em 17/12 com links novos de lojas oficiais)
 PERFUMES = [p for p in PERFUMES if p["nome"] not in OCULTOS]
 BTN_OF = '<button type="button" id="f-ofertas" data-f="ofertas" aria-pressed="false">Ofertas</button>' if OFERTAS else ''
 INSPIRADO = {
@@ -778,7 +777,7 @@ NOVOS2 = [
      "ocasiao": "Dia a dia, encontros e calor", "link": "https://meli.la/2pG7bgn", "genero": "feminino"},
     {"marca": "French Avenue", "nome": "Vulcan Feu", "img": open(f"{DIR}/vulcan_feu_b64.txt").read(), "tipo": "Eau de Parfum · 100 ml",
      "frase": "Tropical, frutado e vibrante.", "notas": "Manga, limão, gengibre, jasmim, praliné, fava tonka, cedro",
-     "ocasiao": "Dia a dia, praia e calor", "link": "https://meli.la/1WXvhTo", "genero": "compartilhavel"},
+     "ocasiao": "Dia a dia, praia e calor", "link": "https://meli.la/2LiV6j7", "genero": "compartilhavel"},
 ]
 IMGURL = {}  # fotos agora locais (estilo do site)
 PERFUMES = PERFUMES + NOVOS2
@@ -790,9 +789,10 @@ LEMBRA.update({
     "Turathi Blue": ("Lembra o", "Tygar", "Bvlgari"),
 })
 INSPIRADO.update({"Vulcan Feu": ("Inspirado no", "God of Fire", "Stéphane Humbert Lucas")})
-_LIPX = ["Sabah Al Ward Sugar", "Vulcan Feu", "Salvo Intense", "The Kingdom", "Asad Elixir", "Sabah Al Ward", "Attar Al Wesal", "Bareeq Al Dhahab"]
+_LIPX = ["Sabah Al Ward Sugar", "Salvo Intense", "The Kingdom", "Asad Elixir", "Sabah Al Ward", "Attar Al Wesal", "Bareeq Al Dhahab"]
 VENDEDOR.update({n: ("Lipx", "oficial") for n in _LIPX})
 VENDEDOR["Turathi Blue"] = ("Sieno", "lider")
+VENDEDOR["Vulcan Feu"] = ("KLASSEY", "oficial")  # 17/12: link novo na loja oficial KLASSEY
 _NF = "NF-e verificada (nota fiscal)"
 CONFIANCA.update({
     "Salvo Intense": ["Nota 4,7 · +10 mil vendidos", "Loja oficial Lipx · +250 mil vendas", _NF],
@@ -802,7 +802,7 @@ CONFIANCA.update({
     "Attar Al Wesal": ["Nota 4,8 · +10 mil vendidos", "Loja oficial Lipx · +10 mil vendas", _NF],
     "Bareeq Al Dhahab": ["Nota 4,7 · +10 mil vendidos", "Loja oficial Lipx · +250 mil vendas", _NF],
     "Sabah Al Ward Sugar": ["Nota 4,8 · +10 mil vendidos", "Loja oficial Lipx · +250 mil vendas", _NF],
-    "Vulcan Feu": ["Nota 4,8 · +5 mil vendidos", "Loja oficial Lipx · +250 mil vendas", _NF],
+    "Vulcan Feu": ["Nota 4,8 · +100 vendidos", "Loja oficial KLASSEY · +50 mil vendas", _NF],
     "Turathi Blue": ["Nota 4,8 · +5 mil vendidos", "MercadoLíder Sieno · +750 mil vendas", _NF],
 })
 PRINCIPAL_EXTRA.update({"Elliur": "aromatico",
@@ -852,7 +852,7 @@ PERFUMES = PERFUMES + [{
     "notas": "Íris, pralinê, baunilha, patchouli, pera, groselha preta",
     "ocasiao": "Noite, encontros e dias frios",
     "link": "https://meli.la/1maVSZF",
-    "links": [("100 ml", "https://meli.la/1maVSZF"), ("50 ml", "https://meli.la/1GDqh3H"),
+    "links": [("100 ml", "https://meli.la/1maVSZF"), ("50 ml", "https://meli.la/17QVS4e"),
               ("30 ml", "https://meli.la/2sSJJGD"), ("150 ml", "https://meli.la/1SckMmz")],
     "genero": "feminino",
 }, {
@@ -899,7 +899,7 @@ PERFUMES = PERFUMES + [{
     "frase": "Floral branco, cremoso e marcante.",
     "notas": "Frutas, lírio, romã, tuberosa, jasmim, gardênia, rosa, baunilha, sândalo",
     "ocasiao": "Encontros, noite e eventos",
-    "link": "https://meli.la/2NVfTuG",
+    "link": "https://meli.la/2DL8EZf",
     "genero": "feminino",
 }, {
     "marca": "Lattafa", "nome": "Eclaire", "img": open(f"{DIR}/eclaire_b64.txt").read(),

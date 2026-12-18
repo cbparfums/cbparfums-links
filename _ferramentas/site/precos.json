@@ -1410,5 +1410,36 @@
   "nome": "Voux Alma Verde",
   "tamanho": "",
   "conferido": "2026-12-15T23:30"
+ },
+ "https://meli.la/2LiV6j7": {
+  "status": "ok",
+  "vendedor": "KLASSEY",
+  "de": 377.88,
+  "por": 338.39,
+  "parcelas": "12x R$ 33,10",
+  "nome": "Vulcan Feu",
+  "tamanho": "",
+  "conferido": "2026-12-17T23:20"
+ },
+ "https://meli.la/2DL8EZf": {
+  "status": "ok",
+  "vendedor": "Lipx",
+  "de": 389.9,
+  "por": 249.53,
+  "parcelas": "12x R$ 24,70",
+  "nome": "Fakhar Rose",
+  "tamanho": "",
+  "conferido": "2026-12-17T23:20"
+ },
+ "https://meli.la/17QVS4e": {
+  "status": "ok",
+  "vendedor": "Auma Perfumaria",
+  "de": 809.85,
+  "por": 518.3,
+  "parcelas": "10x R$ 51,83 sem juros",
+  "obs": "R$ 476,84 no Pix",
+  "nome": "La Vie Est Belle",
+  "tamanho": "50 ml",
+  "conferido": "2026-12-17T23:20"
  }
 }
