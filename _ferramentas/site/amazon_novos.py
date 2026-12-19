@@ -37,6 +37,8 @@ for _x in _NOVOS:  # 14/12: CK One Essence sai da Amazon (R$ 557) e entra pelo M
         _x.pop("links", None); _x["link"] = "https://meli.la/1uep6Ct"
 VENDEDOR["CK One Essence"] = ("Bagatelle Perfumaria", "oficial")
 CONFIANCA["CK One Essence"] = ["Nota 4,7 · +500 vendidos", "Loja oficial Bagatelle Perfumaria · +50 mil vendas", "NF-e verificada · enviado pelo Full"]
+_JA = {p['nome'] for p in PERFUMES}  # 19/12: se já entrou pela loja oficial no ML, a Amazon vira só o 2º botão
+_NOVOS = [p for p in _NOVOS if p['nome'] not in _JA]
 PERFUMES = list(PERFUMES) + _NOVOS
 DESIGNERS = list(DESIGNERS) + [p["nome"] for p in _NOVOS if p["marca"] != "Armaf"]
 ARABES = list(ARABES) + ["Club de Nuit Sillage"]

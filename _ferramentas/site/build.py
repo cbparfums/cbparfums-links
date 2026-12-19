@@ -1145,14 +1145,14 @@ UNISSEX = {"Khamrah", "Khamrah Qahwa", "S*x on the Rocks", "Maktub Gold", "Maktu
            "Island Dreams", "Bade'e Al Oud Amethyst", "Bade'e Al Oud for Glory", "9pm Rebel", "Vulcan Feu", "Eclaire"}
 REFS_FAMOSOS = [  # chave, nome, marca, perfumes do site que são ou lembram esse
     ("1-million", "1 Million", "Rabanne", ["1 Million", "1 Million Black", "1 Million Parfum", "1 Million Elixir", "1 Million Lucky", "1 Million Royal", "1 Million Golden Oud", "Million Gold", "Million Gold Elixir"]),
-    ("invictus", "Invictus", "Rabanne", ["Invictus", "Invictus Parfum", "Invictus Victory", "Invictus Victory Absolu", "Hawas For Him"]),
+    ("invictus", "Invictus", "Rabanne", ["Invictus", "Invictus Parfum", "Invictus Elixir", "Invictus Victory", "Invictus Victory Absolu", "Hawas For Him"]),
     ("sauvage", "Sauvage", "Dior", ["Asad", "Asad Elixir", "Y", "Fakhar Black"]),
     ("bleu-de-chanel", "Bleu de Chanel", "Chanel", ["Nocturno Elixir"]),
     ("le-male", "Le Male", "Jean Paul Gaultier", ["Le Male", "Le Male Le Parfum", "Le Male Elixir", "The Kingdom", "9pm", "Attar Al Wesal"]),
     ("stronger-with-you", "Stronger With You", "Armani", ["Stronger With You", "Stronger With You Powerfully", "Stronger With You Intensely", "Stronger With You Parfum"]),
-    ("aventus", "Aventus", "Creed", ["Club de Nuit Intense Man", "Qaed Al Fursan", "Glitch", "9pm Rebel"]),
+    ("aventus", "Aventus", "Creed", ["Club de Nuit Intense Man", "Glitch", "9pm Rebel"]),
     ("acqua-di-gio", "Acqua di Giò", "Armani", ["Acqua di Giò", "Acqua di Giò Profondo", "Acqua di Giò Profondo EDT"]),
-    ("good-girl", "Good Girl", "Carolina Herrera", ["Good Girl", "Good Girl Jasmine Absolute"]),
+    ("good-girl", "Good Girl", "Carolina Herrera", ["Good Girl", "Good Girl Jasmine Absolute", "Very Good Girl", "Very Good Girl Elixir", "Good Girl Blush", "Good Girl Blush Elixir"]),
     ("la-vie-est-belle", "La Vie Est Belle", "Lancôme", ["La Vie Est Belle"]),
     ("libre", "Libre", "Yves Saint Laurent", ["Libre"]),
     ("angel", "Angel", "Mugler", ["Angel"]),
@@ -1218,6 +1218,83 @@ for _n, _v in (("Blind Ecstasy", "+100 vendidos"), ("Ayat", "+1.000 vendidos"), 
 VENDEDOR["Voux Alma Verde"] = ("vitorperfumes", "lider")
 CONFIANCA["Voux Alma Verde"] = ["MercadoLíder vitorperfumes · +10 mil vendas", "NF-e verificada (nota fiscal)"]
 LEMBRA["Voux Alma Verde"] = ("Lembra o", "Vibrato", "Sospiro")
+
+# 19/12: importados novos, todos da loja oficial da marca (links de vendedor fixo, conferidos 19/12)
+def _o(marca, nome, img, tipo, frase, notas, ocasiao, genero, links):
+    IMGFILE_EXTRA[nome] = img
+    return {"marca": marca, "nome": nome, "img": open(f"{DIR}/{img}_b64.txt").read(), "tipo": tipo, "frase": frase,
+            "notas": notas, "ocasiao": ocasiao, "link": links[0][1], "links": links, "genero": genero}
+_OFIC19 = [
+    _o("Carolina Herrera", "La Bomba", "la_bomba", "Eau de Parfum · 30 ou 80 ml", "Pitaia, abacaxi e baunilha.",
+       "Pitaia, abacaxi, mandarina amarela, jasmim-manga, peônia vermelha, flor de laranjeira, jasmim sambac, pomarose, baunilha, patchouli, fava tonka",
+       "Dia a dia, festas e encontros", "feminino", [("80 ml", "https://meli.la/24nsDwp"), ("30 ml", "https://meli.la/2k5kG3w")]),
+    _o("Carolina Herrera", "Very Good Girl", "very_good_girl", "Eau de Parfum · 30 ou 80 ml", "Lichia, rosa e baunilha.",
+       "Lichia, groselha vermelha, rosa, baunilha, vetiver", "Dia a dia, encontros e festas", "feminino",
+       [("80 ml", "https://meli.la/2LNLeky"), ("30 ml", "https://meli.la/1s6q9gy")]),
+    _o("Carolina Herrera", "Very Good Girl Elixir", "very_good_girl_elixir", "Eau de Parfum · 30 ou 50 ml", "Cereja preta, rosa e cacau.",
+       "Cereja preta, amêndoa amarga, rosa, tuberosa, baunilha, cacau", "Noite, encontros e dias frios", "feminino",
+       [("50 ml", "https://meli.la/1opbrRo"), ("30 ml", "https://meli.la/1kiwG5x")]),
+    _o("Carolina Herrera", "Good Girl Blush", "good_girl_blush", "Eau de Parfum · 30 ou 150 ml", "Peônia, ylang e baunilha.",
+       "Bergamota, amêndoa amarga, peônia, ylang-ylang, baunilha, cumarina", "Dia a dia, trabalho e calor", "feminino",
+       [("150 ml", "https://meli.la/2EaXXYu"), ("30 ml", "https://meli.la/1GwwUvP")]),
+    _o("Carolina Herrera", "Good Girl Blush Elixir", "good_girl_blush_elixir", "Eau de Parfum · 30 ou 80 ml", "Rosa, ylang e baunilha.",
+       "Bergamota, mandarina, ylang-ylang, rosa, baunilha, patchouli", "Noite, encontros e dias frios", "feminino",
+       [("80 ml", "https://meli.la/1KkoYxm"), ("30 ml", "https://meli.la/2gahZSu")]),
+    _o("Carolina Herrera", "212 VIP Men", "212_vip_men", "Eau de Toilette · 100 ou 200 ml", "Maracujá, vodka e couro.",
+       "Maracujá, lima, pimenta, gengibre, limão caviar, vodka, gin, hortelã, especiarias, âmbar, couro, notas amadeiradas",
+       "Noite, festas e baladas", "masculino", [("200 ml", "https://meli.la/2tBJRyE"), ("100 ml", "https://meli.la/1di85mD")]),
+    _o("Carolina Herrera", "212 VIP Black", "212_vip_black", "Eau de Parfum · 100 ou 200 ml", "Absinto, lavanda e baunilha negra.",
+       "Absinto, anis, erva-doce, lavanda, casca de baunilha negra, almíscar", "Noite, festas e dias frios", "masculino",
+       [("200 ml", "https://meli.la/142iuRi"), ("100 ml", "https://meli.la/26zmBvo")]),
+    _o("Carolina Herrera", "Bad Boy", "bad_boy", "Eau de Toilette · 100 ou 150 ml", "Pimenta, cacau e fava tonka.",
+       "Pimenta branca, bergamota, pimenta rosa, cedro, sálvia esclaréia, fava tonka, cacau", "Noite, encontros e trabalho", "masculino",
+       [("150 ml", "https://meli.la/1CfbCnh"), ("100 ml", "https://meli.la/2Rcv9xA")]),
+    _o("Carolina Herrera", "CH Men", "ch_men", "Eau de Toilette · 50 ou 200 ml", "Couro, açúcar e madeiras.",
+       "Grama, bergamota, toranja, noz-moscada, violeta, açafrão, jasmim, açúcar, couro, baunilha, camurça, âmbar, sândalo, vetiver",
+       "Trabalho, encontros e noite", "masculino", [("200 ml", "https://meli.la/2CWiK8Z"), ("50 ml", "https://meli.la/15vXRLs")]),
+    _o("Rabanne", "Lady Million", "lady_million", "Eau de Parfum · 30 ou 80 ml", "Framboesa, mel e flores brancas.",
+       "Framboesa, néroli, limão de Amalfi, jasmim, flor de laranjeira, gardênia, mel branco, patchouli, âmbar", "Noite, festas e encontros", "feminino",
+       [("80 ml", "https://meli.la/2s1WFP7"), ("30 ml", "https://meli.la/2EejRWr")]),
+    _o("Rabanne", "Invictus Elixir", "invictus_elixir", "Parfum · 50 ou 200 ml", "Sal, coco e baunilha.",
+       "Notas minerais, sal, toranja, coco, lavanda, cipreste, baunilha, benjoim, cedro, musgo", "Noite, verão e encontros", "masculino",
+       [("200 ml", "https://meli.la/341kfh6"), ("50 ml", "https://meli.la/1EisWty")]),
+    _o("Giorgio Armani", "Sì", "si", "Eau de Parfum · 100 ml", "Cassis, rosa e baunilha.",
+       "Cassis, rosa de maio, frésia, baunilha, patchouli, notas amadeiradas, ambroxan", "Trabalho, encontros e noite", "feminino",
+       [("100 ml", "https://meli.la/14PqpG3")]),
+    _o("Giorgio Armani", "My Way", "my_way", "Eau de Parfum · 30 ou 90 ml", "Flor de laranjeira e tuberosa.",
+       "Flor de laranjeira, bergamota, tuberosa, jasmim indiano, baunilha de Madagascar, almíscar branco, cedro", "Dia a dia, trabalho e encontros", "feminino",
+       [("90 ml", "https://meli.la/2QPpwuZ"), ("30 ml", "https://meli.la/24pswDv")]),
+    _o("Giorgio Armani", "Power of You", "power_of_you_novo", "Eau de Parfum · 30 ou 90 ml", "Maracujá, jasmim-manga e baunilha.",
+       "Maracujá, laranja amarga, limão, jasmim-manga, notas solares, baunilha de Madagascar, benjoim, ládano", "Dia a dia, encontros e calor", "feminino",
+       [("90 ml", "https://meli.la/2aCbgsX"), ("30 ml", "https://meli.la/2WPhNkX")]),
+    _o("Jean Paul Gaultier", "Scandal", "scandal_novo", "Eau de Parfum · 30 ou 80 ml", "Mel, laranja e caramelo.",
+       "Laranja sanguínea, mandarina, mel, gardênia, flor de laranjeira, jasmim, pêssego, cera de abelha, caramelo, patchouli, alcaçuz",
+       "Noite, festas e dias frios", "feminino", [("80 ml", "https://meli.la/1yQBptv"), ("30 ml", "https://meli.la/1W27awo")]),
+    _o("Jean Paul Gaultier", "La Belle", "la_belle", "Eau de Parfum · 30 ou 100 ml", "Pera, baunilha e vetiver.",
+       "Pera, bergamota, notas florais, couro, baunilha, vetiver, âmbar, almíscar", "Noite, encontros e dias frios", "feminino",
+       [("100 ml", "https://meli.la/1Zw5onQ"), ("30 ml", "https://meli.la/2sesCnh")]),
+    _o("Jean Paul Gaultier", "Le Male", "le_male", "Eau de Toilette · 75 ou 125 ml", "Lavanda, hortelã e baunilha.",
+       "Lavanda, hortelã, cardamomo, bergamota, artemísia, canela, flor de laranjeira, alcarávia, baunilha, fava tonka, âmbar, sândalo, cedro",
+       "Dia a dia, trabalho e encontros", "masculino", [("125 ml", "https://meli.la/1Jc8S4D"), ("75 ml", "https://meli.la/1UvHM1A")]),
+    _o("Azzaro", "Chrome", "chrome", "Eau de Toilette · 100 ou 200 ml", "Cítrico, fresco e limpo.",
+       "Limão, alecrim, bergamota, néroli, abacaxi, jasmim, musgo de carvalho, coentro, almíscar, cedro, sândalo, cardamomo, pau-rosa, fava tonka",
+       "Dia a dia, trabalho e calor", "masculino", [("200 ml", "https://meli.la/21zBmHt"), ("100 ml", "https://meli.la/2P53aPb")]),
+    _o("Azzaro", "Forever Wanted Elixir", "forever_wanted_elixir", "Parfum · 50 ou 100 ml", "Framboesa, lavanda e couro.",
+       "Framboesa, mandarina verde, bergamota, cardamomo, lavanda, sálvia esclaréia, couro, madeiras, vetiver", "Noite, encontros e dias frios", "masculino",
+       [("100 ml", "https://meli.la/2ARMs8Q"), ("50 ml", "https://meli.la/29LU2SA")]),
+    _o("Lancôme", "Idôle", "idole_novo", "Eau de Parfum · 25 ou 100 ml", "Rosa, jasmim e almíscar limpo.",
+       "Pera, bergamota, pimenta rosa, rosa, jasmim, almíscar branco, baunilha, patchouli, cedro", "Dia a dia, trabalho e encontros", "feminino",
+       [("100 ml", "https://meli.la/1HP4Gig"), ("25 ml", "https://meli.la/1t1qtMD")]),
+]
+PERFUMES.extend(_OFIC19)
+DESIGNERS = list(DESIGNERS) + [_x["nome"] for _x in _OFIC19]
+for _x in _OFIC19:
+    GENERO[_x["nome"]] = _x["genero"]
+    VENDEDOR[_x["nome"]] = ({"Giorgio Armani": "Armani Beauty"}.get(_x["marca"], _x["marca"]), "oficial")
+    CONFIANCA[_x["nome"]] = ["Loja oficial " + {"Giorgio Armani": "Armani Beauty"}.get(_x["marca"], _x["marca"]) + " no Mercado Livre", "NF-e e garantia da marca"]
+LEMBRA["Hawas For Him"] = ("Lembra o", "Invictus", "Rabanne")  # Fragrantica: Invictus 1º (19/12)
+LEMBRA.pop("Qaed Al Fursan", None)  # Fragrantica: Aventus só em 14º (19/12)
+
 
 cards = []
 for p in PERFUMES:
