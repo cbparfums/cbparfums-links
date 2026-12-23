@@ -166,7 +166,7 @@
     var vt = el("div"); vt.appendChild(el("strong", null, "Quer saber quando um desses entrar em promoção?"));
     vt.appendChild(el("p", null, "Entre no canal de ofertas no WhatsApp. É grátis e ninguém vê o seu número."));
     vip.appendChild(vt);
-    var va = el("a", "btn btn-gold", "Entrar no canal"); va.href = root.dataset.wpp; va.target = "_blank"; va.rel = "noopener"; va.setAttribute("data-wpp", "quiz");
+    var va = el("a", "btn btn-gold", "Entrar no " + (root.dataset.zap || "canal")); va.href = root.dataset.wpp; va.target = "_blank"; va.rel = "noopener"; va.setAttribute("data-wpp", "quiz");
     vip.appendChild(va); wrap.appendChild(vip);
     box.appendChild(wrap);
     h.focus({ preventScroll: true });

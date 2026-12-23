@@ -517,3 +517,19 @@ button.cmp.cmp-big[aria-pressed=true]{background:var(--brown);color:#fff;border-
 .preview-bar{background:var(--champ)}
 .tile strong{max-width:58%;overflow-wrap:normal}
 @media (max-width:719px){.tiles .sel{padding:16px;min-height:0}.sel strong{font-size:1.25rem;line-height:1.12}.hero-ctas .btn{white-space:nowrap;padding-inline:12px}}
+
+/* WhatsApp em destaque */
+.zap-top{display:none}
+@media (min-width:1080px){.zap-top{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:21px;background:#1C7A45;color:#fff;font-weight:600;font-size:.86rem;text-decoration:none;white-space:nowrap}.zap-top svg{width:19px;height:19px}.zap-top:hover{background:#186239}}
+.zap-sec{background:var(--choc);color:var(--on-dark)}
+.zap-sec h2{color:#FBF6EC} .zap-sec .lead{color:var(--on-dark-2)}
+.zap-grid{display:grid;gap:28px;align-items:center}
+.zap-list{list-style:none;margin:16px 0 22px;padding:0;display:grid;gap:9px;font-size:.95rem} .zap-list li{display:flex;gap:10px;align-items:center} .zap-list svg{width:18px;height:18px;flex:none;color:var(--gold)}
+.btn-zap{background:#1C7A45;color:#fff;border-color:#1C7A45;min-height:54px;font-size:1rem} .btn-zap:hover{background:#186239;color:#fff} .btn-zap svg{width:22px;height:22px}
+.zp{background:#EFE6D6;border-radius:22px;padding:0 12px 14px;color:var(--ink);overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.zp-top{display:flex;gap:11px;align-items:center;margin:0 -12px 12px;padding:12px 16px;background:#14532F;color:#fff} .zp-top span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#1E120C;color:#F2C14E;font-family:var(--serif);font-size:.9rem} .zp-top strong{display:block;line-height:1.2} .zp-top small{font-size:.78rem;opacity:.85}
+.zp-msg{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;background:#fff;border-radius:4px 14px 14px 14px;padding:10px;max-width:430px} .zp-msg+.zp-msg{margin-top:9px}
+.zp-msg img{width:84px;height:100px;object-fit:contain;border-radius:8px} .zp-msg p{margin:2px 0;font-size:.86rem;color:#5d4a3e} .zp-msg s{opacity:.75} .zp-msg b{color:var(--ink);font-size:1.08rem} .zp-msg i{font-style:normal;font-weight:700;font-size:.78rem;background:#F2C14E;color:#1E120C;border-radius:6px;padding:2px 6px;white-space:nowrap} .zp-msg span{font-size:.78rem;color:#14532F;font-weight:600}
+@media (min-width:860px){.zap-grid{grid-template-columns:1.05fr .95fr;gap:56px}}
+.zap-sec h2 em,.zap-sec .eyebrow{color:#E7BE62}
+@media (min-width:1080px){.wpp-fab{display:none}}

@@ -25,6 +25,7 @@ GA_ID = "G-FQLYYB85L4"  # cole aqui o ID do Google Analytics 4 (ex.: "G-ABC123XY
 INSTAGRAM = "https://www.instagram.com/cbparfumss/"
 TIKTOK = "https://www.tiktok.com/@cbparfumss"
 WHATSAPP = "https://whatsapp.com/channel/0029Vb9XDcrLY6d2NzUaLu0r"
+ZAP = "canal"  # como o site chama o WhatsApp: "canal" ou "grupo" (ao trocar o link acima, trocar aqui também)
 OFERTA_MIN = 20  # % mínimo para entrar em "ofertas"
 
 E = lambda s: html.escape(str(s), quote=True)
@@ -458,6 +459,7 @@ def topo(ativo=""):
    {a('descubra/', 'Descubra seu perfume', 'descubra')}
    {a('sobre/', 'Sobre', 'sobre')}
   </nav>
+  <a class="zap-top" href="{WHATSAPP}" target="_blank" rel="noopener" data-wpp="topo">{IC['wpp']} Ofertas no WhatsApp</a>
   <button class="icon-btn" id="search-btn" type="button" aria-label="Buscar perfume" aria-controls="search-bar" aria-expanded="false">{IC['search']}</button>
   <a class="icon-btn has-n" href="{url('favoritos/')}" aria-label="Favoritos e preços desejados">{IC['heart']}<b class="n" data-n="fav">0</b></a>
   <a class="icon-btn has-n" href="{url('comparar/')}" data-ir-comparar aria-label="Comparar perfumes">{IC['scale']}<b class="n" data-n="cmp">0</b></a>
@@ -503,7 +505,7 @@ def rodape(scripts=""):
     <div class="social">
      <a class="icon-btn" href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram">{IC['ig']}</a>
      <a class="icon-btn" href="{TIKTOK}" target="_blank" rel="noopener" aria-label="TikTok">{IC['tt']}</a>
-     <a class="icon-btn" href="{WHATSAPP}" target="_blank" rel="noopener" data-wpp="rodape" aria-label="Canal de ofertas no WhatsApp">{IC['wpp']}</a>
+     <a class="icon-btn" href="{WHATSAPP}" target="_blank" rel="noopener" data-wpp="rodape" aria-label="{ZAP.capitalize()} de ofertas no WhatsApp">{IC['wpp']}</a>
     </div>
    </div>
    <div><h3>Explorar</h3><ul><li><a href="{url('ofertas/')}">Ofertas</a></li>{cats}</ul></div>
@@ -513,7 +515,7 @@ def rodape(scripts=""):
     <li><a href="{url('sobre/')}#transparencia">Transparência sobre links</a></li>
     <li><a href="{url('privacidade/')}">Política de privacidade</a></li>
     <li><a href="{url('termos/')}">Termos de uso</a></li>
-    <li><a href="{WHATSAPP}" target="_blank" rel="noopener" data-wpp="rodape">Canal de ofertas no WhatsApp</a></li>
+    <li><a href="{WHATSAPP}" target="_blank" rel="noopener" data-wpp="rodape">{ZAP.capitalize()} de ofertas no WhatsApp</a></li>
     <li><button class="linkish" type="button" data-cookies>Preferências de cookies</button></li>
    </ul></div>
   </div>
@@ -529,7 +531,7 @@ def rodape(scripts=""):
  <a class="btn btn-gold" href="{url('comparar/')}" data-ir-comparar>Comparar</a>
  <button type="button" data-cmp-limpar aria-label="Limpar comparação">×</button>
 </div>
-<a class="wpp-fab" href="{WHATSAPP}" target="_blank" rel="noopener" data-wpp="botao_flutuante" aria-label="Entrar no canal de ofertas no WhatsApp">{IC['wpp']}<span>Ofertas no WhatsApp</span></a>
+<a class="wpp-fab" href="{WHATSAPP}" target="_blank" rel="noopener" data-wpp="botao_flutuante" aria-label="Entrar no {ZAP} de ofertas no WhatsApp">{IC['wpp']}<span>Ofertas no WhatsApp</span></a>
 <script src="{url('assets/site.js')}?v={ver('site.js')}" defer></script>
 {scripts}
 </body>
@@ -649,15 +651,30 @@ def catalogo(lista, origem, filtros=True, ordem="destaque", mostrar_genero=True)
 
 def faixa_canal(origem="faixa"):
     return f"""<section class="section dark"><div class="wrap"><div class="cta-band">
- <div><p class="eyebrow">Canal de ofertas</p><h2>As melhores ofertas conferidas, direto no seu WhatsApp</h2>
- <p class="lead">Quando um perfume bom entra em promoção, ele vai para o canal com o preço conferido e o link da loja. É grátis, ninguém vê o seu número e você sai quando quiser.</p></div>
- <a class="btn btn-gold" href="{WHATSAPP}" target="_blank" rel="noopener" data-wpp="{origem}">{IC['wpp']} Entrar no canal</a>
+ <div><p class="eyebrow">{ZAP.capitalize()} de ofertas</p><h2>As melhores ofertas conferidas, direto no seu WhatsApp</h2>
+ <p class="lead">Quando um perfume bom entra em promoção, ele vai para o {ZAP} com o preço conferido e o link da loja. É grátis, os outros participantes não veem o seu número e você sai quando quiser.</p></div>
+ <a class="btn btn-gold" href="{WHATSAPP}" target="_blank" rel="noopener" data-wpp="{origem}">{IC['wpp']} Entrar no {ZAP}</a>
 </div></div></section>"""
 
 
-def bloco_vip(origem, titulo="Quer saber quando baixar?", texto="Entre no canal de ofertas no WhatsApp e receba as melhores ofertas conferidas. É grátis."):
+def secao_zap(ofertas):
+    """Mostra, com ofertas reais do dia, como a mensagem chega no WhatsApp."""
+    balao = ""
+    for p in ofertas[:2]:
+        o = p["melhor"]
+        balao += f'<div class="zp-msg"><img src="{foto(p)}" alt="" width="150" height="180" loading="lazy"><div><strong>{E(p["nome"])}</strong><p>{E(p["marca"])}</p><p><s>{brl(o["de"])}</s> <b>{brl(o["por"])}</b> <i>{p["pct"]}% OFF</i></p><span>Link da loja + preço conferido</span></div></div>'
+    return f"""<section class="section zap-sec" aria-labelledby="t-zap"><div class="wrap zap-grid">
+ <div><p class="eyebrow">Grátis no WhatsApp</p><h2 id="t-zap">O perfume baixou?<br><em>Você fica sabendo.</em></h2>
+ <p class="lead">As melhores ofertas chegam prontas no {ZAP}: preço conferido, tamanho e o link da loja.</p>
+ <ul class="zap-list"><li>{IC['check']} Só oferta e novidade, sem conversa de grupo</li><li>{IC['check']} Os outros participantes não veem o seu número</li><li>{IC['check']} Você sai quando quiser</li></ul>
+ <a class="btn btn-zap" href="{WHATSAPP}" target="_blank" rel="noopener" data-wpp="home_destaque">{IC['wpp']} Entrar no {ZAP} de ofertas</a></div>
+ <div class="zp" aria-label="Exemplo de mensagens com ofertas de {data_br(ULTIMA)[:5]}"><div class="zp-top"><span>C&amp;B</span><div><strong>C&amp;B Parfums</strong><small>Exemplo com ofertas de {data_br(ULTIMA)[:5]}</small></div></div>{balao}</div>
+</div></section>"""
+
+
+def bloco_vip(origem, titulo="Quer saber quando baixar?", texto=f"Entre no {ZAP} de ofertas no WhatsApp e receba as melhores ofertas conferidas. É grátis."):
     return f"""<div class="vip-box"><div><strong>{titulo}</strong><p>{texto}</p></div>
- <a class="btn btn-gold" href="{WHATSAPP}" target="_blank" rel="noopener" data-wpp="{origem}">{IC['wpp']} Entrar no canal</a></div>"""
+ <a class="btn btn-gold" href="{WHATSAPP}" target="_blank" rel="noopener" data-wpp="{origem}">{IC['wpp']} Entrar no {ZAP}</a></div>"""
 
 
 def pg_home():
@@ -732,6 +749,7 @@ def pg_home():
  <a class="more" href="{url('ofertas/')}">Ver todas as {len(ofertas)} ofertas</a></div>
  <div class="rail">{''.join(card(p, 'home_ofertas', 9, rico=True) for p in destaque)}</div>
 </div></section>
+{secao_zap(destaque)}
 {secao_preco()}
 {secao_orcamento()}
 
@@ -907,7 +925,7 @@ def pg_fora(p):
   <p class="brand">{E(p['marca'])}</p><h1>{E(p['nome'])}</h1><p class="type">{E(p['tipo'])} · {GEN_ROT[p['genero']]}</p>{insp}
   <p class="frase">{E(p['frase'])}</p>
   <div class="offer off"><p class="offer-size">Sem oferta confiável agora</p><p class="offer-meta">O anúncio que indicávamos saiu do ar. Assim que acharmos outra loja boa, ele volta com o preço.</p></div>
-  {bloco_vip('perfume_indisponivel', 'Quer saber quando voltar?', 'As novidades e as melhores ofertas vão para o canal no WhatsApp. É grátis.')}
+  {bloco_vip('perfume_indisponivel', 'Quer saber quando voltar?', f'As novidades e as melhores ofertas vão para o {ZAP} no WhatsApp. É grátis.')}
   <dl class="facts"><div class="wide"><dt>Notas principais</dt><dd><ul class="notes">{notas}</ul></dd></div><div class="wide"><dt>Ideal para</dt><dd>{E(p['ocasiao'])}</dd></div></dl>
  </div></div></div>
 <section class="section" style="padding-top:20px"><div class="wrap"><div class="section-head"><h2>Disponíveis e <em>parecidos</em></h2></div>
@@ -978,7 +996,7 @@ def pg_descubra():
  <p class="eyebrow">Teste de 1 minuto</p><h1>Descubra seu perfume ideal</h1>
  <p class="lead">Oito perguntas rápidas sobre o seu gosto. No final, mostramos os perfumes do site que mais combinam com você e explicamos o porquê.</p>
 </div></section>
-<div class="wrap"><div class="quiz" id="quiz" data-catalogo="{url('perfumes/')}" data-wpp="{WHATSAPP}">
+<div class="wrap"><div class="quiz" id="quiz" data-catalogo="{url('perfumes/')}" data-wpp="{WHATSAPP}" data-zap="{ZAP}">
  <div class="q-progress" aria-hidden="true"><i></i></div>
  <div id="q-box" aria-live="polite"><noscript><p class="lead">O teste precisa de JavaScript. Você pode <a href="{url('perfumes/')}">ver todos os perfumes</a>.</p></noscript></div>
 </div></div>
@@ -1008,7 +1026,7 @@ def pg_institucionais():
 <p class="lead">A C&amp;B Parfums é uma curadoria de perfumaria. Selecionamos perfumes originais, explicamos como cada um é, conferimos os preços e mostramos quem vende. Você decide e compra direto na loja.</p>
 <h2>O que fazemos</h2>
 <p>Reunimos perfumes importados de grife, perfumes árabes e nacionais que valem a pena, com as informações que ajudam a escolher: notas principais, família olfativa, ocasiões, clima e, quando faz sentido, qual fragrância de nicho ele lembra.</p>
-<p>Também mantemos um <a href="{WHATSAPP}" target="_blank" rel="noopener">canal de ofertas no WhatsApp</a> e publicamos dicas no <a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a> e no <a href="{TIKTOK}" target="_blank" rel="noopener">TikTok</a>.</p>
+<p>Também mantemos um <a href="{WHATSAPP}" target="_blank" rel="noopener">{ZAP} de ofertas no WhatsApp</a> e publicamos dicas no <a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a> e no <a href="{TIKTOK}" target="_blank" rel="noopener">TikTok</a>.</p>
 <h2>Metodologia de curadoria</h2>
 <ul>
  <li><b>Perfumes originais.</b> Só indicamos anúncios de perfumes originais, de lojas oficiais das marcas ou de lojas bem avaliadas no Mercado Livre, ou vendidos pela própria Amazon.</li>
