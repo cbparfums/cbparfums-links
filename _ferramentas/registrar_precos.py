@@ -97,7 +97,7 @@ def main():
         if e["status"] != "ok":
             problemas.append(f"{nome} {tam}: {e['status']} ({url})")
         precos[url] = e
-        hist.append({"data": quando[:10], "url": url, "por": e.get("por"), "de": e.get("de"), "status": e["status"]})
+        hist.append({"data": quando[:10], "url": url, "por": e.get("por"), "de": e.get("de"), "status": e["status"], **({"cond": True} if e.get("condicional") else {})})
     json.dump(precos, open(PRECOS, "w"), ensure_ascii=False, indent=1)
     json.dump(hist, open(HIST, "w"), ensure_ascii=False, indent=0)
     print(f"{len(brutos)} links registrados em {quando}")

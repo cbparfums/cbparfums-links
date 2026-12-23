@@ -41,17 +41,96 @@
     var f = getFavs();
     $$(".fav").forEach(function (b) { b.setAttribute("aria-pressed", f.indexOf(b.dataset.slug) > -1 ? "true" : "false"); });
     $$("[data-fav-count]").forEach(function (el) { el.textContent = f.length ? " (" + f.length + ")" : ""; });
+    conta("fav", f.length);
   }
+  function conta(k, n) { $$("[data-n=" + k + "]").forEach(function (el) { el.textContent = n; el.classList.toggle("on", n > 0); }); }
   document.addEventListener("click", function (e) {
     var b = e.target.closest(".fav");
     if (!b) return;
     e.preventDefault();
     var f = getFavs(), s = b.dataset.slug, i = f.indexOf(s);
-    if (i > -1) { f.splice(i, 1); toast("Removido dos favoritos"); } else { f.push(s); toast("Salvo nos favoritos"); }
+    if (i > -1) { f.splice(i, 1); toast("Removido dos favoritos"); } else { f.push(s); toast("Salvo nos favoritos"); evento("favoritou", { perfume: s }); }
     setFavs(f); paintFavs();
     document.dispatchEvent(new CustomEvent("cb:favs"));
   });
   paintFavs();
+
+  /* Comparar até três perfumes */
+  var KC = "cb_comparar";
+  function getCmp() { try { return JSON.parse(localStorage.getItem(KC) || "[]").slice(0, 3); } catch (e) { return []; } }
+  function setCmp(a) { try { localStorage.setItem(KC, JSON.stringify(a)); } catch (e) {} }
+  function paintCmp() {
+    var c = getCmp(), ids = c.map(function (x) { return x.s; });
+    $$(".cmp").forEach(function (b) { b.setAttribute("aria-pressed", String(ids.indexOf(b.dataset.slug) > -1)); });
+    conta("cmp", c.length);
+    $$("[data-ir-comparar]").forEach(function (a) { a.href = (window.CB_BASE || "/") + "comparar/" + (ids.length ? "?p=" + ids.join(",") : ""); });
+    var t = $("#cmp-tray");
+    if (t) {
+      var ver = c.length > 0 && !$("#comparador");
+      t.hidden = !ver; document.body.classList.toggle("com-tray", ver);
+      $("[data-cmp-n]").textContent = c.length + " de 3";
+      $("[data-cmp-nomes]").textContent = c.length === 1 ? c[0].n + ". Escolha mais um." : c.map(function (x) { return x.n; }).join(", ");
+      $("#cmp-tray a").classList.toggle("off", c.length < 2);
+    }
+  }
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-cmp-limpar]")) { setCmp([]); paintCmp(); return; }
+    var b = e.target.closest("button.cmp");
+    if (!b) return;
+    e.preventDefault();
+    var c = getCmp(), i = c.map(function (x) { return x.s; }).indexOf(b.dataset.slug);
+    if (i > -1) c.splice(i, 1);
+    else if (c.length >= 3) { toast("Dá para comparar até três. Tire um para trocar."); return; }
+    else { c.push({ s: b.dataset.slug, n: b.dataset.nome }); evento("comparar_adicionou", { perfume: b.dataset.nome }); }
+    setCmp(c); paintCmp();
+  });
+  window.CB = { favs: getFavs, setFavs: setFavs, paintFavs: function () { paintFavs(); }, cmp: getCmp, setCmp: setCmp, paintCmp: function () { paintCmp(); }, toast: toast, evento: function (n, d) { evento(n, d); }, alvos: getAlvos, setAlvos: setAlvos };
+  paintCmp();
+  window.addEventListener("pageshow", function (e) { if (e.persisted) { paintFavs(); paintCmp(); } });
+
+  /* Preço desejado (salvo só neste navegador) */
+  var KA = "cb_desejados";
+  function getAlvos() { try { return JSON.parse(localStorage.getItem("cb_desejados") || "{}"); } catch (e) { return {}; } }
+  function setAlvos(o) { try { localStorage.setItem(KA, JSON.stringify(o)); } catch (e) {} }
+  function reais(v) { return "R$ " + Number(v).toLocaleString("pt-BR", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+  function lerValor(t) {
+    t = String(t).replace(/[^\d.,]/g, "");
+    if (t.indexOf(",") > -1) t = t.replace(/\./g, "").replace(",", ".");
+    else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");
+    var v = parseFloat(t); return v > 0 && v < 100000 ? Math.round(v * 100) / 100 : 0;
+  }
+  window.CB.reais = reais; window.CB.lerValor = lerValor;
+  $$("[data-alvo]").forEach(function (box) {
+    var f = $("form", box), inp = $("input", box), msg = $(".alvo-msg", box), del = $(".alvo-del", box);
+    var slug = box.dataset.alvo, atual = Number(box.dataset.atual);
+    function pinta() {
+      var a = getAlvos()[slug];
+      del.hidden = !a; box.classList.toggle("ok", !!a && atual <= a);
+      if (!a) { msg.textContent = ""; return; }
+      inp.value = a % 1 ? a.toFixed(2).replace(".", ",") : a;
+      msg.textContent = atual <= a ? "Chegou no seu preço: está por " + reais(atual) + "." : "Salvo. Faltam " + reais(Math.round((atual - a) * 100) / 100) + " para chegar em " + reais(a) + ".";
+    }
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = lerValor(inp.value);
+      if (!v) { msg.textContent = "Digite um valor em reais, por exemplo 250."; inp.focus(); return; }
+      var o = getAlvos(); o[slug] = v; setAlvos(o); pinta();
+      evento("preco_desejado", { perfume: box.dataset.nome, valor: v, preco: atual });
+    });
+    del.addEventListener("click", function () { var o = getAlvos(); delete o[slug]; setAlvos(o); inp.value = ""; pinta(); });
+    pinta();
+  });
+
+  /* Abas do histórico por tamanho */
+  $$("[data-tabs]").forEach(function (t) {
+    t.addEventListener("click", function (e) {
+      var b = e.target.closest("[role=tab]"); if (!b) return;
+      $$("[role=tab]", t).forEach(function (x) {
+        var on = x === b; x.setAttribute("aria-selected", String(on)); x.setAttribute("aria-pressed", String(on));
+        document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+      });
+    });
+  });
 
   /* Compartilhar */
   $$("[data-share]").forEach(function (b) {
@@ -70,7 +149,7 @@
   });
 
   /* Consentimento (LGPD): o Google Analytics só carrega depois do "Aceitar" */
-  var CK = "cb_cookies";
+  var CK = "cb_cookies", fila = [];
   function lerCk() { try { return localStorage.getItem(CK); } catch (e) { return null; } }
   function gravarCk(v) { try { localStorage.setItem(CK, v); } catch (e) {} }
   function carregarGA() {
@@ -82,12 +161,13 @@
     var s = document.createElement("script");
     s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + window.CB_GA;
     document.head.appendChild(s);
+    fila.splice(0).forEach(function (x) { window.gtag("event", x[0], x[1]); });
   }
   function avisoCookies() {
     if (!window.CB_GA || $("#ck")) return;
     var d = document.createElement("div");
     d.id = "ck"; d.className = "ck"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Aviso de cookies");
-    d.innerHTML = '<p>Usamos cookies de análise (Google Analytics) para saber quais ofertas e páginas ajudam mais. Só ativamos se você aceitar. <a href="' + (window.CB_BASE || "/") + 'privacidade/">Saiba mais</a></p>' +
+    d.innerHTML = '<p>Podemos usar cookies para saber quais ofertas ajudam mais? <a href="' + (window.CB_BASE || "/") + 'privacidade/">Saiba mais</a></p>' +
       '<div><button class="btn btn-ghost" type="button" data-ck="nao">Recusar</button><button class="btn btn-gold" type="button" data-ck="sim">Aceitar</button></div>';
     document.body.appendChild(d);
     d.addEventListener("click", function (e) {
@@ -98,27 +178,18 @@
   }
   if (lerCk() === "sim") carregarGA(); else if (lerCk() !== "nao") avisoCookies();
   $$("[data-cookies]").forEach(function (b) { b.addEventListener("click", function () { try { localStorage.removeItem(CK); } catch (e) {} avisoCookies(); }); });
-  function evento(nome, dados) { if (typeof window.gtag === "function") window.gtag("event", nome, dados || {}); }
+  /* Eventos: sem "Aceitar" nada é enviado; o que acontece antes da escolha espera na memória da página */
+  function evento(nome, dados) {
+    dados = dados || {}; dados.transport_type = "beacon";
+    if (typeof window.gtag === "function") window.gtag("event", nome, dados);
+    else if (window.CB_GA && lerCk() !== "nao" && fila.length < 30) fila.push([nome, dados]);
+  }
 
   /* Clube VIP: cliques de entrada (por origem) */
   document.addEventListener("click", function (e) {
     var a = e.target.closest("a[data-wpp]");
     if (a) evento("entrada_clube_vip", { origem: a.dataset.wpp, pagina: location.pathname });
   });
-  var bar = $("#vip-bar");
-  if (bar) {
-    var fechado = false; try { fechado = sessionStorage.getItem("cb_vip_fechado") === "1"; } catch (e) {}
-    var mostrar = function () {
-      if (fechado || window.innerWidth >= 980) return;
-      if (window.scrollY > 500) { bar.hidden = false; document.body.classList.add("com-barra"); }
-    };
-    window.addEventListener("scroll", mostrar, { passive: true });
-    $("#vip-fechar").addEventListener("click", function () {
-      bar.hidden = true; fechado = true; document.body.classList.remove("com-barra");
-      try { sessionStorage.setItem("cb_vip_fechado", "1"); } catch (e) {}
-    });
-  }
-
   /* Navegador interno do Instagram/TikTok: dica para comprar já logado */
   var ua = navigator.userAgent || "";
   var app = /Instagram/i.test(ua) ? "Instagram" : /musical_ly|Bytedance|TikTok/i.test(ua) ? "TikTok" : "";
@@ -134,27 +205,33 @@
     }
   }
 
-  /* Cliques em ofertas: evento para o Google Analytics 4, se ele estiver ativo */
-  document.addEventListener("click", function (e) {
+  /* Cliques nos links de afiliado: um evento por clique, com perfume, loja, preço e de onde veio */
+  function cliqueOferta(e) {
+    if (e.type === "auxclick" && e.button !== 1) return;
     var a = e.target.closest("a[data-oferta]");
-    if (!a || typeof window.gtag !== "function") return;
-    window.gtag("event", "clique_oferta", { navegador_app: app || "nao",
-      perfume: a.dataset.perfume || "", tamanho: a.dataset.tamanho || "",
-      loja: a.dataset.loja || "", preco: Number(a.dataset.preco || 0), origem: a.dataset.origem || ""
-    });
-  });
+    if (!a) return;
+    var d = a.dataset;
+    evento("clique_oferta", { navegador_app: app || "nao", perfume: d.perfume || "", marca: d.marca || "", tamanho: d.tamanho || "",
+      loja: d.loja || "", site: d.site || "", preco: Number(d.preco || 0), desconto: Number(d.desconto || 0),
+      origem: d.origem || "", posicao: d.pos ? Number(d.pos) + 1 : 0, pagina: location.pathname });
+  }
+  document.addEventListener("click", cliqueOferta);
+  document.addEventListener("auxclick", cliqueOferta);
 
   /* Catálogo com filtros */
   var cat = $("#catalogo");
   if (!cat) return;
-  var cards = $$(".card", cat);
+  var cards = $$(".card", cat), POR = 24, limite = POR, btMais = $("#mais"), btF = $("#filtrar"), painel = $("#filtros");
+  if (btF && painel) btF.addEventListener("click", function () { var a = painel.classList.toggle("aberto"); btF.setAttribute("aria-expanded", String(a)); });
+  if (btMais) btMais.addEventListener("click", function () { limite += POR; apply(true); });
   var st = { genero: "todos", cat: "", familia: "", preco: "", marca: "", ocasiao: "", ordem: cat.dataset.ordem || "destaque", q: "", fav: false, desc: "" };
   var qs = new URLSearchParams(location.search);
   Object.keys(st).forEach(function (k) { if (qs.has(k)) st[k] = k === "fav" ? qs.get(k) === "1" : qs.get(k); });
   if (cat.dataset.preset) { var p = JSON.parse(cat.dataset.preset); Object.keys(p).forEach(function (k) { if (!qs.has(k)) st[k] = p[k]; }); }
 
   function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
-  function apply() {
+  function apply(mantem) {
+    if (mantem !== true) limite = POR;
     var favs = getFavs(), q = norm(st.q), shown = [];
     cards.forEach(function (c) {
       var d = c.dataset, ok = true, preco = Number(d.preco || 0), pct = Number(d.pct || 0);
@@ -182,8 +259,11 @@
     }[st.ordem] || function (c) { return Number(c.dataset.ordem); };
     shown.sort(function (a, b) { var x = key(a), y = key(b); return x < y ? -1 : x > y ? 1 : 0; });
     var grid = $(".grid", cat);
-    shown.forEach(function (c) { grid.appendChild(c); });
+    shown.forEach(function (c, k) { c.hidden = k >= limite; grid.appendChild(c); });
     var n = shown.length;
+    if (btMais) { btMais.hidden = n <= limite; btMais.textContent = "Ver mais " + Math.min(POR, n - limite) + " perfumes"; }
+    var nf = ["familia", "preco", "marca", "ocasiao"].filter(function (k) { return st[k]; }).length;
+    $$("[data-n-filtros]").forEach(function (el) { el.textContent = nf ? " (" + nf + ")" : ""; });
     $("#count").textContent = n === 1 ? "1 perfume" : n + " perfumes";
     $("#vazio").hidden = n > 0;
     $$("[data-f]").forEach(function (b) {

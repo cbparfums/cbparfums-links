@@ -34,3 +34,12 @@ Pasta com underline: o GitHub Pages não publica. É a fonte do site cbparfumss.
 - Páginas novas: perfumes-ate-200/300/500, comparar/ (pares em `PARES` no gerar.py).
 - Links para a bio (origem do tráfego no GA4): https://cbparfumss.com.br/?utm_source=instagram&utm_medium=bio e https://cbparfumss.com.br/?utm_source=tiktok&utm_medium=bio
 - Backups: branches `backup-site-antigo` e `backup-site-premium-v1`.
+
+## Versão 3 (23/12/2026) — em prévia em /novo/, aguardando aprovação do Caio
+- Fonte: `novo_site_v2/`. Para pôr no ar: copiar `novo_site_v2/gerar.py` e `static/` por cima de `novo_site/`, apagar `novo_site_v2/` e rodar `atualizar_site.py`. Backup do site anterior: branch `backup-2026-12-23`.
+- Banner Liquid Brun em AVIF/WebP (`hero-*`), fontes locais (`static/fonts`), catálogo com 24 por vez.
+- Histórico: `historico.json` (só conferências reais; `"cond": true` = preço com cupom, o gráfico usa o preço sem cupom).
+- `lista.js` + `assets/catalogo.json`: favoritos, preços desejados e comparador de até 3. Tudo em localStorage: `cb_favoritos`, `cb_comparar`, `cb_desejados`.
+- Perfume sem link funcionando sai do catálogo, mas a página continua no ar com aviso (`pg_fora`).
+- Eventos GA4 novos: `clique_oferta` (perfume, marca, tamanho, loja, site, preco, desconto, origem, posicao, pagina), `favoritou`, `comparar_adicionou`, `comparou`, `preco_desejado`. Só são enviados depois do "Aceitar" cookies.
+- Preços da Amazon são vistos à mão (o navegador do Claude não abre a Amazon): com mais de 5 dias, o card mostra a data e o perfume não vai para a vitrine da home.

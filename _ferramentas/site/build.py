@@ -359,7 +359,7 @@ PERFUMES = [
         "notas": "Abacaxi, cardamomo, laranja sanguínea, baunilha, coco, sálvia, fava tonka, madeira de ébano, patchouli",
         "ocasiao": "Noite, festas e dias frios",
         "link": "https://meli.la/2XA2UAr",
-        "links": [("100 ml", "https://meli.la/2XA2UAr"), ("200 ml", "https://meli.la/1HMH1MQ"), ("50 ml", "https://meli.la/1GHhuGB"), ("30 ml", "https://meli.la/2bhmBAE")],
+        "links": [("100 ml", "https://meli.la/2XA2UAr"), ("200 ml", "https://meli.la/1HMH1MQ"), ("50 ml", "https://meli.la/1GHhuGB")],
         "img": open(f"{DIR}/million_black_b64.txt").read(),
         "genero": "masculino",
     },
@@ -507,7 +507,7 @@ PERFUMES = [
         "notas": "Tangerina, cereja, lavanda, castanha, baunilha",
         "ocasiao": "Noite, encontros e dias frios",
         "link": "https://meli.la/1iQozbG",
-        "links": [("100 ml", "https://meli.la/1iQozbG"), ("50 ml", "https://meli.la/2TnMkgN")],
+        "links": [("100 ml", "https://meli.la/1iQozbG"), ("50 ml", "https://meli.la/1U6XVDM")],
         "img": open(f"{DIR}/swyp_b64.txt").read(),
         "genero": "masculino",
     },
@@ -939,7 +939,7 @@ PERFUMES = PERFUMES + [{
     "frase": "Gourmand, especiado e com café.",
     "notas": "Canela, cardamomo, gengibre, praliné, frutas cristalizadas, café, baunilha, fava tonka",
     "ocasiao": "Noite, festas e dias frios",
-    "link": "https://meli.la/2Rs6tAT",
+    "link": "https://meli.la/1tCEY5G",
     "genero": "masculino",
 }]
 ARABES = list(ARABES) + ["Fakhar Rose", "Eclaire", "Asad", "Bade'e Al Oud for Glory", "Qaed Al Fursan", "Khamrah Qahwa"]
