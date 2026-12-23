@@ -35,8 +35,8 @@ Pasta com underline: o GitHub Pages não publica. É a fonte do site cbparfumss.
 - Links para a bio (origem do tráfego no GA4): https://cbparfumss.com.br/?utm_source=instagram&utm_medium=bio e https://cbparfumss.com.br/?utm_source=tiktok&utm_medium=bio
 - Backups: branches `backup-site-antigo` e `backup-site-premium-v1`.
 
-## Versão 3 (23/12/2026) — em prévia em /novo/, aguardando aprovação do Caio
-- Fonte: `novo_site_v2/`. Para pôr no ar: copiar `novo_site_v2/gerar.py` e `static/` por cima de `novo_site/`, apagar `novo_site_v2/` e rodar `atualizar_site.py`. Backup do site anterior: branch `backup-2026-12-23`.
+## Versão 3 (23/12/2026) — no ar desde 23/12/2026, aprovada pelo Caio
+- Fonte: `novo_site/`. Para uma próxima versão, criar `novo_site_v2/` e rodar com `--previa`. Backup do site anterior: branch `backup-2026-12-23`.
 - Banner Liquid Brun em AVIF/WebP (`hero-*`), fontes locais (`static/fonts`), catálogo com 24 por vez.
 - Histórico: `historico.json` (só conferências reais; `"cond": true` = preço com cupom, o gráfico usa o preço sem cupom).
 - `lista.js` + `assets/catalogo.json`: favoritos, preços desejados e comparador de até 3. Tudo em localStorage: `cb_favoritos`, `cb_comparar`, `cb_desejados`.

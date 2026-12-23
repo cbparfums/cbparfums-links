@@ -29,6 +29,8 @@
       opts: REFS.map(function (r) { return [r[0], r[1], r[2]]; }) }
   ];
   var ans = {}, i = 0, primeira = true;
+  var g0 = new URLSearchParams(location.search).get("genero");  // veio da home com a 1ª resposta
+  if (["masculino", "feminino", "todos"].indexOf(g0) > -1) { ans.genero = g0; i = 1; }
   var bar = root.querySelector(".q-progress i"), box = root.querySelector("#q-box");
 
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
@@ -143,21 +145,33 @@
       var n = el("h3", "card-name"); var na = el("a", null, p.nome); na.href = p.url; n.appendChild(na); b.appendChild(n);
       if (p.preco) b.appendChild(el("p", "card-meta", "A partir de " + brl(p.preco)));
       var ul = el("ul", "reason"); r.why.forEach(function (w) { ul.appendChild(el("li", null, w)); }); b.appendChild(ul);
-      var go = el("a", "btn btn-ink", "Ver detalhes"); go.href = p.url; b.appendChild(go);
+      var go = el("a", "btn btn-card", "Ver oferta"); go.href = p.of.u; go.target = "_blank"; go.rel = "sponsored noopener";
+      var D = { oferta: "", perfume: p.nome, marca: p.marca, tamanho: p.of.t, loja: p.of.v, preco: p.of.r, desconto: p.of.pc, site: p.of.l, origem: "teste" };
+      Object.keys(D).forEach(function (k) { go.dataset[k] = D[k]; }); b.appendChild(go);
+      var acts = el("div", "card-act");
+      acts.innerHTML = '<button class="fav" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>';
+      acts.firstChild.dataset.slug = p.slug; acts.firstChild.setAttribute("aria-label", "Salvar " + p.nome + " nos favoritos"); c.appendChild(acts);
       c.appendChild(b); return c;
     }
     list.slice(0, shown).forEach(function (r) { grid.appendChild(cardOf(r)); });
     wrap.appendChild(grid);
+    if (window.CB) setTimeout(window.CB.paintFavs, 0);
     var nav = el("div", "q-nav");
     var again = el("button", "btn btn-ghost", "Refazer"); again.type = "button";
     again.addEventListener("click", function () { ans = {}; i = 0; render(); });
     nav.appendChild(again);
     var all = el("a", "btn btn-ink", "Ver todos os perfumes"); all.href = root.dataset.catalogo; nav.appendChild(all);
     wrap.appendChild(nav);
+    var vip = el("div", "vip-box");
+    var vt = el("div"); vt.appendChild(el("strong", null, "Quer saber quando um desses entrar em promoção?"));
+    vt.appendChild(el("p", null, "Entre no canal de ofertas no WhatsApp. É grátis e ninguém vê o seu número."));
+    vip.appendChild(vt);
+    var va = el("a", "btn btn-gold", "Entrar no " + (root.dataset.zap || "canal")); va.href = root.dataset.wpp; va.target = "_blank"; va.rel = "noopener"; va.setAttribute("data-wpp", "quiz");
+    vip.appendChild(va); wrap.appendChild(vip);
     box.appendChild(wrap);
     h.focus({ preventScroll: true });
     root.scrollIntoView({ block: "start", behavior: "smooth" });
-    if (typeof window.gtag === "function") window.gtag("event", "quiz_concluido", { genero: ans.genero || "", orcamento: ans.orcamento || "" });
+    if (window.CB) window.CB.evento("quiz_concluido", { genero: ans.genero || "", orcamento: ans.orcamento || "" });
   }
   render();
 })();
