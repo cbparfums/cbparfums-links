@@ -367,7 +367,7 @@ h1,h2,h3{text-wrap:balance}
   .hero{display:grid;min-height:clamp(480px,50vw,720px)}
   .hero-media,.hero-copy{grid-area:1/1}
   .hero-media,.hero-media picture,.hero-media img{height:100%}
-  .hero-media img{object-fit:cover;object-position:78% 60%;position:absolute;inset:0}
+  .hero-media img{object-fit:cover;object-position:78% 12%;position:absolute;inset:0}
   .hero-copy{position:relative;align-self:center;padding:56px 0}
   .hero-ctas .btn{flex:0 0 auto}
 }
