@@ -20,9 +20,10 @@ for o in ofertas:
     tmp = os.path.join(saida, "_foto.png")
     im = Image.open(io.BytesIO(base64.b64decode(b64))).convert("RGB")
     import numpy as np
-    a = np.asarray(im).astype(int); bg = a[2, 2]
-    perto = np.abs(a - bg).max(axis=2) < 22
-    a[perto] = 255
+    a = np.asarray(im).astype(float); bg = np.maximum(a[2, 2], 1)
+    if bg.min() > 200:  # fundo claro: clareia até o branco sem comer o vidro do frasco
+        a = np.clip(a * 255.0 / bg, 0, 255); k = a.min(axis=2, keepdims=True)
+        a = a + (255 - a) * np.clip((k - 244) / 6, 0, 1)
     im = Image.fromarray(a.astype("uint8"))
     im.save(tmp)
     make(o["arquivo"], tmp, (0, 0, im.width, im.height), o["marca"], o["nome"], o["extra"], o["de"], o["por"], o["quando"], o["pct"])
