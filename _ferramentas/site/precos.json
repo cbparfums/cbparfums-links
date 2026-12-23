@@ -1873,35 +1873,10 @@
   "tamanho": "",
   "conferido": "2026-12-23T14:30"
  },
- "https://meli.la/1qhGbqA": {
-  "status": "ok",
-  "vendedor": "VITORI",
-  "de": 374.11,
-  "por": 310.39,
-  "parcelas": "12x R$ 30,36",
-  "nome": "Supremacy Not Only Intense",
-  "tamanho": "",
-  "conferido": "2026-12-23T14:30"
- },
- "https://meli.la/2Czwg8C": {
-  "status": "ok",
-  "vendedor": "KLASSEY",
-  "de": 332.9,
-  "por": 272.9,
-  "parcelas": "12x R$ 26,70",
-  "nome": "Royal Blend Bourbon",
-  "tamanho": "",
-  "conferido": "2026-12-23T14:30",
-  "obs": "R$ 265 com cupom"
- },
- "https://meli.la/2apJFPT": {
-  "status": "ok",
-  "vendedor": "Bellavante",
-  "de": 299.9,
-  "por": 199.9,
-  "parcelas": "12x R$ 19,79",
+ "https://meli.la/2tPU3P5": {
+  "status": "quebrado",
   "nome": "Island",
   "tamanho": "",
-  "conferido": "2026-12-23T14:30"
+  "conferido": "2026-12-23T12:00"
  }
 }
