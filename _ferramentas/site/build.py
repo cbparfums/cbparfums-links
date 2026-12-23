@@ -1127,10 +1127,10 @@ VENDEDOR["Hawas Kobra"] = ("Rocha Importados", "oficial"); CONFIANCA["Hawas Kobr
 # 09/12: Khadlaj Island (loja oficial JLD Magazine)
 _ISL = _a("Khadlaj", "Island", "khadlaj_island", "Extrait de Parfum · 100 ml", "Abacaxi, coco e fava tonka.",
     "Abacaxi, íris, gengibre, cipreste, coco, notas amadeiradas, fava tonka, sândalo, âmbar, âmbar cinza",
-    "Dia a dia, calor e encontros", "https://meli.la/2tPU3P5")
+    "Dia a dia, calor e encontros", "https://meli.la/2apJFPT")
 PERFUMES.append(_ISL); ARABES = list(ARABES) + ["Island"]; GENERO["Island"] = "masculino"
 LEMBRA["Island"] = ("Lembra o", "Le Beau Le Parfum", "Jean Paul Gaultier")
-VENDEDOR["Island"] = ("JLD Magazine", "oficial"); CONFIANCA["Island"] = ["Nota 4,8 · +100 vendidos", "Loja oficial JLD Magazine · +10 mil vendas", "NF-e verificada · enviado pelo Full"]
+VENDEDOR["Island"] = ("Bellavante", "oficial"); CONFIANCA["Island"] = ["Loja oficial Bellavante · +10 mil vendas", "NF-e verificada (nota fiscal)"]
 
 # 09/12: Khadlaj Island Dreams (Central dos Perfumes, MercadoLíder Platinum)
 _ISD = _a("Khadlaj", "Island Dreams", "khadlaj_island_dreams", "Extrait de Parfum · 100 ml", "Gengibre, toranja e almíscar.",
@@ -1139,10 +1139,30 @@ PERFUMES.append(_ISD); ARABES = list(ARABES) + ["Island Dreams"]; GENERO["Island
 LEMBRA["Island Dreams"] = ("Lembra o", "Symphony", "Louis Vuitton")
 CONFIANCA["Island Dreams"] = ["Nota 4,8 · +1.000 vendidos", "Central dos Perfumes · MercadoLíder Platinum · +10 mil vendas", "NF-e verificada · enviado pelo Full"]
 
+# 23/12: outros Extrait de Parfum (pedido do Caio). Notas do Fragrantica.
+_IVD = _a("Khadlaj", "Island Vanilla Dunes", "khadlaj_island_vanilla_dunes", "Extrait de Parfum · 100 ml", "Baunilha, canela e pralinê.",
+    "Baunilha, canela, cardamomo, bergamota, flor de laranjeira, madeira de guaiaco, pralinê, âmbar, almíscar",
+    "Noite, encontros e dias frios", "https://meli.la/1mU6vL9")
+_IVD["genero"] = "compartilhavel"; PERFUMES.append(_IVD); ARABES = list(ARABES) + ["Island Vanilla Dunes"]; GENERO["Island Vanilla Dunes"] = "compartilhavel"
+CONFIANCA["Island Vanilla Dunes"] = ["Nota 4,9 · +500 vendidos", "VITORI · MercadoLíder Platinum · +10 mil vendas", "NF-e verificada (nota fiscal)"]
+
+_SNI = _a("Afnan", "Supremacy Not Only Intense", "supremacy_not_only_intense", "Extrait de Parfum · 100 ml", "Cassis, maçã e musgo de carvalho.",
+    "Cassis, bergamota, maçã, musgo de carvalho, patchouli, lavanda, âmbar cinza, almíscar, açafrão",
+    "Trabalho, noite e ocasiões especiais", "https://meli.la/1qhGbqA")
+PERFUMES.append(_SNI); ARABES = list(ARABES) + ["Supremacy Not Only Intense"]; GENERO["Supremacy Not Only Intense"] = "masculino"
+LEMBRA["Supremacy Not Only Intense"] = ("Lembra o", "Hacivat", "Nishane")
+CONFIANCA["Supremacy Not Only Intense"] = ["Nota 4,8 · +1.000 vendidos", "VITORI · MercadoLíder Platinum · +10 mil vendas", "NF-e verificada (nota fiscal)"]
+
+_RBB = _a("French Avenue", "Royal Blend Bourbon", "royal_blend_bourbon", "Extrait de Parfum · 100 ml", "Canela, bourbon e carvalho.",
+    "Canela, hortelã-pimenta, manjericão, casca de árvore, uísque bourbon, lavanda, carvalho, bálsamo-do-peru",
+    "Noite, encontros e dias frios", "https://meli.la/2Czwg8C")
+_RBB["genero"] = "compartilhavel"; PERFUMES.append(_RBB); ARABES = list(ARABES) + ["Royal Blend Bourbon"]; GENERO["Royal Blend Bourbon"] = "compartilhavel"
+VENDEDOR["Royal Blend Bourbon"] = ("KLASSEY", "oficial"); CONFIANCA["Royal Blend Bourbon"] = ["Loja oficial KLASSEY · +50 mil vendas", "NF-e verificada (nota fiscal)"]
+
 # Teste "Descubra seu perfume" (Caio 10/12): unissex aparecem para homem e mulher; referências = perfumes famosos
 UNISSEX = {"Khamrah", "Khamrah Qahwa", "S*x on the Rocks", "Maktub Gold", "Maktub La Vie", "Effervescent", "Effervescent Summer",
            "Elliur", "Supremacy Collector's Edition", "Bossa", "CK One", "Philos Pura", "Opulent Dubai", "Island",
-           "Island Dreams", "Bade'e Al Oud Amethyst", "Bade'e Al Oud for Glory", "9pm Rebel", "Vulcan Feu", "Eclaire"}
+           "Island Dreams", "Island Vanilla Dunes", "Royal Blend Bourbon", "Bade'e Al Oud Amethyst", "Bade'e Al Oud for Glory", "9pm Rebel", "Vulcan Feu", "Eclaire"}
 REFS_FAMOSOS = [  # chave, nome, marca, perfumes do site que são ou lembram esse
     ("1-million", "1 Million", "Rabanne", ["1 Million", "1 Million Black", "1 Million Parfum", "1 Million Elixir", "1 Million Lucky", "1 Million Royal", "1 Million Golden Oud", "Million Gold", "Million Gold Elixir"]),
     ("invictus", "Invictus", "Rabanne", ["Invictus", "Invictus Parfum", "Invictus Elixir", "Invictus Victory", "Invictus Victory Absolu", "Hawas For Him"]),
