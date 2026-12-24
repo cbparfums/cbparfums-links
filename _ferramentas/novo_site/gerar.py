@@ -216,7 +216,8 @@ for ordem, p in enumerate(D["PERFUMES"]):
         "conferido": max(o.get("conferido", "") for o in ok),
     })
 BY = {p["slug"]: p for p in PERF}
-ULTIMA = max(e.get("conferido", "2000-01-01T00:00") for e in PRECOS.values())
+# data da última conferência geral (a mais comum): conferir só alguns links não muda a data do site todo
+ULTIMA = __import__("collections").Counter(e.get("conferido", "2000-01-01T00:00") for e in PRECOS.values()).most_common(1)[0][0]
 
 
 def velho(o):

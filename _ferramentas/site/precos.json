@@ -12,12 +12,11 @@
  "https://meli.la/2rZGxmM": {
   "status": "ok",
   "vendedor": "Lipx",
-  "de": 469.9,
-  "por": 305.43,
-  "parcelas": "12x R$ 29,88",
+  "de": 459.9,
+  "por": 294.33,
   "nome": "Liquid Brun",
   "tamanho": "",
-  "conferido": "2026-12-23T12:00"
+  "conferido": "2026-12-24T11:30"
  },
  "https://meli.la/24X3nuL": {
   "status": "ok",
@@ -39,7 +38,7 @@
   "obs": "R$ 329,30 no Pix · +5% OFF com cupom",
   "nome": "Stronger With You",
   "tamanho": "50 ml",
-  "conferido": "2026-12-23T12:00"
+  "conferido": "2026-12-24T11:30"
  },
  "https://meli.la/2VxACxe": {
   "status": "ok",
@@ -80,11 +79,10 @@
   "status": "ok",
   "vendedor": "Jean Paul Gaultier",
   "de": 839.0,
-  "por": 553.74,
-  "parcelas": "12x R$ 53,55",
+  "por": 612.47,
   "nome": "Le Male Le Parfum",
   "tamanho": "125 ml",
-  "conferido": "2026-12-23T12:00"
+  "conferido": "2026-12-24T11:30"
  },
  "https://meli.la/33yVqm7": {
   "status": "ok",
@@ -330,12 +328,13 @@
  },
  "https://meli.la/25r514J": {
   "status": "ok",
-  "por": 749.9,
-  "parcelas": "12x R$ 72,52",
+  "por": 971.17,
   "nome": "Y",
   "tamanho": "",
-  "conferido": "2026-12-23T12:00",
-  "obs": "Últimas 2 unidades"
+  "conferido": "2026-12-24T12:05",
+  "de": 1189.0,
+  "vendedor": "GRIFES & ESTILO",
+  "parcelas": "12x R$ 94,28"
  },
  "https://meli.la/2BxWXvH": {
   "status": "ok",
@@ -609,7 +608,7 @@
   "parcelas": "12x R$ 18,40",
   "nome": "Hawas For Him",
   "tamanho": "",
-  "conferido": "2026-12-23T12:00"
+  "conferido": "2026-12-24T11:30"
  },
  "https://meli.la/1iQozbG": {
   "status": "ok",
@@ -879,7 +878,7 @@
   "obs": "R$ 654 com cupom",
   "nome": "Acqua di Giò",
   "tamanho": "200 ml",
-  "conferido": "2026-12-23T12:00"
+  "conferido": "2026-12-24T11:30"
  },
  "https://meli.la/2kKKL9H": {
   "status": "ok",
