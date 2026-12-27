@@ -656,27 +656,31 @@ OFERTAS = {  # descontos conferidos entre 21 e 26/11
     "Armani Code": 34,
 }
 OFERTAS_BF = OFERTAS  # Black Friday acabou: descontos guardados, fora do site
-OFERTAS = {  # descontos conferidos em 17/12 (só sem cupom/Pix, mínimo 20%, maior desconto entre os tamanhos)
-    "Effervescent": 55, "Philos Pura": 53, "Attar Al Wesal": 51, "Club de Nuit Elite": 50,
-    "La Vie Est Belle": 48, "Wanted": 48, "Acqua di Giò": 47, "Acqua di Giò Profondo": 47,
-    "Stronger With You": 47, "The Most Wanted": 47, "Angel": 45, "Le Male Elixir": 45, "Pacific Aura": 45,
-    "Invictus Parfum": 43, "Island": 43, "Million Gold": 43, "Stronger With You Powerfully": 43,
-    "Habibi Prince": 42, "Acqua di Giò Profondo EDT": 41, "Bareeq Al Dhahab": 41, "1 Million Parfum": 40,
-    "Invictus": 40, "We Are Tribe Intense": 40, "1 Million Golden Oud": 38, "Invictus Victory Absolu": 38,
-    "Spectre Ghost": 38, "1 Million": 37, "Fakhar Rose": 36, "Maahir Honor": 36, "Island Dreams": 35, "Liquid Brun": 35,
-    "9pm": 34, "Essencial Sentir Intenso": 34, "Good Girl": 34, "Le Male Le Parfum": 34,
-    "Million Gold Elixir": 34, "Nocturno Elixir": 33, "S*x on the Rocks": 32, "Sabah Al Ward": 31,
-    "Bad Boy Extreme": 30, "Blind Ecstasy": 30, "Elliur": 30, "Phantom": 29, "Asad": 28, "Asad Elixir": 28,
-    "Maktub Gold": 28, "Essencial Sentir": 27, "Scandal Pour Homme Absolu": 27, "9pm Elixir": 26,
-    "The Blend": 26, "1 Million Royal": 25, "Le Beau": 25, "Supremacy Collector's Edition": 25,
-    "Armani Code": 24, "Good Girl Jasmine Absolute": 23, "1 Million Lucky": 22, "The Kingdom": 22,
-    "212 VIP Rosé": 21, "Club de Nuit Intense Man": 21, "GOAT Body Splash": 20, "Le Beau Le Parfum": 20,
-    "Sabah Al Ward Sugar": 20, "Y": 20,
+OFERTAS = {  # descontos conferidos em 27/12 (só sem cupom/Pix, mínimo 20%, maior desconto entre os tamanhos)
+    "Effervescent": 55, "Club de Nuit Elite": 53, "Attar Al Wesal": 50, "Azzaro Sport": 48,
+    "1 Million Royal": 46, "Pacific Aura": 45, "La Vie Est Belle": 45, "Power of You": 45, "Idôle": 45,
+    "Stronger With You": 44, "Bade'e Al Oud for Glory": 44, "Million Gold": 44, "Invictus Parfum": 43,
+    "1 Million Golden Oud": 43, "Habibi Prince": 42, "Angel": 40, "1 Million Parfum": 40, "Fakhar Black": 39,
+    "Acqua di Giò Profondo": 39, "Phantom": 39, "Invictus Victory Absolu": 39, "Le Male Elixir": 38,
+    "Invictus": 38, "Million Gold Elixir": 38, "Bad Boy": 38, "CH Men": 38, "My Way": 38, "1 Million": 37,
+    "Good Girl Blush Elixir": 37, "Sì": 37, "Chrome": 37, "Wanted": 36, "Maahir Honor": 36, "Lady Million": 36,
+    "Le Male Le Parfum": 34, "212 VIP Black": 34, "Good Girl": 33, "Nocturno Elixir": 33,
+    "Forever Wanted Elixir": 33, "S*x on the Rocks": 32, "9pm": 32, "Scandal": 32, "Liquid Brun": 31,
+    "Sabah Al Ward": 31, "Elliur": 30, "Blind Ecstasy": 30, "Very Good Girl": 30, "Good Girl Blush": 30,
+    "Scandal Pour Homme Absolu": 29, "Club de Nuit Intense Man": 28, "Maktub Gold": 28,
+    "Acqua di Giò Profondo EDT": 28, "Good Girl Jasmine Absolute": 28, "Asad Elixir": 28, "212 VIP Rosé": 28,
+    "Asad": 28, "Acqua di Giò": 27, "1 Million Black": 26, "Le Beau": 26, "9pm Elixir": 26,
+    "Invictus Elixir": 26, "Supremacy Collector's Edition": 25, "Le Beau Le Parfum": 25, "Khamrah Qahwa": 24,
+    "1 Million Lucky": 24, "The Kingdom": 22, "Armani Code": 21, "Bad Boy Extreme": 21,
+    "Egeo Vanilla Ubesession": 21, "Sabah Al Ward Sugar": 20, "GOAT Body Splash": 20, "La Bomba": 20,
+    "La Belle": 20, "Le Male": 20,
 }
 
 OCULTOS = {"Fervo Intenso", "Vibrato", "Salvo Intense",  # 09/12: fora a pedido do Caio
            "Hawas Black", "9pm Rebel", "Opulent Dubai",  # 13/12: pausado ou link quebrado
-           "Yara"}  # 17/12: anúncio pausado (Glitch, Vulcan Feu, Fakhar Rose e La Vie 50 ml voltaram em 17/12 com links novos de lojas oficiais)
+           "Yara",  # 17/12: anúncio pausado
+           "Glitch", "Bareeq Al Dhahab", "Fakhar Rose", "Spectre Ghost", "Island",  # 27/12: link quebrado (abre a lista)
+           "Essencial Sentir Intenso", "Essencial Sentir"}  # 27/12: link quebrado / anúncio pausado
 PERFUMES = [p for p in PERFUMES if p["nome"] not in OCULTOS]
 BTN_OF = '<button type="button" id="f-ofertas" data-f="ofertas" aria-pressed="false">Ofertas</button>' if OFERTAS else ''
 INSPIRADO = {
@@ -1484,7 +1488,7 @@ dd {{ margin: 0; }}
       <button type="button" id="f-arabes" data-f="arabes" aria-pressed="false">Árabes</button>
       <button type="button" id="f-nicho" data-f="nicho" aria-pressed="false">Inspirados em nicho</button>
     </div>
-    <p class="nota-of" id="nota-of" hidden>Descontos conferidos em 17/12 no Mercado Livre. Podem mudar a qualquer momento.</p>
+    <p class="nota-of" id="nota-of" hidden>Descontos conferidos em 27/12 no Mercado Livre. Podem mudar a qualquer momento.</p>
     <ul id="lista">{''.join(cards)}
     </ul>
     <p class="vazio" id="vazio" hidden>Nenhum perfume nessa categoria ainda.</p>
