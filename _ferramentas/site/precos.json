@@ -1,6 +1,7 @@
 {
  "https://meli.la/2BQVCt9": {
   "status": "ok",
+  "vendedor": "KID'S LIFE",
   "de": 289.0,
   "por": 274.0,
   "parcelas": "12x R$ 26,80",
@@ -10,6 +11,7 @@
  },
  "https://meli.la/2rZGxmM": {
   "status": "ok",
+  "vendedor": "Lipx",
   "de": 469.9,
   "por": 324.9,
   "parcelas": "12x R$ 31,78",
@@ -19,6 +21,7 @@
  },
  "https://meli.la/24X3nuL": {
   "status": "ok",
+  "vendedor": "Armani Beauty",
   "de": 789.0,
   "por": 438.11,
   "parcelas": "8x R$ 54,76 sem juros",
@@ -29,6 +32,7 @@
  },
  "https://meli.la/2arawFH": {
   "status": "ok",
+  "vendedor": "Armani Beauty",
   "de": 629.0,
   "por": 387.41,
   "parcelas": "7x R$ 55,34 sem juros",
@@ -39,6 +43,7 @@
  },
  "https://meli.la/2VxACxe": {
   "status": "ok",
+  "vendedor": "LAB 8",
   "de": 399.9,
   "por": 180.0,
   "parcelas": "6x R$ 30 sem juros",
@@ -62,6 +67,7 @@
  },
  "https://meli.la/1LgiDbH": {
   "status": "ok",
+  "vendedor": "Jean Paul Gaultier",
   "de": 1158.0,
   "por": 764.84,
   "parcelas": "10x R$ 76,48 sem juros",
@@ -124,6 +130,7 @@
  },
  "https://meli.la/213X2kQ": {
   "status": "ok",
+  "vendedor": "O Boticário",
   "por": 192.0,
   "parcelas": "12x R$ 19,01",
   "nome": "Floratta Red Passion",
@@ -145,6 +152,7 @@
  },
  "https://meli.la/2UNDQRi": {
   "status": "ok",
+  "vendedor": "GRIFES & ESTILO",
   "de": 799.89,
   "por": 588.47,
   "parcelas": "12x R$ 56,91",
@@ -154,6 +162,7 @@
  },
  "https://meli.la/24Gyvsa": {
   "status": "ok",
+  "vendedor": "GLAM PERFUMES",
   "de": 989.0,
   "por": 605.0,
   "parcelas": "12x R$ 58,50",
@@ -163,6 +172,7 @@
  },
  "https://meli.la/1VpdEJg": {
   "status": "ok",
+  "vendedor": "Rabanne",
   "de": 607.9,
   "por": 448.25,
   "parcelas": "8x R$ 56,03 sem juros",
@@ -172,6 +182,7 @@
  },
  "https://meli.la/2qTUTto": {
   "status": "ok",
+  "vendedor": "O Boticário",
   "por": 389.9,
   "parcelas": "7x R$ 55,70 sem juros",
   "nome": "The Blend Bourbon",
@@ -208,6 +219,7 @@
  },
  "https://meli.la/1DyaQom": {
   "status": "ok",
+  "vendedor": "Carolina Herrera",
   "de": 728.9,
   "por": 539.0,
   "parcelas": "10x R$ 53,90 sem juros",
@@ -217,6 +229,7 @@
  },
  "https://meli.la/2tpbbgj": {
   "status": "ok",
+  "vendedor": "Carolina Herrera",
   "de": 518.85,
   "por": 380.0,
   "parcelas": "7x R$ 54,29 sem juros",
@@ -226,6 +239,7 @@
  },
  "https://meli.la/1eJ2GK6": {
   "status": "ok",
+  "vendedor": "Jean Paul Gaultier",
   "de": 738.9,
   "por": 559.0,
   "parcelas": "10x R$ 55,90 sem juros",
@@ -253,6 +267,7 @@
  },
  "https://meli.la/1Ydyyqn": {
   "status": "ok",
+  "vendedor": "Kassio Perfumaria",
   "de": 1039.0,
   "por": 831.2,
   "parcelas": "10x R$ 83,12 sem juros",
@@ -262,6 +277,7 @@
  },
  "https://meli.la/1uJqcwo": {
   "status": "ok",
+  "vendedor": "Kassio Perfumaria",
   "de": 779.0,
   "por": 615.41,
   "parcelas": "10x R$ 61,54 sem juros",
@@ -272,6 +288,7 @@
  },
  "https://meli.la/29oJ4Ac": {
   "status": "ok",
+  "vendedor": "Auma Perfumaria",
   "de": 1299.0,
   "por": 792.9,
   "parcelas": "10x R$ 79,29 sem juros",
@@ -281,6 +298,7 @@
  },
  "https://meli.la/1tWC3Wc": {
   "status": "ok",
+  "vendedor": "Auma Perfumaria",
   "de": 698.85,
   "por": 531.12,
   "parcelas": "10x R$ 53,11 sem juros",
@@ -290,6 +308,7 @@
  },
  "https://meli.la/2HZaCGo": {
   "status": "ok",
+  "vendedor": "Jean Paul Gaultier",
   "de": 928.85,
   "por": 696.63,
   "parcelas": "10x R$ 69,66 sem juros",
@@ -334,6 +353,7 @@
  },
  "https://meli.la/2BKoNa3": {
   "status": "ok",
+  "vendedor": "Rabanne",
   "de": 1168.0,
   "por": 785.0,
   "parcelas": "10x R$ 78,50 sem juros",
@@ -343,6 +363,7 @@
  },
  "https://meli.la/2XS9w5Y": {
   "status": "ok",
+  "vendedor": "Rabanne",
   "de": 848.85,
   "por": 560.24,
   "parcelas": "10x R$ 56,02 sem juros",
@@ -352,6 +373,7 @@
  },
  "https://meli.la/255H3Mc": {
   "status": "ok",
+  "vendedor": "Rabanne",
   "de": 698.85,
   "por": 400.0,
   "parcelas": "8x R$ 50 sem juros",
@@ -361,6 +383,7 @@
  },
  "https://meli.la/1QQxugr": {
   "status": "ok",
+  "vendedor": "Rabanne",
   "de": 769.0,
   "por": 630.58,
   "parcelas": "12x R$ 60,98",
@@ -370,6 +393,7 @@
  },
  "https://meli.la/1ta6fxX": {
   "status": "ok",
+  "vendedor": "B.Stories",
   "de": 1029.0,
   "por": 640.0,
   "parcelas": "10x R$ 64 sem juros",
@@ -390,6 +414,7 @@
  },
  "https://meli.la/13juKer": {
   "status": "ok",
+  "vendedor": "GRIFES & ESTILO",
   "de": 949.89,
   "por": 582.66,
   "parcelas": "10x R$ 58,27 sem juros",
@@ -448,6 +473,7 @@
  },
  "https://meli.la/2Dvm7W1": {
   "status": "ok",
+  "vendedor": "B.Stories",
   "de": 599.0,
   "por": 375.0,
   "parcelas": "7x R$ 53,57 sem juros",
@@ -458,6 +484,7 @@
  },
  "https://meli.la/29ymoK2": {
   "status": "ok",
+  "vendedor": "Kassio Perfumaria",
   "de": 759.0,
   "por": 546.0,
   "parcelas": "10x R$ 54,60 sem juros",
@@ -468,6 +495,7 @@
  },
  "https://meli.la/2mSknTB": {
   "status": "ok",
+  "vendedor": "Época Cosméticos",
   "por": 737.05,
   "parcelas": "10x R$ 73,71 sem juros",
   "nome": "Acqua di Giò Profondo EDT",
@@ -494,6 +522,7 @@
  },
  "https://meli.la/11xVmTT": {
   "status": "ok",
+  "vendedor": "Carolina Herrera",
   "de": 559.0,
   "por": 508.69,
   "parcelas": "10x R$ 50,87 sem juros",
@@ -511,6 +540,7 @@
  },
  "https://meli.la/2xA7zBQ": {
   "status": "ok",
+  "vendedor": "Carolina Herrera",
   "de": 848.85,
   "por": 670.59,
   "parcelas": "10x R$ 67,06 sem juros",
@@ -547,6 +577,7 @@
  },
  "https://meli.la/2f8VN3w": {
   "status": "ok",
+  "vendedor": "KLASSEY",
   "de": 427.14,
   "por": 309.04,
   "parcelas": "12x R$ 30,23",
@@ -556,6 +587,7 @@
  },
  "https://meli.la/1hDXs7x": {
   "status": "ok",
+  "vendedor": "KLASSEY",
   "de": 449.5,
   "por": 307.7,
   "parcelas": "12x R$ 30,10",
@@ -565,6 +597,7 @@
  },
  "https://meli.la/2DqpWV2": {
   "status": "ok",
+  "vendedor": "Rocha Importados",
   "de": 224.9,
   "por": 185.9,
   "parcelas": "12x R$ 18,40",
@@ -574,6 +607,7 @@
  },
  "https://meli.la/1iQozbG": {
   "status": "ok",
+  "vendedor": "Auma Perfumaria",
   "de": 819.85,
   "por": 696.87,
   "parcelas": "10x R$ 69,69 sem juros",
@@ -630,6 +664,7 @@
  },
  "https://meli.la/1BZvRi8": {
   "status": "ok",
+  "vendedor": "Lipx",
   "de": 689.9,
   "por": 515.16,
   "parcelas": "12x R$ 49,82",
@@ -639,6 +674,7 @@
  },
  "https://meli.la/1YwrRyZ": {
   "status": "ok",
+  "vendedor": "KLASSEY",
   "de": 289.0,
   "por": 274.54,
   "parcelas": "12x R$ 26,86",
@@ -663,6 +699,7 @@
  },
  "https://meli.la/2Lpz6Ad": {
   "status": "ok",
+  "vendedor": "Lipx",
   "de": 299.8,
   "por": 234.9,
   "obs": "R$ 220,81 no Pix",
@@ -672,6 +709,7 @@
  },
  "https://meli.la/23Z2SFc": {
   "status": "ok",
+  "vendedor": "Lipx",
   "de": 369.9,
   "por": 266.9,
   "parcelas": "12x R$ 26,11",
@@ -681,6 +719,7 @@
  },
  "https://meli.la/2hfFq53": {
   "status": "ok",
+  "vendedor": "Lipx",
   "de": 214.9,
   "por": 147.9,
   "nome": "Sabah Al Ward",
@@ -689,6 +728,7 @@
  },
  "https://meli.la/2ku6eGG": {
   "status": "ok",
+  "vendedor": "Lipx",
   "de": 325.99,
   "por": 162.99,
   "nome": "Attar Al Wesal",
@@ -703,6 +743,7 @@
  },
  "https://meli.la/12soRzw": {
   "status": "ok",
+  "vendedor": "BREUTRONIC",
   "por": 362.74,
   "parcelas": "12x R$ 35,49",
   "nome": "Turathi Blue",
@@ -723,6 +764,7 @@
  },
  "https://meli.la/2eMn5ey": {
   "status": "ok",
+  "vendedor": "KLASSEY",
   "de": 427.14,
   "por": 297.9,
   "parcelas": "12x R$ 29,14",
@@ -751,6 +793,7 @@
  },
  "https://meli.la/1jaBvJE": {
   "status": "ok",
+  "vendedor": "Auma Perfumaria",
   "de": 699.85,
   "por": 594.87,
   "parcelas": "10x R$ 59,49 sem juros",
@@ -760,6 +803,7 @@
  },
  "https://meli.la/12dzq6P": {
   "status": "ok",
+  "vendedor": "Mugler",
   "de": 1479.0,
   "por": 882.09,
   "parcelas": "10x R$ 88,21 sem juros",
@@ -776,6 +820,7 @@
  },
  "https://meli.la/2sSJJGD": {
   "status": "ok",
+  "vendedor": "Lancôme",
   "de": 599.0,
   "por": 332.03,
   "parcelas": "6x R$ 55,34 sem juros",
@@ -792,6 +837,7 @@
  },
  "https://meli.la/1maVSZF": {
   "status": "ok",
+  "vendedor": "Lancôme",
   "de": 1249.0,
   "por": 689.83,
   "parcelas": "10x R$ 68,98 sem juros",
@@ -802,6 +848,7 @@
  },
  "https://meli.la/1SckMmz": {
   "status": "ok",
+  "vendedor": "Lancôme",
   "de": 1569.0,
   "por": 871.84,
   "parcelas": "10x R$ 87,18 sem juros",
@@ -812,6 +859,7 @@
  },
  "https://meli.la/2Nv7wKU": {
   "status": "ok",
+  "vendedor": "Época Cosméticos",
   "por": 814.31,
   "parcelas": "10x R$ 81,43 sem juros",
   "nome": "Acqua di Giò",
@@ -838,6 +886,7 @@
  },
  "https://meli.la/25QXvy5": {
   "status": "ok",
+  "vendedor": "Kassio Perfumaria",
   "de": 1119.0,
   "por": 816.87,
   "parcelas": "10x R$ 81,69 sem juros",
@@ -862,6 +911,7 @@
  },
  "https://meli.la/2ioWsXc": {
   "status": "ok",
+  "vendedor": "KID'S LIFE",
   "de": 299.0,
   "por": 215.28,
   "parcelas": "12x R$ 21,31",
@@ -895,6 +945,7 @@
  },
  "https://meli.la/1AWcsrZ": {
   "status": "ok",
+  "vendedor": "Rabanne",
   "de": 769.0,
   "por": 581.83,
   "parcelas": "12x R$ 56,26",
@@ -947,6 +998,7 @@
  },
  "https://meli.la/1AN7EeB": {
   "status": "ok",
+  "vendedor": "GLAM PERFUMES",
   "de": 1159.0,
   "por": 700.0,
   "parcelas": "10x R$ 70 sem juros",
@@ -965,6 +1017,7 @@
  },
  "https://meli.la/2yyc7JQ": {
   "status": "ok",
+  "vendedor": "Rabanne",
   "de": 899.0,
   "por": 728.19,
   "parcelas": "12x R$ 70,42",
@@ -974,6 +1027,7 @@
  },
  "https://meli.la/2mNU9Xz": {
   "status": "ok",
+  "vendedor": "Rabanne",
   "de": 698.85,
   "por": 489.19,
   "parcelas": "9x R$ 54,35 sem juros",
@@ -992,6 +1046,7 @@
  },
  "https://meli.la/1Dc7gBV": {
   "status": "ok",
+  "vendedor": "Rabanne",
   "de": 1159.0,
   "por": 811.89,
   "parcelas": "10x R$ 81,19 sem juros",
@@ -1001,6 +1056,7 @@
  },
  "https://meli.la/1RwbLHm": {
   "status": "ok",
+  "vendedor": "Rabanne",
   "de": 928.85,
   "por": 696.63,
   "parcelas": "12x R$ 67,36",
@@ -1010,6 +1066,7 @@
  },
  "https://meli.la/32s9fo8": {
   "status": "ok",
+  "vendedor": "Rabanne",
   "de": 1249.0,
   "por": 774.38,
   "parcelas": "12x R$ 74,88",
@@ -1019,6 +1076,7 @@
  },
  "https://meli.la/2vatz1B": {
   "status": "ok",
+  "vendedor": "Rabanne",
   "de": 698.85,
   "por": 377.99,
   "parcelas": "12x R$ 36,98",
@@ -1042,6 +1100,7 @@
  },
  "https://meli.la/14fgsrM": {
   "status": "ok",
+  "vendedor": "Lipx",
   "de": 324.9,
   "por": 219.9,
   "parcelas": "12x R$ 21,77",
@@ -1065,6 +1124,7 @@
  },
  "https://meli.la/2ofRbLC": {
   "status": "ok",
+  "vendedor": "Lipx",
   "de": 719.9,
   "por": 338.35,
   "parcelas": "12x R$ 33,10",
@@ -1097,6 +1157,7 @@
  },
  "https://meli.la/1ovyrk8": {
   "status": "ok",
+  "vendedor": "KLASSEY",
   "de": 489.9,
   "por": 269.74,
   "parcelas": "12x R$ 26,39",
@@ -1106,6 +1167,7 @@
  },
  "https://meli.la/2pG7bgn": {
   "status": "ok",
+  "vendedor": "KLASSEY",
   "de": 199.0,
   "por": 159.9,
   "nome": "Sabah Al Ward Sugar",
@@ -1128,6 +1190,7 @@
  },
  "https://meli.la/1i1MwDR": {
   "status": "ok",
+  "vendedor": "KLASSEY",
   "de": 429.9,
   "por": 286.9,
   "parcelas": "12x R$ 28,07",
@@ -1137,6 +1200,7 @@
  },
  "https://meli.la/1PXkWQX": {
   "status": "ok",
+  "vendedor": "Barbours Beauty",
   "de": 74.9,
   "por": 59.9,
   "parcelas": "2x R$ 29,95 sem juros",
@@ -1146,6 +1210,7 @@
  },
  "https://meli.la/2rcUja9": {
   "status": "ok",
+  "vendedor": "KLASSEY",
   "de": 544.9,
   "por": 459.9,
   "parcelas": "12x R$ 44,47",
@@ -1163,6 +1228,7 @@
  },
  "https://meli.la/22s9mrb": {
   "status": "ok",
+  "vendedor": "Lattafa",
   "de": 499.9,
   "por": 321.94,
   "parcelas": "12x R$ 31,49",
@@ -1178,6 +1244,7 @@
  },
  "https://meli.la/1Z69Wxk": {
   "status": "ok",
+  "vendedor": "Rocha Importados",
   "de": 268.9,
   "por": 224.99,
   "parcelas": "12x R$ 22,27",
@@ -1195,6 +1262,7 @@
  },
  "https://meli.la/176Gwjd": {
   "status": "ok",
+  "vendedor": "Kassio Perfumaria",
   "de": 1089.0,
   "por": 794.97,
   "parcelas": "10x R$ 79,50 sem juros",
@@ -1224,6 +1292,7 @@
  },
  "https://meli.la/2VybkuP": {
   "status": "ok",
+  "vendedor": "Lipx",
   "de": 309.9,
   "por": 189.0,
   "parcelas": "12x R$ 18,71",
@@ -1233,6 +1302,7 @@
  },
  "https://meli.la/2jKLrs2": {
   "status": "ok",
+  "vendedor": "KLASSEY",
   "de": 267.9,
   "por": 217.9,
   "parcelas": "12x R$ 21,57",
@@ -1242,6 +1312,7 @@
  },
  "https://meli.la/1MvYiY9": {
   "status": "ok",
+  "vendedor": "WATHIQ PARFUMS",
   "de": 308.91,
   "por": 172.0,
   "parcelas": "12x R$ 17",
@@ -1261,6 +1332,7 @@
  },
  "https://meli.la/1HRw4Zw": {
   "status": "ok",
+  "vendedor": "KLASSEY",
   "de": 441.43,
   "por": 309.0,
   "parcelas": "12x R$ 30,23",
@@ -1270,6 +1342,7 @@
  },
  "https://meli.la/1YBmWf6": {
   "status": "ok",
+  "vendedor": "KLASSEY",
   "de": 329.9,
   "por": 270.9,
   "parcelas": "12x R$ 26,50",
@@ -1279,6 +1352,7 @@
  },
  "https://meli.la/18FSjak": {
   "status": "ok",
+  "vendedor": "KLASSEY",
   "de": 427.14,
   "por": 247.4,
   "parcelas": "12x R$ 24,49",
@@ -1296,6 +1370,7 @@
  },
  "https://meli.la/2LiV6j7": {
   "status": "ok",
+  "vendedor": "KLASSEY",
   "de": 377.88,
   "por": 338.39,
   "parcelas": "12x R$ 33,10",
@@ -1311,6 +1386,7 @@
  },
  "https://meli.la/17QVS4e": {
   "status": "ok",
+  "vendedor": "Auma Perfumaria",
   "de": 808.85,
   "por": 486.85,
   "parcelas": "12x R$ 47,08",
@@ -1348,6 +1424,7 @@
  },
  "https://meli.la/2tBJRyE": {
   "status": "ok",
+  "vendedor": "Carolina Herrera",
   "por": 1028.0,
   "parcelas": "12x R$ 99,88",
   "nome": "212 VIP Men",
@@ -1356,6 +1433,7 @@
  },
  "https://meli.la/1di85mD": {
   "status": "ok",
+  "vendedor": "Carolina Herrera",
   "por": 508.9,
   "parcelas": "10x R$ 50,89 sem juros",
   "nome": "212 VIP Men",
@@ -1364,6 +1442,7 @@
  },
  "https://meli.la/142iuRi": {
   "status": "ok",
+  "vendedor": "Carolina Herrera",
   "de": 1048.0,
   "por": 692.24,
   "parcelas": "10x R$ 69,22 sem juros",
@@ -1373,6 +1452,7 @@
  },
  "https://meli.la/26zmBvo": {
   "status": "ok",
+  "vendedor": "Carolina Herrera",
   "de": 758.85,
   "por": 675.37,
   "parcelas": "12x R$ 65,31",
@@ -1382,6 +1462,7 @@
  },
  "https://meli.la/2LNLeky": {
   "status": "ok",
+  "vendedor": "Carolina Herrera",
   "de": 1013.0,
   "por": 709.9,
   "parcelas": "10x R$ 70,99 sem juros",
@@ -1391,6 +1472,7 @@
  },
  "https://meli.la/1s6q9gy": {
   "status": "ok",
+  "vendedor": "Carolina Herrera",
   "por": 538.85,
   "parcelas": "10x R$ 53,89 sem juros",
   "nome": "Very Good Girl",
@@ -1399,6 +1481,7 @@
  },
  "https://meli.la/1opbrRo": {
   "status": "ok",
+  "vendedor": "Carolina Herrera",
   "por": 848.85,
   "parcelas": "12x R$ 82,08",
   "nome": "Very Good Girl Elixir",
@@ -1407,6 +1490,7 @@
  },
  "https://meli.la/1kiwG5x": {
   "status": "ok",
+  "vendedor": "Carolina Herrera",
   "por": 578.85,
   "parcelas": "10x R$ 57,89 sem juros",
   "nome": "Very Good Girl Elixir",
@@ -1415,6 +1499,7 @@
  },
  "https://meli.la/1KkoYxm": {
   "status": "ok",
+  "vendedor": "Carolina Herrera",
   "de": 1078.0,
   "por": 679.67,
   "parcelas": "10x R$ 67,97 sem juros",
@@ -1424,6 +1509,7 @@
  },
  "https://meli.la/2gahZSu": {
   "status": "ok",
+  "vendedor": "Carolina Herrera",
   "de": 578.85,
   "por": 457.28,
   "parcelas": "9x R$ 50,81 sem juros",
@@ -1433,6 +1519,7 @@
  },
  "https://meli.la/2EaXXYu": {
   "status": "ok",
+  "vendedor": "Carolina Herrera",
   "de": 1208.0,
   "por": 846.19,
   "parcelas": "10x R$ 84,62 sem juros",
@@ -1442,6 +1529,7 @@
  },
  "https://meli.la/1GwwUvP": {
   "status": "ok",
+  "vendedor": "Carolina Herrera",
   "de": 558.85,
   "por": 497.37,
   "parcelas": "9x R$ 55,26 sem juros",
@@ -1451,6 +1539,7 @@
  },
  "https://meli.la/1CfbCnh": {
   "status": "ok",
+  "vendedor": "Carolina Herrera",
   "de": 1038.0,
   "por": 644.08,
   "parcelas": "10x R$ 64,41 sem juros",
@@ -1460,6 +1549,7 @@
  },
  "https://meli.la/2Rcv9xA": {
   "status": "ok",
+  "vendedor": "Carolina Herrera",
   "de": 788.85,
   "por": 662.63,
   "parcelas": "10x R$ 66,26 sem juros",
@@ -1469,6 +1559,7 @@
  },
  "https://meli.la/2CWiK8Z": {
   "status": "ok",
+  "vendedor": "Carolina Herrera",
   "de": 1048.0,
   "por": 648.99,
   "parcelas": "10x R$ 64,90 sem juros",
@@ -1478,6 +1569,7 @@
  },
  "https://meli.la/15vXRLs": {
   "status": "ok",
+  "vendedor": "Carolina Herrera",
   "por": 628.85,
   "parcelas": "10x R$ 62,89 sem juros",
   "nome": "CH Men",
@@ -1486,6 +1578,7 @@
  },
  "https://meli.la/2s1WFP7": {
   "status": "ok",
+  "vendedor": "Rabanne",
   "de": 868.85,
   "por": 556.06,
   "parcelas": "10x R$ 55,61 sem juros",
@@ -1495,6 +1588,7 @@
  },
  "https://meli.la/2EejRWr": {
   "status": "ok",
+  "vendedor": "Rabanne",
   "de": 498.9,
   "por": 379.0,
   "parcelas": "7x R$ 54,14 sem juros",
@@ -1504,6 +1598,7 @@
  },
  "https://meli.la/341kfh6": {
   "status": "ok",
+  "vendedor": "Rabanne",
   "de": 1168.0,
   "por": 864.94,
   "parcelas": "12x R$ 83,64",
@@ -1513,6 +1608,7 @@
  },
  "https://meli.la/1EisWty": {
   "status": "ok",
+  "vendedor": "Rabanne",
   "de": 729.85,
   "por": 576.58,
   "parcelas": "10x R$ 57,66 sem juros",
@@ -1522,6 +1618,7 @@
  },
  "https://meli.la/14PqpG3": {
   "status": "ok",
+  "vendedor": "Armani Beauty",
   "de": 1249.0,
   "por": 785.88,
   "parcelas": "10x R$ 78,59 sem juros",
@@ -1538,6 +1635,7 @@
  },
  "https://meli.la/24pswDv": {
   "status": "ok",
+  "vendedor": "Armani Beauty",
   "de": 649.0,
   "por": 400.88,
   "parcelas": "8x R$ 50,11 sem juros",
@@ -1548,6 +1646,7 @@
  },
  "https://meli.la/2aCbgsX": {
   "status": "ok",
+  "vendedor": "Armani Beauty",
   "de": 1089.0,
   "por": 601.78,
   "parcelas": "10x R$ 60,18 sem juros",
@@ -1558,6 +1657,7 @@
  },
  "https://meli.la/2WPhNkX": {
   "status": "ok",
+  "vendedor": "Armani Beauty",
   "de": 589.0,
   "por": 405.0,
   "parcelas": "8x R$ 50,62 sem juros",
@@ -1568,6 +1668,7 @@
  },
  "https://meli.la/1yQBptv": {
   "status": "ok",
+  "vendedor": "Jean Paul Gaultier",
   "de": 928.85,
   "por": 630.68,
   "parcelas": "12x R$ 60,99",
@@ -1577,6 +1678,7 @@
  },
  "https://meli.la/1W27awo": {
   "status": "ok",
+  "vendedor": "Jean Paul Gaultier",
   "de": 518.85,
   "por": 353.0,
   "parcelas": "12x R$ 34,53",
@@ -1586,6 +1688,7 @@
  },
  "https://meli.la/1Zw5onQ": {
   "status": "ok",
+  "vendedor": "Jean Paul Gaultier",
   "de": 978.85,
   "por": 783.08,
   "parcelas": "12x R$ 75,72",
@@ -1595,6 +1698,7 @@
  },
  "https://meli.la/2sesCnh": {
   "status": "ok",
+  "vendedor": "Jean Paul Gaultier",
   "de": 498.85,
   "por": 435.52,
   "parcelas": "8x R$ 54,44 sem juros",
@@ -1604,6 +1708,7 @@
  },
  "https://meli.la/1Jc8S4D": {
   "status": "ok",
+  "vendedor": "Jean Paul Gaultier",
   "de": 778.85,
   "por": 623.07,
   "parcelas": "10x R$ 62,31 sem juros",
@@ -1613,6 +1718,7 @@
  },
  "https://meli.la/1UvHM1A": {
   "status": "ok",
+  "vendedor": "Jean Paul Gaultier",
   "por": 509.9,
   "parcelas": "10x R$ 50,99 sem juros",
   "nome": "Le Male",
@@ -1627,6 +1733,7 @@
  },
  "https://meli.la/2P53aPb": {
   "status": "ok",
+  "vendedor": "Azzaro",
   "de": 929.0,
   "por": 580.68,
   "parcelas": "10x R$ 58,07 sem juros",
@@ -1637,6 +1744,7 @@
  },
  "https://meli.la/2ARMs8Q": {
   "status": "ok",
+  "vendedor": "Azzaro",
   "de": 1099.0,
   "por": 735.99,
   "parcelas": "10x R$ 73,60 sem juros",
@@ -1647,6 +1755,7 @@
  },
  "https://meli.la/29LU2SA": {
   "status": "ok",
+  "vendedor": "Azzaro",
   "de": 819.0,
   "por": 799.9,
   "parcelas": "10x R$ 79,99 sem juros",
@@ -1657,6 +1766,7 @@
  },
  "https://meli.la/1HP4Gig": {
   "status": "ok",
+  "vendedor": "Lancôme",
   "de": 1209.0,
   "por": 670.94,
   "parcelas": "10x R$ 67,09 sem juros",
@@ -1667,6 +1777,7 @@
  },
  "https://meli.la/1t1qtMD": {
   "status": "ok",
+  "vendedor": "Lancôme",
   "de": 579.0,
   "por": 358.57,
   "parcelas": "7x R$ 51,22 sem juros",
@@ -1683,6 +1794,7 @@
  },
  "https://meli.la/1tCEY5G": {
   "status": "ok",
+  "vendedor": "Lipx",
   "de": 253.9,
   "por": 192.96,
   "parcelas": "12x R$ 19,10",
