@@ -1364,7 +1364,7 @@ _FEM_NA = [
 ]
 _FEM_IM = [
     _f("Dolce & Gabbana", "Light Blue", "light_blue", "Eau de Toilette · 100 ml", "Limão siciliano, maçã e bambu.",
-       "Limão siciliano, maçã, campânula, bambu, jasmim, rosa branca, cedro, almíscar, âmbar",
+       "Limão siciliano, maçã Granny Smith, cedro, campânula, jasmim, bambu, rosa, almíscar, âmbar",
        "Dia a dia, trabalho e calor", "https://meli.la/1Sj9agJ", "Rocha Importados", ["Nota 4,9 · +1.000 vendidos", "Loja oficial Rocha Importados · +50 mil vendas"]),
 ]
 PERFUMES.extend(_FEM_AR + _FEM_NA + _FEM_IM)
@@ -1380,6 +1380,41 @@ PRINCIPAL_EXTRA.update({"Yara": "gourmand", "Yara Tous": "gourmand", "Ameerati":
 VENDEDOR["Yara"] = ("RVIMPORTADORA", "lider")
 CONFIANCA["Yara"] = ["+5 mil vendidos", "MercadoLíder RVIMPORTADORA · +10 mil vendas", "NF-e verificada (nota fiscal)"]
 CONFIANCA["Fakhar Rose"] = ["Nota 4,8 · +1.000 vendidos", "Loja oficial Lipx · +100 mil vendas", "NF-e verificada (nota fiscal)"]
+
+
+# 29/12: originais de loja oficial (fotos mandadas pelo Caio, aprovados por ele). Notas: Fragrantica. Links abertos e vendedor conferido.
+_KAS = ["Loja oficial Kassio Perfumaria · +10 mil vendas"]
+_FOTOS29 = [
+    _o("Versace", "Dylan Blue Pour Femme", "dylan_blue_f", "Eau de Parfum · 30 ou 100 ml", "Maçã verde, groselha preta e rosa.",
+       "Maçã Granny Smith, groselha preta, trevo-branco, myosotis, shissô, pêssego, petalia, rosa, rosa mosqueta, jasmim, almíscar, madeiras brancas, patchouli, styrax",
+       "Dia a dia, trabalho e encontros", "feminino", [("100 ml", "https://meli.la/1eBBWVY"), ("30 ml", "https://meli.la/1iF8nYk")]),
+    _o("Versace", "Crystal Emerald", "crystal_emerald", "Eau de Parfum · 30 ou 50 ml", "Pêssego, framboesa e fava tonka.",
+       "Bergamota, pêssego, pimenta rosa, botão de rosa, sorbet, jasmim, framboesa, almíscar branco, incenso, fava tonka",
+       "Dia a dia, encontros e passeios", "feminino", [("50 ml", "https://meli.la/2W8KZCG"), ("30 ml", "https://meli.la/1tDGVK2")]),
+    _o("Hermès", "Terre d'Hermès", "terre_hermes", "Eau de Toilette · 50 ou 100 ml", "Laranja, pimenta e vetiver.",
+       "Laranja, toranja, pimenta, pelargônio, sílex, vetiver, cedro, patchouli, benjoim",
+       "Trabalho, dia a dia e encontros", "masculino", [("100 ml", "https://meli.la/1m3H8nG"), ("50 ml", "https://meli.la/1yCEwQf")]),
+    _o("Hermès", "Barénia", "barenia", "Eau de Parfum · 30 ou 100 ml", "Bergamota, lírio e patchouli.",
+       "Fruta do milagre, bergamota, lírio-do-brejo, patchouli, akigalawood, carvalho",
+       "Trabalho, encontros e eventos", "feminino", [("100 ml", "https://meli.la/2GsexSm"), ("30 ml", "https://meli.la/1uYE6xu")]),
+    _o("Hermès", "Barénia Intense", "barenia_intense", "Eau de Parfum Intense · 30 ml", "Couro, patchouli e carvalho.",
+       "Patchouli, couro, carvalho, lírio-do-brejo",
+       "Noite, encontros e dias frios", "feminino", [("30 ml", "https://meli.la/1YhtiUm")]),
+    _o("Hermès", "Barénia Pleine Fleur", "barenia_pleine", "Eau de Parfum · 100 ml", "Flor de laranjeira, lírio e patchouli.",
+       "Fruta do milagre, patchouli, lírio branco, flor de laranjeira",
+       "Dia a dia, trabalho e eventos", "feminino", [("100 ml", "https://meli.la/2QtBFGJ")]),
+]
+PERFUMES.extend(_FOTOS29)
+DESIGNERS = list(DESIGNERS) + [_x["nome"] for _x in _FOTOS29]
+_CONF29 = {"Dylan Blue Pour Femme": ("Bagatelle Perfumaria", ["Nota 5,0 no 100 ml · 4,5 no 30 ml", "Loja oficial Bagatelle Perfumaria · +50 mil vendas"]),
+           "Crystal Emerald": ("Auma Perfumaria", ["Nota 4,9 no 50 ml · 4,8 no 30 ml", "Loja oficial Auma Perfumaria · +10 mil vendas"]),
+           "Barénia Intense": ("Fran Makes", ["Nota 4,6", "Loja oficial Fran Makes · +1.000 vendas"])}
+for _x in _FOTOS29:
+    _v, _c = _CONF29.get(_x["nome"], ("Kassio Perfumaria", _KAS))
+    GENERO[_x["nome"]] = _x["genero"]; VENDEDOR[_x["nome"]] = (_v, "oficial")
+    CONFIANCA[_x["nome"]] = list(_c) + ["NF-e verificada (nota fiscal)"]
+PRINCIPAL_EXTRA.update({"Dylan Blue Pour Femme": "floral", "Crystal Emerald": "floral", "Terre d'Hermès": "amadeirado",
+                        "Barénia": "amadeirado", "Barénia Intense": "amadeirado", "Barénia Pleine Fleur": "floral"})
 
 
 cards = []

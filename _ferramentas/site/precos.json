@@ -1969,5 +1969,101 @@
   "nome": "Yara",
   "tamanho": "",
   "conferido": "2026-12-29T02:35"
+ },
+ "https://meli.la/1eBBWVY": {
+  "status": "ok",
+  "vendedor": "Bagatelle Perfumaria",
+  "de": 859.0,
+  "por": 674.92,
+  "parcelas": "10x R$ 67,49 sem juros",
+  "nome": "Dylan Blue Pour Femme",
+  "tamanho": "100 ml",
+  "conferido": "2026-12-29T02:55"
+ },
+ "https://meli.la/1iF8nYk": {
+  "status": "ok",
+  "vendedor": "Bagatelle Perfumaria",
+  "de": 489.0,
+  "por": 269.9,
+  "parcelas": "12x R$ 26,40",
+  "nome": "Dylan Blue Pour Femme",
+  "tamanho": "30 ml",
+  "conferido": "2026-12-29T02:55"
+ },
+ "https://meli.la/2W8KZCG": {
+  "status": "ok",
+  "vendedor": "Auma Perfumaria",
+  "de": 749.85,
+  "por": 528.0,
+  "parcelas": "10x R$ 52,80 sem juros",
+  "nome": "Crystal Emerald",
+  "tamanho": "50 ml",
+  "conferido": "2026-12-29T02:55"
+ },
+ "https://meli.la/1tDGVK2": {
+  "status": "ok",
+  "vendedor": "Auma Perfumaria",
+  "de": 529.85,
+  "por": 373.0,
+  "parcelas": "7x R$ 53,29 sem juros",
+  "nome": "Crystal Emerald",
+  "tamanho": "30 ml",
+  "conferido": "2026-12-29T02:55"
+ },
+ "https://meli.la/1m3H8nG": {
+  "status": "ok",
+  "vendedor": "Kassio Perfumaria",
+  "por": 812.0,
+  "parcelas": "10x R$ 81,20 sem juros",
+  "nome": "Terre d'Hermès",
+  "tamanho": "100 ml",
+  "conferido": "2026-12-29T02:55"
+ },
+ "https://meli.la/1yCEwQf": {
+  "status": "ok",
+  "vendedor": "Kassio Perfumaria",
+  "por": 644.0,
+  "parcelas": "10x R$ 64,40 sem juros",
+  "nome": "Terre d'Hermès",
+  "tamanho": "50 ml",
+  "conferido": "2026-12-29T02:55"
+ },
+ "https://meli.la/2GsexSm": {
+  "status": "ok",
+  "vendedor": "Kassio Perfumaria",
+  "de": 1169.0,
+  "por": 1005.0,
+  "parcelas": "10x R$ 100,53 sem juros",
+  "nome": "Barénia",
+  "tamanho": "100 ml",
+  "conferido": "2026-12-29T02:55"
+ },
+ "https://meli.la/1uYE6xu": {
+  "status": "ok",
+  "vendedor": "Kassio Perfumaria",
+  "por": 588.0,
+  "parcelas": "10x R$ 58,80 sem juros",
+  "nome": "Barénia",
+  "tamanho": "30 ml",
+  "conferido": "2026-12-29T02:55"
+ },
+ "https://meli.la/1YhtiUm": {
+  "status": "ok",
+  "vendedor": "Fran Makes",
+  "de": 859.0,
+  "por": 599.0,
+  "parcelas": "10x R$ 59,90 sem juros",
+  "nome": "Barénia Intense",
+  "tamanho": "30 ml",
+  "conferido": "2026-12-29T02:55"
+ },
+ "https://meli.la/2QtBFGJ": {
+  "status": "ok",
+  "vendedor": "Kassio Perfumaria",
+  "por": 1003.0,
+  "parcelas": "10x R$ 100,30 sem juros",
+  "nome": "Barénia Pleine Fleur",
+  "tamanho": "100 ml",
+  "conferido": "2026-12-29T02:55"
  }
 }
