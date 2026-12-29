@@ -655,13 +655,6 @@
   "tamanho": "",
   "conferido": "2026-12-27T13:19"
  },
- "https://meli.la/1TxyKBx": {
-  "status": "pausado",
-  "obs": "Anúncio em revisão",
-  "nome": "Yara",
-  "tamanho": "",
-  "conferido": "2026-12-09T12:51"
- },
  "https://meli.la/1BZvRi8": {
   "status": "ok",
   "vendedor": "Lipx",
@@ -1149,12 +1142,6 @@
   "tamanho": "",
   "conferido": "2026-12-14T13:25"
  },
- "https://meli.la/21wxU1A": {
-  "status": "pausado",
-  "nome": "Yara",
-  "tamanho": "",
-  "conferido": "2026-12-27T13:19"
- },
  "https://meli.la/1ovyrk8": {
   "status": "ok",
   "vendedor": "KLASSEY",
@@ -1379,10 +1366,14 @@
   "conferido": "2026-12-27T13:19"
  },
  "https://meli.la/2DL8EZf": {
-  "status": "quebrado",
+  "status": "ok",
+  "vendedor": "Lipx",
+  "de": 389.9,
+  "por": 242.04,
+  "parcelas": "12x R$ 23,96",
   "nome": "Fakhar Rose",
   "tamanho": "",
-  "conferido": "2026-12-27T13:19"
+  "conferido": "2026-12-29T02:20"
  },
  "https://meli.la/17QVS4e": {
   "status": "ok",
@@ -1815,5 +1806,168 @@
   "nome": "Island",
   "tamanho": "",
   "conferido": "2026-12-27T13:19"
+ },
+ "https://meli.la/31u7nY2": {
+  "status": "ok",
+  "vendedor": "Lipx",
+  "de": 258.9,
+  "por": 176.36,
+  "parcelas": "12x R$ 17,43",
+  "nome": "Yara Tous",
+  "tamanho": "",
+  "conferido": "2026-12-29T02:20"
+ },
+ "https://meli.la/1UFLi51": {
+  "status": "ok",
+  "vendedor": "WATHIQ PARFUMS",
+  "de": 254.36,
+  "por": 144.9,
+  "parcelas": "12x R$ 14,32",
+  "nome": "Ameerati",
+  "tamanho": "",
+  "conferido": "2026-12-29T02:20"
+ },
+ "https://meli.la/25vDBj1": {
+  "status": "ok",
+  "vendedor": "Lipx",
+  "de": 249.9,
+  "por": 194.9,
+  "parcelas": "12x R$ 19,29",
+  "nome": "Sakeena",
+  "tamanho": "",
+  "conferido": "2026-12-29T02:20"
+ },
+ "https://meli.la/1qri7kV": {
+  "status": "ok",
+  "vendedor": "Lipx",
+  "de": 358.9,
+  "por": 214.9,
+  "parcelas": "12x R$ 21,27",
+  "nome": "Sabah Al Ward Garden of Eden",
+  "tamanho": "",
+  "conferido": "2026-12-29T02:20"
+ },
+ "https://meli.la/33Bauy9": {
+  "status": "ok",
+  "vendedor": "GRIFES & ESTILO",
+  "de": 349.89,
+  "por": 241.04,
+  "nome": "Mayar Natural Intense",
+  "tamanho": "",
+  "conferido": "2026-12-29T02:20"
+ },
+ "https://meli.la/15UvE3S": {
+  "status": "ok",
+  "vendedor": "WATHIQ PARFUMS",
+  "de": 450.0,
+  "por": 229.9,
+  "nome": "Victoria",
+  "tamanho": "",
+  "conferido": "2026-12-29T02:20"
+ },
+ "https://meli.la/2ebM96V": {
+  "status": "ok",
+  "vendedor": "Mm Santos",
+  "por": 299.0,
+  "parcelas": "12x R$ 29,25",
+  "nome": "Delilah Blanc",
+  "tamanho": "",
+  "conferido": "2026-12-29T02:20"
+ },
+ "https://meli.la/1Sj9agJ": {
+  "status": "ok",
+  "vendedor": "Rocha Importados",
+  "de": 545.9,
+  "por": 440.9,
+  "nome": "Light Blue",
+  "tamanho": "",
+  "conferido": "2026-12-29T02:20"
+ },
+ "https://meli.la/2QcziM4": {
+  "status": "ok",
+  "vendedor": "WATHIQ PARFUMS",
+  "de": 236.18,
+  "por": 139.9,
+  "parcelas": "12x R$ 13,83",
+  "nome": "Watani Purple Intense",
+  "tamanho": "",
+  "conferido": "2026-12-29T02:20"
+ },
+ "https://meli.la/1bVFHrW": {
+  "status": "ok",
+  "vendedor": "WATHIQ PARFUMS",
+  "de": 307.09,
+  "por": 199.9,
+  "parcelas": "12x R$ 19,79",
+  "nome": "Bade'e Al Oud Noble Blush",
+  "tamanho": "",
+  "conferido": "2026-12-29T02:20"
+ },
+ "https://meli.la/22yAndm": {
+  "status": "ok",
+  "vendedor": "ALTIVEZ COSMÉTICOS",
+  "de": 174.9,
+  "por": 134.99,
+  "parcelas": "12x R$ 13,34",
+  "nome": "Floratta Red",
+  "tamanho": "",
+  "conferido": "2026-12-29T02:20"
+ },
+ "https://meli.la/2U1BSTB": {
+  "status": "ok",
+  "vendedor": "Clube Rosa",
+  "de": 215.0,
+  "por": 123.04,
+  "nome": "Floratta Flores Secretas",
+  "tamanho": "",
+  "conferido": "2026-12-29T02:20"
+ },
+ "https://meli.la/2EF6rWM": {
+  "status": "ok",
+  "vendedor": "Natura",
+  "de": 185.9,
+  "por": 113.39,
+  "parcelas": "4x R$ 28,35 sem juros",
+  "nome": "Luna Força",
+  "tamanho": "",
+  "conferido": "2026-12-29T02:20"
+ },
+ "https://meli.la/2Yv4rRD": {
+  "status": "ok",
+  "vendedor": "Natura",
+  "de": 189.9,
+  "por": 117.73,
+  "nome": "Kaiak Ultra Feminino",
+  "tamanho": "",
+  "conferido": "2026-12-29T02:20"
+ },
+ "https://meli.la/2DTtWKx": {
+  "status": "ok",
+  "vendedor": "Natura",
+  "de": 329.9,
+  "por": 230.93,
+  "parcelas": "6x R$ 38,49 sem juros",
+  "nome": "Una Brilho",
+  "tamanho": "",
+  "conferido": "2026-12-29T02:20"
+ },
+ "https://meli.la/2fCodgU": {
+  "status": "ok",
+  "vendedor": "Donzelas",
+  "de": 149.0,
+  "por": 141.55,
+  "parcelas": "4x R$ 35,39 sem juros",
+  "nome": "Obsessed",
+  "tamanho": "",
+  "conferido": "2026-12-29T02:20"
+ },
+ "https://meli.la/1gwfCz4": {
+  "status": "ok",
+  "vendedor": "RVIMPORTADORA",
+  "de": 319.0,
+  "por": 222.13,
+  "nome": "Yara",
+  "tamanho": "",
+  "conferido": "2026-12-29T02:35"
  }
 }

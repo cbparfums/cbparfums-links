@@ -506,13 +506,6 @@
 },
 {
 "data": "2026-12-03",
-"url": "https://meli.la/1TxyKBx",
-"por": 228.38,
-"de": 258.9,
-"status": "ok"
-},
-{
-"data": "2026-12-03",
 "url": "https://meli.la/1YwrRyZ",
 "por": 274.54,
 "de": 289,
@@ -719,13 +712,6 @@
 "url": "https://meli.la/1TnxTyQ",
 "por": 139,
 "de": null,
-"status": "ok"
-},
-{
-"data": "2026-12-04",
-"url": "https://meli.la/1TxyKBx",
-"por": 228.38,
-"de": 258.9,
 "status": "ok"
 },
 {
@@ -1573,13 +1559,6 @@
 "url": "https://meli.la/1TnxTyQ",
 "por": 149.9,
 "de": null,
-"status": "ok"
-},
-{
-"data": "2026-12-05",
-"url": "https://meli.la/1TxyKBx",
-"por": 228.38,
-"de": 258.9,
 "status": "ok"
 },
 {
@@ -2561,13 +2540,6 @@
 "por": 149.9,
 "de": null,
 "status": "ok"
-},
-{
-"data": "2026-12-09",
-"url": "https://meli.la/1TxyKBx",
-"por": null,
-"de": null,
-"status": "pausado"
 },
 {
 "data": "2026-12-09",
@@ -8952,5 +8924,131 @@
 "por": null,
 "de": null,
 "status": "quebrado"
+},
+{
+"data": "2026-12-29",
+"url": "https://meli.la/31u7nY2",
+"por": 176.36,
+"de": 258.9,
+"status": "ok"
+},
+{
+"data": "2026-12-29",
+"url": "https://meli.la/1UFLi51",
+"por": 144.9,
+"de": 254.36,
+"status": "ok"
+},
+{
+"data": "2026-12-29",
+"url": "https://meli.la/25vDBj1",
+"por": 194.9,
+"de": 249.9,
+"status": "ok"
+},
+{
+"data": "2026-12-29",
+"url": "https://meli.la/2DL8EZf",
+"por": 242.04,
+"de": 389.9,
+"status": "ok"
+},
+{
+"data": "2026-12-29",
+"url": "https://meli.la/1qri7kV",
+"por": 214.9,
+"de": 358.9,
+"status": "ok"
+},
+{
+"data": "2026-12-29",
+"url": "https://meli.la/33Bauy9",
+"por": 241.04,
+"de": 349.89,
+"status": "ok"
+},
+{
+"data": "2026-12-29",
+"url": "https://meli.la/15UvE3S",
+"por": 229.9,
+"de": 450.0,
+"status": "ok"
+},
+{
+"data": "2026-12-29",
+"url": "https://meli.la/2ebM96V",
+"por": 299.0,
+"de": null,
+"status": "ok"
+},
+{
+"data": "2026-12-29",
+"url": "https://meli.la/1Sj9agJ",
+"por": 440.9,
+"de": 545.9,
+"status": "ok"
+},
+{
+"data": "2026-12-29",
+"url": "https://meli.la/2QcziM4",
+"por": 139.9,
+"de": 236.18,
+"status": "ok"
+},
+{
+"data": "2026-12-29",
+"url": "https://meli.la/1bVFHrW",
+"por": 199.9,
+"de": 307.09,
+"status": "ok"
+},
+{
+"data": "2026-12-29",
+"url": "https://meli.la/22yAndm",
+"por": 134.99,
+"de": 174.9,
+"status": "ok"
+},
+{
+"data": "2026-12-29",
+"url": "https://meli.la/2U1BSTB",
+"por": 123.04,
+"de": 215.0,
+"status": "ok"
+},
+{
+"data": "2026-12-29",
+"url": "https://meli.la/2EF6rWM",
+"por": 113.39,
+"de": 185.9,
+"status": "ok"
+},
+{
+"data": "2026-12-29",
+"url": "https://meli.la/2Yv4rRD",
+"por": 117.73,
+"de": 189.9,
+"status": "ok"
+},
+{
+"data": "2026-12-29",
+"url": "https://meli.la/2DTtWKx",
+"por": 230.93,
+"de": 329.9,
+"status": "ok"
+},
+{
+"data": "2026-12-29",
+"url": "https://meli.la/2fCodgU",
+"por": 141.55,
+"de": 149.0,
+"status": "ok"
+},
+{
+"data": "2026-12-29",
+"url": "https://meli.la/1gwfCz4",
+"por": 222.13,
+"de": 319.0,
+"status": "ok"
 }
 ]

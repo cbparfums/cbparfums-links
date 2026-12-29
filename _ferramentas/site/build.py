@@ -129,9 +129,9 @@ PERFUMES = [
         "nome": "Yara",
         "tipo": "Eau de Parfum · 100 ml",
         "frase": "Doce, cremoso e atalcado.",
-        "notas": "Orquídea, frutas tropicais, baunilha",
+        "notas": "Orquídea, heliotrópio, tangerina, frutas tropicais, baunilha, almíscar, sândalo",
         "ocasiao": "Dia a dia, primavera e verão",
-        "link": "https://meli.la/21wxU1A",
+        "link": "https://meli.la/1gwfCz4",
         "img": open(f"{DIR}/yara_b64.txt").read(),
         "genero": "feminino",
     },
@@ -678,8 +678,7 @@ OFERTAS = {  # descontos conferidos em 27/12 (só sem cupom/Pix, mínimo 20%, ma
 
 OCULTOS = {"Fervo Intenso", "Vibrato", "Salvo Intense",  # 09/12: fora a pedido do Caio
            "Hawas Black", "9pm Rebel", "Opulent Dubai",  # 13/12: pausado ou link quebrado
-           "Yara",  # 17/12: anúncio pausado
-           "Glitch", "Bareeq Al Dhahab", "Fakhar Rose", "Spectre Ghost", "Island",  # 27/12: link quebrado (abre a lista)
+           "Glitch", "Bareeq Al Dhahab", "Spectre Ghost", "Island",  # 27/12: link quebrado (abre a lista)
            "Essencial Sentir Intenso", "Essencial Sentir"}  # 27/12: link quebrado / anúncio pausado
 PERFUMES = [p for p in PERFUMES if p["nome"] not in OCULTOS]
 BTN_OF = '<button type="button" id="f-ofertas" data-f="ofertas" aria-pressed="false">Ofertas</button>' if OFERTAS else ''
@@ -1305,6 +1304,82 @@ for _x in _OFIC19:
     CONFIANCA[_x["nome"]] = ["Loja oficial " + {"Giorgio Armani": "Armani Beauty"}.get(_x["marca"], _x["marca"]) + " no Mercado Livre", "NF-e e garantia da marca"]
 LEMBRA["Hawas For Him"] = ("Lembra o", "Invictus", "Rabanne")  # Fragrantica: Invictus 1º (19/12)
 LEMBRA.pop("Qaed Al Fursan", None)  # Fragrantica: Aventus só em 14º (19/12)
+
+
+# 29/12: femininos novos (aprovados pelo Caio). Notas: Fragrantica. Links abertos e vendedor conferido em 29/12.
+def _f(marca, nome, img, tipo, frase, notas, ocasiao, link, vend, conf):
+    x = _a(marca, nome, img, tipo, frase, notas, ocasiao, link)
+    x["genero"] = "feminino"; GENERO[nome] = "feminino"
+    VENDEDOR[nome] = (vend, "oficial"); CONFIANCA[nome] = [c for c in conf if c] + ["NF-e verificada (nota fiscal)"]
+    return x
+_EDP = "Eau de Parfum · 100 ml"
+_FEM_AR = [
+    _f("Lattafa", "Yara Tous", "yara_tous", _EDP, "Manga, coco e maracujá.",
+       "Manga, coco, maracujá, jasmim, flor de laranjeira, heliotrópio, baunilha, almíscar, cashmeran",
+       "Dia a dia, verão e praia", "https://meli.la/31u7nY2", "Lipx", ["Nota 4,8 · +1.000 vendidos", "Loja oficial Lipx · +250 mil vendas"]),
+    _f("Al Wataniah", "Ameerati", "ameerati", _EDP, "Almíscar, verde e cítrico.",
+       "Almíscar, notas verdes, cítricos, notas herbais, notas amadeiradas, notas atalcadas, notas especiadas",
+       "Dia a dia, trabalho e passeios", "https://meli.la/1UFLi51", "WATHIQ PARFUMS", ["Nota 4,8 · +10 mil vendidos", "Loja oficial WATHIQ PARFUMS · +100 mil vendas"]),
+    _f("Lattafa", "Sakeena", "sakeena", _EDP, "Maracujá, framboesa e pralinê.",
+       "Maracujá, notas ozônicas, mandarina, framboesa, rosa, flor de laranjeira, sal marinho, toffee, pralinê, baunilha, almíscar",
+       "Noite, encontros e festas", "https://meli.la/25vDBj1", "Lipx", ["Nota 4,7 · +5 mil vendidos", "Loja oficial Lipx · +250 mil vendas"]),
+    _f("Al Wataniah", "Sabah Al Ward Garden of Eden", "sabah_garden", _EDP, "Floral, aquático e fresco.",
+       "Lótus azul, notas aquáticas, bergamota, notas frutadas, mandarina, lírio, íris, jasmim, jasmim-manga, baunilha, âmbar, sândalo, almíscar",
+       "Dia a dia, trabalho e calor", "https://meli.la/1qri7kV", "Lipx", ["Nota 4,8 · +1.000 vendidos", "Loja oficial Lipx · +250 mil vendas"]),
+    _f("Lattafa", "Mayar Natural Intense", "mayar_natural", _EDP, "Figo, melão e água de coco.",
+       "Tangerina verde, figo, melão, água de coco, lótus, lírio-d'água, jasmim, almíscar, ambroxan, baunilha, sândalo",
+       "Dia a dia, trabalho e calor", "https://meli.la/33Bauy9", "GRIFES & ESTILO", ["Loja oficial GRIFES & ESTILO · +10 mil vendas"]),
+    _f("Lattafa", "Victoria", "victoria", _EDP, "Torta de limão com merengue.",
+       "Torta de limão com merengue, néroli, baunilha",
+       "Dia a dia, encontros e passeios", "https://meli.la/15UvE3S", "WATHIQ PARFUMS", ["Nota 5,0 · +100 vendidos", "Loja oficial WATHIQ PARFUMS · +100 mil vendas"]),
+    _f("Maison Alhambra", "Delilah Blanc", "delilah_blanc", _EDP, "Pêssego branco e bergamota.",
+       "Bergamota, pêssego branco, mandarina, flor de laranjeira, vetiver, almíscar, baunilha",
+       "Dia a dia, trabalho e calor", "https://meli.la/2ebM96V", "Mm Santos", ["Loja oficial Mm Santos · +10 mil vendas"]),
+    _f("Al Wataniah", "Watani Purple Intense", "watani_purple", _EDP, "Frutas tropicais, doce e floral.",
+       "Frutas tropicais, notas herbais, notas doces, notas florais, almíscar, âmbar",
+       "Noite, encontros e eventos", "https://meli.la/2QcziM4", "WATHIQ PARFUMS", ["Nota 4,7 · +5 mil vendidos", "Loja oficial WATHIQ PARFUMS · +100 mil vendas"]),
+    _f("Lattafa", "Bade'e Al Oud Noble Blush", "noble_blush", _EDP, "Leite de rosas, merengue e amêndoa.",
+       "Leite de rosas, merengue, amêndoa, baunilha, almíscar, sândalo",
+       "Dia a dia, encontros e noite", "https://meli.la/1bVFHrW", "WATHIQ PARFUMS", ["Nota 4,8 · +5 mil vendidos", "Loja oficial WATHIQ PARFUMS · +100 mil vendas"]),
+]
+_FEM_NA = [
+    _f("O Boticário", "Floratta Red", "floratta_red", "Desodorante Colônia · 75 ml", "Maçã, frutas vermelhas e flores.",
+       "Bagas vermelhas, maçã, laranja, flor de laranjeira, tuberosa, violeta, lótus, chocolate amargo, âmbar, almíscar, sândalo, cedro",
+       "Dia a dia, trabalho e encontros", "https://meli.la/22yAndm", "ALTIVEZ COSMÉTICOS", ["Nota 4,9 · +50 mil vendidos", "Loja oficial ALTIVEZ COSMÉTICOS · +100 mil vendas"]),
+    _f("O Boticário", "Floratta Flores Secretas", "floratta_flores", "Desodorante Colônia · 75 ml", "Figo, frésia e framboesa.",
+       "Figo, toranja, laranja, maçã vermelha, frésia, flor de figueira, madeira de cashmere, cedro, framboesa, pêssego, almíscar, âmbar",
+       "Dia a dia, trabalho e passeios", "https://meli.la/2U1BSTB", "Clube Rosa", ["Nota 5,0 · +100 vendidos", "Loja oficial Clube Rosa · +100 mil vendas"]),
+    _f("Natura", "Luna Força", "luna_forca", "Desodorante Colônia · 75 ml", "Frutas, flores brancas e baunilha.",
+       "Ameixa, pimenta rosa, pêssego, framboesa, pera, maçã, paramela, flor de laranjeira, jasmim sambac, heliotrópio, gardênia, baunilha, âmbar, patchouli, benjoim, sândalo",
+       "Dia a dia, trabalho e encontros", "https://meli.la/2EF6rWM", "Natura", ["Nota 4,9 · +5 mil vendidos", "Loja oficial Natura · +1 milhão de vendas"]),
+    _f("Natura", "Kaiak Ultra Feminino", "kaiak_ultra_f", "Desodorante Colônia · 100 ml", "Aquoso, cítrico e limpo.",
+       "Notas aquosas, cítricos, anis, bergamota, aldeídos, lavanda, jasmim, rosa, violeta, almíscar, cashmeran, cedro, musgo, âmbar, sândalo",
+       "Dia a dia, trabalho e calor", "https://meli.la/2Yv4rRD", "Natura", ["Nota 4,8 · +1.000 vendidos", "Loja oficial Natura · +1 milhão de vendas"]),
+    _f("Natura", "Una Brilho", "una_brilho", "Deo Parfum · 75 ml", "Priprioca, flores brancas e cumarina.",
+       "Pimenta rosa, priprioca, flores brancas, cumarina, âmbar",
+       "Noite, encontros e festas", "https://meli.la/2DTtWKx", "Natura", ["Nota 4,9 · +10 mil vendidos", "Loja oficial Natura · +1 milhão de vendas"]),
+    _f("WePink", "Obsessed", "obsessed", "Desodorante Colônia · 100 ml", "Cereja, mel e caramelo.",
+       "Laranja sanguínea, cereja, mandarina, mel, gardênia, flor de laranjeira, pêssego, jasmim, ylang-ylang, caramelo, baunilha, patchouli, almíscar, cedro",
+       "Noite, festas e baladas", "https://meli.la/2fCodgU", "Donzelas", ["Nota 4,8 · +10 mil vendidos", "Loja oficial Donzelas · +10 mil vendas"]),
+]
+_FEM_IM = [
+    _f("Dolce & Gabbana", "Light Blue", "light_blue", "Eau de Toilette · 100 ml", "Limão siciliano, maçã e bambu.",
+       "Limão siciliano, maçã, campânula, bambu, jasmim, rosa branca, cedro, almíscar, âmbar",
+       "Dia a dia, trabalho e calor", "https://meli.la/1Sj9agJ", "Rocha Importados", ["Nota 4,9 · +1.000 vendidos", "Loja oficial Rocha Importados · +50 mil vendas"]),
+]
+PERFUMES.extend(_FEM_AR + _FEM_NA + _FEM_IM)
+ARABES = list(ARABES) + [_x["nome"] for _x in _FEM_AR]
+NACIONAIS = list(NACIONAIS) + [_x["nome"] for _x in _FEM_NA]
+DESIGNERS = list(DESIGNERS) + [_x["nome"] for _x in _FEM_IM]
+UNISSEX |= {"Ameerati", "Victoria"}  # compartilháveis no Fragrantica
+PRINCIPAL_EXTRA.update({"Yara": "gourmand", "Yara Tous": "gourmand", "Ameerati": "aromatico", "Sakeena": "gourmand", "Sabah Al Ward Garden of Eden": "aquatico",
+                        "Mayar Natural Intense": "aquatico", "Victoria": "gourmand", "Delilah Blanc": "citrico", "Watani Purple Intense": "floral",
+                        "Bade'e Al Oud Noble Blush": "gourmand", "Floratta Red": "floral", "Floratta Flores Secretas": "floral", "Luna Força": "floral",
+                        "Kaiak Ultra Feminino": "aquatico", "Una Brilho": "oriental", "Obsessed": "gourmand", "Light Blue": "citrico"})
+# Yara (RVIMPORTADORA, MercadoLíder) e Fakhar Rose (loja oficial Lipx) voltam em 29/12
+VENDEDOR["Yara"] = ("RVIMPORTADORA", "lider")
+CONFIANCA["Yara"] = ["+5 mil vendidos", "MercadoLíder RVIMPORTADORA · +10 mil vendas", "NF-e verificada (nota fiscal)"]
+CONFIANCA["Fakhar Rose"] = ["Nota 4,8 · +1.000 vendidos", "Loja oficial Lipx · +100 mil vendas", "NF-e verificada (nota fiscal)"]
 
 
 cards = []
