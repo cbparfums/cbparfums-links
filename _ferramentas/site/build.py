@@ -121,7 +121,7 @@ PERFUMES = [
         "frase": "Floral, frutado e intenso.",
         "notas": "Maçã, buquê floral, âmbar",
         "ocasiao": "Noite, encontros e festas",
-        "link": "https://meli.la/213X2kQ",
+        "link": "https://meli.la/2LFtvyi",
         "img": open(f"{DIR}/floratta_b64.txt").read(),
     },
     {
@@ -599,7 +599,7 @@ VENDEDOR = {
     "MYSLF": ("Sieno", "lider"),
     "Bossa": ("VITRINE DIGITAL SHOP", "lider"),
     "Maktub La Vie": ("SVBPRIME", "lider"),
-    "Floratta Red Passion": ("Tascila Presentes", "lider"),
+    "Floratta Red Passion": ("GLAMOURVARIEDADES", "lider"),
     "Yara": ("Lipx", "oficial"),
     "Egeo Vanilla Ubesession": ("passosbarbara", "lider"),
     "Le Beau": ("GRIFES & ESTILO", "oficial"),

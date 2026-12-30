@@ -7,7 +7,7 @@
   "parcelas": "12x R$ 26,80",
   "nome": "Asad Bourbon",
   "tamanho": "",
-  "conferido": "2026-12-27T13:19"
+  "conferido": "2026-12-30T11:50"
  },
  "https://meli.la/2rZGxmM": {
   "status": "ok",
@@ -125,15 +125,6 @@
   "parcelas": "12x R$ 23,76",
   "obs": "Últimas 3 unidades",
   "nome": "Maktub La Vie",
-  "tamanho": "",
-  "conferido": "2026-12-27T13:19"
- },
- "https://meli.la/213X2kQ": {
-  "status": "ok",
-  "vendedor": "O Boticário",
-  "por": 192.0,
-  "parcelas": "12x R$ 19,01",
-  "nome": "Floratta Red Passion",
   "tamanho": "",
   "conferido": "2026-12-27T13:19"
  },
@@ -583,7 +574,7 @@
   "parcelas": "12x R$ 30,23",
   "nome": "Maktub Gold",
   "tamanho": "",
-  "conferido": "2026-12-27T13:19"
+  "conferido": "2026-12-30T11:50"
  },
  "https://meli.la/1hDXs7x": {
   "status": "ok",
@@ -593,7 +584,7 @@
   "parcelas": "12x R$ 30,10",
   "nome": "S*x on the Rocks",
   "tamanho": "",
-  "conferido": "2026-12-27T13:19"
+  "conferido": "2026-12-30T11:50"
  },
  "https://meli.la/2DqpWV2": {
   "status": "ok",
@@ -627,7 +618,7 @@
   "parcelas": "12x R$ 19,50",
   "nome": "Effervescent Summer",
   "tamanho": "",
-  "conferido": "2026-12-27T13:19"
+  "conferido": "2026-12-30T11:50"
  },
  "https://meli.la/2qEEmmK": {
   "status": "ok",
@@ -1815,7 +1806,7 @@
   "parcelas": "12x R$ 17,43",
   "nome": "Yara Tous",
   "tamanho": "",
-  "conferido": "2026-12-29T02:20"
+  "conferido": "2026-12-30T11:50"
  },
  "https://meli.la/1UFLi51": {
   "status": "ok",
@@ -2065,5 +2056,14 @@
   "nome": "Barénia Pleine Fleur",
   "tamanho": "100 ml",
   "conferido": "2026-12-29T02:55"
+ },
+ "https://meli.la/2LFtvyi": {
+  "status": "ok",
+  "vendedor": "GLAMOURVARIEDADES",
+  "por": 199.99,
+  "parcelas": "12x R$ 19,80",
+  "nome": "Floratta Red Passion",
+  "tamanho": "",
+  "conferido": "2026-12-30T11:50"
  }
 }
