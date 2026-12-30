@@ -612,13 +612,15 @@
   "tamanho": "50 ml",
   "conferido": "2026-12-05T12:36"
  },
- "https://meli.la/14QDied": {
+ "https://meli.la/2DzmBB9": {
   "status": "ok",
   "por": 197.0,
   "parcelas": "12x R$ 19,50",
   "nome": "Effervescent Summer",
   "tamanho": "",
-  "conferido": "2026-12-30T11:50"
+  "conferido": "2026-12-30T12:20",
+  "vendedor": "LAB 8",
+  "de": 399.9
  },
  "https://meli.la/2qEEmmK": {
   "status": "ok",

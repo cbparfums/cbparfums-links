@@ -518,7 +518,7 @@ PERFUMES = [
         "frase": "Cítrico, tropical e vibrante.",
         "notas": "Manga, limão siciliano, gengibre, âmbar branco",
         "ocasiao": "Dia a dia, calor e praia",
-        "link": "https://meli.la/14QDied",
+        "link": "https://meli.la/2DzmBB9",
         "img": open(f"{DIR}/effsummer_b64.txt").read(),
         "genero": "compartilhavel",
     },
@@ -573,7 +573,7 @@ _rank = {n: i for i, n in enumerate(TOP)}
 PERFUMES = sorted(PERFUMES, key=lambda p: _rank.get(p["nome"], len(TOP)))
 
 VENDEDOR = {
-    "Effervescent Summer": ("Rota Perfumaria", ""),
+    "Effervescent Summer": ("LAB 8", "oficial"),
     "Stronger With You Powerfully": ("Armani Beauty", "oficial"),
     "Maktub Gold": ("KLASSEY", "oficial"),
     "S*x on the Rocks": ("KLASSEY", "oficial"),
