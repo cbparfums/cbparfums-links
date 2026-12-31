@@ -860,12 +860,12 @@ PERFUMES = PERFUMES + [{
     "genero": "feminino",
 }, {
     "marca": "Giorgio Armani", "nome": "Acqua di Giò", "img": open(f"{DIR}/acqua_di_gio_b64.txt").read(),
-    "tipo": "Eau de Toilette · 150 e 200 ml",
+    "tipo": "Eau de Toilette · 50, 100, 150 ou 200 ml",
     "frase": "Fresco, aquático e clássico.",
     "notas": "Notas marinhas, bergamota, jasmim, alecrim, cedro, patchouli",
     "ocasiao": "Dia a dia, trabalho e calor",
     "link": "https://meli.la/25QXvy5",
-    "links": [("150 ml", "https://meli.la/25QXvy5"), ("200 ml", "https://meli.la/2Nv7wKU")],
+    "links": [("50 ml", "https://meli.la/2jPjLXB"), ("100 ml", "https://meli.la/2WNFvdL"), ("150 ml", "https://meli.la/25QXvy5"), ("200 ml", "https://meli.la/2Nv7wKU")],
     "genero": "masculino",
 }, {
     "marca": "Carolina Herrera", "nome": "212 VIP Rosé", "img": open(f"{DIR}/vip_rose_b64.txt").read(),
@@ -1083,7 +1083,7 @@ for _x, _c in zip(_KLN, ["Nota 4,8 · +5 mil vendidos", "Nota 4,8 · +5 mil vend
 
 # 09/12: GOAT body splash (loja oficial Barbours Beauty)
 _GOAT = _a("Barbour's", "GOAT Body Splash", "goat_barbours", "Body Splash Intense · 200 ml", "Toranja, gengibre e âmbar.",
-    "Toranja, gengibre, âmbar", "Dia a dia, calor e academia", "https://meli.la/1PXkWQX")
+    "Toranja, gengibre, âmbar", "Dia a dia, calor e academia", "https://meli.la/1QYGcXz")
 PERFUMES.append(_GOAT); NACIONAIS = list(NACIONAIS) + ["GOAT Body Splash"]
 GENERO["GOAT Body Splash"] = "masculino"; VENDEDOR["GOAT Body Splash"] = ("Barbours Beauty", "oficial")
 CONFIANCA["GOAT Body Splash"] = ["+100 vendidos", "Loja oficial Barbours Beauty", "Body splash by Matheus Ueta"]
@@ -1292,9 +1292,9 @@ _OFIC19 = [
     _o("Azzaro", "Forever Wanted Elixir", "forever_wanted_elixir", "Parfum · 50 ou 100 ml", "Framboesa, lavanda e couro.",
        "Framboesa, mandarina verde, bergamota, cardamomo, lavanda, sálvia esclaréia, couro, madeiras, vetiver", "Noite, encontros e dias frios", "masculino",
        [("100 ml", "https://meli.la/2ARMs8Q"), ("50 ml", "https://meli.la/29LU2SA")]),
-    _o("Lancôme", "Idôle", "idole_novo", "Eau de Parfum · 25 ou 100 ml", "Rosa, jasmim e almíscar limpo.",
+    _o("Lancôme", "Idôle", "idole_novo", "Eau de Parfum · 25, 50 ou 100 ml", "Rosa, jasmim e almíscar limpo.",
        "Pera, bergamota, pimenta rosa, rosa, jasmim, almíscar branco, baunilha, patchouli, cedro", "Dia a dia, trabalho e encontros", "feminino",
-       [("100 ml", "https://meli.la/1HP4Gig"), ("25 ml", "https://meli.la/1t1qtMD")]),
+       [("100 ml", "https://meli.la/1HP4Gig"), ("50 ml", "https://meli.la/1hGCnyc"), ("25 ml", "https://meli.la/1t1qtMD")]),
 ]
 PERFUMES.extend(_OFIC19)
 DESIGNERS = list(DESIGNERS) + [_x["nome"] for _x in _OFIC19]
@@ -1337,7 +1337,7 @@ _FEM_AR = [
        "Dia a dia, trabalho e calor", "https://meli.la/2ebM96V", "Mm Santos", ["Loja oficial Mm Santos · +10 mil vendas"]),
     _f("Al Wataniah", "Watani Purple Intense", "watani_purple", _EDP, "Frutas tropicais, doce e floral.",
        "Frutas tropicais, notas herbais, notas doces, notas florais, almíscar, âmbar",
-       "Noite, encontros e eventos", "https://meli.la/2QcziM4", "WATHIQ PARFUMS", ["Nota 4,7 · +5 mil vendidos", "Loja oficial WATHIQ PARFUMS · +100 mil vendas"]),
+       "Noite, encontros e eventos", "https://meli.la/23GZ6HR", "WATHIQ PARFUMS", ["Nota 4,7 · +5 mil vendidos", "Loja oficial WATHIQ PARFUMS · +100 mil vendas"]),
     _f("Lattafa", "Bade'e Al Oud Noble Blush", "noble_blush", _EDP, "Leite de rosas, merengue e amêndoa.",
        "Leite de rosas, merengue, amêndoa, baunilha, almíscar, sândalo",
        "Dia a dia, encontros e noite", "https://meli.la/1bVFHrW", "WATHIQ PARFUMS", ["Nota 4,8 · +5 mil vendidos", "Loja oficial WATHIQ PARFUMS · +100 mil vendas"]),
@@ -1390,7 +1390,7 @@ _FOTOS29 = [
        "Dia a dia, trabalho e encontros", "feminino", [("100 ml", "https://meli.la/1eBBWVY"), ("30 ml", "https://meli.la/1iF8nYk")]),
     _o("Versace", "Crystal Emerald", "crystal_emerald", "Eau de Parfum · 30 ou 50 ml", "Pêssego, framboesa e fava tonka.",
        "Bergamota, pêssego, pimenta rosa, botão de rosa, sorbet, jasmim, framboesa, almíscar branco, incenso, fava tonka",
-       "Dia a dia, encontros e passeios", "feminino", [("50 ml", "https://meli.la/1Zo7R4W"), ("30 ml", "https://meli.la/1tDGVK2")]),
+       "Dia a dia, encontros e passeios", "feminino", [("50 ml", "https://meli.la/1Zo7R4W"), ("30 ml", "https://meli.la/1xv8Knu")]),
     _o("Hermès", "Terre d'Hermès", "terre_hermes", "Eau de Toilette · 50 ou 100 ml", "Laranja, pimenta e vetiver.",
        "Laranja, toranja, pimenta, pelargônio, sílex, vetiver, cedro, patchouli, benjoim",
        "Trabalho, dia a dia e encontros", "masculino", [("100 ml", "https://meli.la/1m3H8nG"), ("50 ml", "https://meli.la/1yCEwQf")]),

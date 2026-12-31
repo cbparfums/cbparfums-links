@@ -153,8 +153,37 @@ LOJAS_OFICIAIS = {"LAB 8", "B.Stories", "Bagatelle Perfumaria", "GRIFES & ESTILO
                   "JLD MAGAZINE", "WATHIQ PARFUMS", "Lipx", "Clube Rosa", "GLAM PERFUMES", "Época Cosméticos", "Rocha Importados",
                   "Flor de Primavera Cosméticos", "Kassio Perfumaria", "Auma Perfumaria", "TOP USA", "Natura", "Carolina Herrera",
                   "Jean Paul Gaultier", "Armani Beauty", "Lancôme", "Mugler", "Selvagem Essence", "Fran Makes", "KID'S LIFE",
-                  "ALTIVEZ COSMÉTICOS", "Donzelas", "Mm Santos", "Barbours Beauty"}
+                  "ALTIVEZ COSMÉTICOS", "Donzelas", "Mm Santos", "Barbours Beauty", "G-ECOMMERCE"}
 LOJAS_LIDER = {"DCC PARFUM STORE", "ALQBEAUTY", "LOLABEAUTYSHOP", "VITORI"}
+# vendas da loja vistas na página do anúncio em 30/12/2026 (só quem foi conferido); NF = selo "NF-e verificada"
+LOJA_VENDAS = {"LAB 8": "10 mil", "B.Stories": "10 mil", "Bagatelle Perfumaria": "50 mil", "GRIFES & ESTILO": "10 mil", "Rabanne": "100 mil",
+               "KLASSEY": "50 mil", "Azzaro": "1 milhão de", "BREUTRONIC": "10 mil", "Sieno": "750 mil", "BX TECH": "10 mil", "O Boticário": "750 mil",
+               "JLD MAGAZINE": "10 mil", "WATHIQ PARFUMS": "100 mil", "Lipx": "100 mil", "Clube Rosa": "100 mil", "GLAM PERFUMES": "10 mil",
+               "Época Cosméticos": "50 mil", "Rocha Importados": "50 mil", "DLXECOMMERCE": "10 mil", "Flor de Primavera Cosméticos": "10 mil",
+               "Kassio Perfumaria": "10 mil", "Auma Perfumaria": "10 mil", "VITRINE DIGITAL SHOP": "10 mil", "RVIMPORTADORA": "10 mil",
+               "Natura": "1 milhão de", "TOP USA": "5 mil", "Selvagem Essence": "100 mil", "Donzelas": "5 mil", "Jean Paul Gaultier": "100 mil",
+               "G-ECOMMERCE": "10 mil", "luminestore": "10 mil", "DELLICATE": "10 mil", "Carolina Herrera": "100 mil"}
+SEM_SELO_NF = {"O Boticário", "Época Cosméticos"}
+TROCADOS = set(json.load(open(os.path.join(SITE, "links_trocados.json")))) if os.path.exists(os.path.join(SITE, "links_trocados.json")) else set()
+
+
+def confianca(nome, ok):
+    """Quadro de confiança: se o link foi trocado ou a loja citada não é mais a que vende, refaz com a loja atual."""
+    base = D["CONFIANCA"].get(nome, [])
+    ml = [o for o in ok if o["loja"] == "ml" and o.get("vendedor")]
+    atuais = {o["vendedor"].lower() for o in ml}
+    citadas = [re.split(r" · | \(| no Mercado", c)[0].replace("Loja oficial ", "").replace("MercadoLíder ", "").strip().lower()
+               for c in base if c.startswith(("Loja oficial ", "MercadoLíder ")) and "Bidaya (KLASSEY)" not in c]
+    trocou = any(o["url"].rsplit("/", 1)[-1] in TROCADOS for o in ml)
+    if not ml or not (trocou or any(c and c != "mercadolíder" and c not in atuais for c in citadas)):
+        return base
+    vs = list(dict.fromkeys(o["vendedor"] for o in ml))
+    out = [("Loja oficial " if v in LOJAS_OFICIAIS else "") + v + (f" · +{LOJA_VENDAS[v]} vendas" if v in LOJA_VENDAS else "") for v in vs[:3]]
+    if all(v in LOJA_VENDAS and v not in SEM_SELO_NF for v in vs):
+        out.append("NF-e verificada (nota fiscal)")
+    return out
+
+_ULT = datetime.fromisoformat(max(e.get("conferido", "2000-01-01T00:00") for e in PRECOS.values()))
 PERF = []
 FORA = []  # sem link funcionando agora: saem do catálogo, mas a página continua no ar
 for ordem, p in enumerate(D["PERFUMES"]):
@@ -185,8 +214,10 @@ for ordem, p in enumerate(D["PERFUMES"]):
                     "de": a.get("de") or a["por"], "conferido": a["conferido"], "condicional": False, "pct": pa, "ref": a["por"],
                     "vendedor": a.get("vendedor", "Amazon.com.br"), "selo": "", "parcelas": a.get("parcelas", ""), "obs": a.get("obs", "")})
     ok = [o for o in ofs if o["status"] == "ok"]
+    # preço visto há mais de 5 dias (Amazon, conferida à mão) aparece com a data, mas não disputa "mais barato" nem vira o preço principal
+    novos = [o for o in ok if (_ULT - datetime.fromisoformat(o["conferido"])).days <= 5] or ok
     for o in ok:  # mesmo tamanho nas duas lojas: marca a mais barata
-        rivais = [q for q in ok if q["loja"] != o["loja"] and q["tamanho"] == o["tamanho"]]
+        rivais = [q for q in novos if q["loja"] != o["loja"] and q["tamanho"] == o["tamanho"]] if o in novos else []
         o["mais_barato"] = bool(rivais) and all(o["ref"] < q["ref"] for q in rivais)
     if not ok:  # anúncio pausado ou link quebrado: sai do catálogo e a página avisa que está indisponível
         insp_ = D["INSPIRADO"].get(nome) or D["LEMBRA"].get(nome)
@@ -194,9 +225,9 @@ for ordem, p in enumerate(D["PERFUMES"]):
                      "ocasiao": p["ocasiao"], "genero": p.get("genero") or D["GENERO"][nome], "insp": insp_, "familias": familias(nome, p["notas"]),
                      "img_b64": IMGFILE.get(nome), "img_url": D.get("IMGURL", {}).get(nome), "ofertas": ofs, "ordem": ordem})
         continue
-    melhor = max(ok, key=lambda o: (o["pct"] >= OFERTA_MIN, o["pct"], -o["ref"]))
+    melhor = max(novos, key=lambda o: (o["pct"] >= OFERTA_MIN, o["pct"], -o["ref"]))
     if melhor["pct"] < OFERTA_MIN:
-        melhor = min(ok, key=lambda o: o["ref"])
+        melhor = min(novos, key=lambda o: o["ref"])
     g = p.get("genero") or D["GENERO"][nome]
     oc, est = tags_ocasiao(p["ocasiao"])
     insp = D["INSPIRADO"].get(nome) or D["LEMBRA"].get(nome)
@@ -209,17 +240,17 @@ for ordem, p in enumerate(D["PERFUMES"]):
         cats.append("nacionais")
     if nome in D["INSPIRADO"]:
         cats.append("nicho")
-    pct = max(o["pct"] for o in ok)
+    pct = max(o["pct"] for o in novos)
     if pct >= OFERTA_MIN:
         cats.append("ofertas")
     PERF.append({
         "nome": nome, "slug": slugify(nome), "marca": p["marca"], "tipo": p["tipo"], "frase": p["frase"],
         "notas": p["notas"], "ocasiao": p["ocasiao"], "genero": g, "ofertas": ofs, "ok": ok, "melhor": melhor,
-        "preco": min(o["ref"] for o in ok), "pct": pct, "familias": familias(nome, p["notas"]),
+        "preco": min(o["ref"] for o in novos), "pct": pct, "familias": familias(nome, p["notas"]),
         "ocasioes": oc, "estacoes": est, "intensidade": intensidade(p["tipo"]), "insp": insp,
         "nicho": nome in D["INSPIRADO"], "cats": cats, "ordem": ordem, "img_b64": IMGFILE.get(nome),
         "img_url": D.get("IMGURL", {}).get(nome),
-        "confianca": D["CONFIANCA"].get(nome, []),
+        "confianca": confianca(nome, ok),
         "conferido": max(o.get("conferido", "") for o in ok),
     })
 BY = {p["slug"]: p for p in PERF}

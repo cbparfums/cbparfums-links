@@ -667,12 +667,6 @@
   "tamanho": "",
   "conferido": "2026-12-13T11:10"
  },
- "https://meli.la/1PXkWQX": {
-  "status": "quebrado",
-  "nome": "GOAT Body Splash",
-  "tamanho": "",
-  "conferido": "2026-12-30T22:50"
- },
  "https://meli.la/2rcUja9": {
   "status": "ok",
   "vendedor": "KLASSEY",
@@ -1253,16 +1247,6 @@
   "tamanho": "",
   "conferido": "2026-12-30T22:50"
  },
- "https://meli.la/2QcziM4": {
-  "status": "ok",
-  "nome": "Watani Purple Intense",
-  "tamanho": "",
-  "por": 131,
-  "vendedor": "LUKPARFUMS",
-  "parcelas": "4x R$ 32,75 sem juros",
-  "obs": "Últimas 5 unidades",
-  "conferido": "2026-12-30T22:50"
- },
  "https://meli.la/1bVFHrW": {
   "status": "ok",
   "vendedor": "WATHIQ PARFUMS",
@@ -1323,15 +1307,6 @@
   "tamanho": "30 ml",
   "conferido": "2026-12-30T22:50"
  },
- "https://meli.la/1tDGVK2": {
-  "status": "ok",
-  "nome": "Crystal Emerald",
-  "tamanho": "30 ml",
-  "por": 369.9,
-  "vendedor": "LOLABEAUTYSHOP",
-  "parcelas": "12x R$ 36,19",
-  "conferido": "2026-12-30T22:50"
- },
  "https://meli.la/1m3H8nG": {
   "status": "ok",
   "vendedor": "Kassio Perfumaria",
@@ -1361,10 +1336,13 @@
   "conferido": "2026-12-30T22:50"
  },
  "https://meli.la/1uYE6xu": {
-  "status": "quebrado",
+  "status": "ok",
   "nome": "Barénia",
   "tamanho": "30 ml",
-  "conferido": "2026-12-30T22:50"
+  "por": 588.0,
+  "vendedor": "Kassio Perfumaria",
+  "conferido": "2026-12-30T23:30",
+  "parcelas": "10x R$ 58,80 sem juros"
  },
  "https://meli.la/1YhtiUm": {
   "status": "ok",
@@ -2093,5 +2071,165 @@
   "conferido": "2026-12-30T22:50",
   "de": 778.85,
   "parcelas": "12x R$ 56,49"
+ },
+ "https://meli.la/1QYGcXz": {
+  "status": "ok",
+  "nome": "GOAT Body Splash",
+  "tamanho": "",
+  "por": 78.9,
+  "vendedor": "G-ECOMMERCE",
+  "conferido": "2026-12-30T23:30",
+  "parcelas": "12x R$ 7,77"
+ },
+ "https://meli.la/23GZ6HR": {
+  "status": "ok",
+  "nome": "Watani Purple Intense",
+  "tamanho": "",
+  "por": 157.99,
+  "vendedor": "luminestore",
+  "conferido": "2026-12-30T23:30",
+  "de": 279.99,
+  "parcelas": "12x R$ 15,61"
+ },
+ "https://meli.la/1xv8Knu": {
+  "status": "ok",
+  "nome": "Crystal Emerald",
+  "tamanho": "30 ml",
+  "por": 341.39,
+  "vendedor": "DELLICATE",
+  "conferido": "2026-12-30T23:30",
+  "de": 387.95,
+  "parcelas": "12x R$ 33,40"
+ },
+ "https://meli.la/1RfRiDT": {
+  "status": "ok",
+  "nome": "Stronger With You Intensely",
+  "tamanho": "50 ml",
+  "por": 587.26,
+  "vendedor": "Auma Perfumaria",
+  "conferido": "2026-12-30T23:30",
+  "de": 659.85,
+  "obs": "R$ 528,53 no Pix"
+ },
+ "https://meli.la/1w6kSTo": {
+  "status": "ok",
+  "nome": "Stronger With You Parfum",
+  "tamanho": "50 ml",
+  "por": 528.89,
+  "vendedor": "Auma Perfumaria",
+  "conferido": "2026-12-30T23:30",
+  "de": 658.85,
+  "parcelas": "10x R$ 52,89 sem juros"
+ },
+ "https://meli.la/2JQkLSR": {
+  "status": "ok",
+  "nome": "Club de Nuit Sillage",
+  "tamanho": "105 ml",
+  "por": 288.96,
+  "vendedor": "Lipx",
+  "conferido": "2026-12-30T23:30",
+  "de": 429.46,
+  "parcelas": "12x R$ 28,27"
+ },
+ "https://meli.la/1ky9kyH": {
+  "status": "ok",
+  "nome": "Eros Flame",
+  "tamanho": "200 ml",
+  "por": 577.0,
+  "vendedor": "Auma Perfumaria",
+  "conferido": "2026-12-30T23:30",
+  "de": 988.85,
+  "parcelas": "10x R$ 57,70 sem juros"
+ },
+ "https://meli.la/29ywHkV": {
+  "status": "ok",
+  "nome": "212 Men",
+  "tamanho": "200 ml",
+  "por": 659.24,
+  "vendedor": "Carolina Herrera",
+  "conferido": "2026-12-30T23:30",
+  "de": 998.85,
+  "parcelas": "10x R$ 65,92 sem juros"
+ },
+ "https://meli.la/2Xx4g23": {
+  "status": "ok",
+  "nome": "Azzaro Pour Homme",
+  "tamanho": "50 ml",
+  "por": 208.85,
+  "vendedor": "Auma Perfumaria",
+  "conferido": "2026-12-30T23:30",
+  "de": 298.85,
+  "parcelas": "6x R$ 34,81 sem juros"
+ },
+ "https://meli.la/14vQYEo": {
+  "status": "ok",
+  "nome": "Invictus Victory",
+  "tamanho": "100 ml",
+  "por": 731.87,
+  "vendedor": "GRIFES & ESTILO",
+  "conferido": "2026-12-30T23:30",
+  "de": 849.89,
+  "parcelas": "10x R$ 73,19 sem juros"
+ },
+ "https://meli.la/2G81N3w": {
+  "status": "ok",
+  "nome": "Eros Eau de Parfum",
+  "tamanho": "100 ml",
+  "por": 583.27,
+  "vendedor": "Bagatelle Perfumaria",
+  "conferido": "2026-12-30T23:30",
+  "de": 799.0,
+  "parcelas": "12x R$ 56,40",
+  "obs": "Últimas 5 unidades"
+ },
+ "https://meli.la/1oeByuE": {
+  "status": "ok",
+  "nome": "La Nuit Trésor",
+  "tamanho": "50 ml",
+  "por": 528.5,
+  "vendedor": "Auma Perfumaria",
+  "conferido": "2026-12-30T23:30",
+  "de": 999.85,
+  "parcelas": "10x R$ 52,85 sem juros"
+ },
+ "https://meli.la/2T2DQKe": {
+  "status": "ok",
+  "nome": "La Nuit Trésor",
+  "tamanho": "100 ml",
+  "por": 865.3,
+  "vendedor": "Auma Perfumaria",
+  "conferido": "2026-12-30T23:30",
+  "de": 1298.85,
+  "parcelas": "10x R$ 86,53 sem juros"
+ },
+ "https://meli.la/2jPjLXB": {
+  "status": "ok",
+  "nome": "Acqua di Giò",
+  "tamanho": "50 ml",
+  "por": 575.34,
+  "vendedor": "Kassio Perfumaria",
+  "conferido": "2026-12-30T23:30",
+  "de": 669.0,
+  "parcelas": "10x R$ 57,53 sem juros"
+ },
+ "https://meli.la/2WNFvdL": {
+  "status": "ok",
+  "nome": "Acqua di Giò",
+  "tamanho": "100 ml",
+  "por": 594.3,
+  "vendedor": "Kassio Perfumaria",
+  "conferido": "2026-12-30T23:30",
+  "de": 849.0,
+  "parcelas": "10x R$ 59,43 sem juros"
+ },
+ "https://meli.la/1hGCnyc": {
+  "status": "ok",
+  "nome": "Idôle",
+  "tamanho": "50 ml",
+  "por": 488.94,
+  "vendedor": "Lancôme",
+  "conferido": "2026-12-30T23:30",
+  "de": 879.0,
+  "parcelas": "9x R$ 54,33 sem juros"
  }
 }

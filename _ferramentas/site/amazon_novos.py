@@ -35,8 +35,23 @@ _NOVOS = [
 for _x in _NOVOS:  # 14/12: CK One Essence sai da Amazon (R$ 557) e entra pelo Mercado Livre, loja oficial Bagatelle
     if _x["nome"] == "CK One Essence":
         _x.pop("links", None); _x["link"] = "https://meli.la/1UZww85"
-VENDEDOR["CK One Essence"] = ("Bagatelle Perfumaria", "oficial")
-CONFIANCA["CK One Essence"] = ["Nota 4,7 · +500 vendidos", "Loja oficial Bagatelle Perfumaria · +50 mil vendas", "NF-e verificada · enviado pelo Full"]
+# 30/12/2026: os perfumes que só tinham Amazon ganham o botão do Mercado Livre (loja oficial, preço conferido junto com os outros)
+_ML_EXTRA = {
+    "Stronger With You Intensely": [("50 ml", "https://meli.la/1RfRiDT")],
+    "Stronger With You Parfum": [("50 ml", "https://meli.la/1w6kSTo")],
+    "Club de Nuit Sillage": [("105 ml", "https://meli.la/2JQkLSR")],
+    "Eros Flame": [("200 ml", "https://meli.la/1ky9kyH")],
+    "212 Men": [("200 ml", "https://meli.la/29ywHkV")],
+    "Azzaro Pour Homme": [("50 ml", "https://meli.la/2Xx4g23")],
+    "Invictus Victory": [("100 ml", "https://meli.la/14vQYEo")],
+    "Eros Eau de Parfum": [("100 ml", "https://meli.la/2G81N3w")],
+    "La Nuit Trésor": [("50 ml", "https://meli.la/1oeByuE"), ("100 ml", "https://meli.la/2T2DQKe")],
+}
+for _x in _NOVOS:
+    if _x["nome"] in _ML_EXTRA and not _x.get("links"):
+        _x["links"] = list(_ML_EXTRA[_x["nome"]])
+VENDEDOR["CK One Essence"] = ("Época Cosméticos", "oficial")
+CONFIANCA["CK One Essence"] = ["Loja oficial Época Cosméticos · +50 mil vendas"]
 _JA = {p['nome'] for p in PERFUMES}  # 19/12: se já entrou pela loja oficial no ML, a Amazon vira só o 2º botão
 _NOVOS = [p for p in _NOVOS if p['nome'] not in _JA]
 PERFUMES = list(PERFUMES) + _NOVOS
