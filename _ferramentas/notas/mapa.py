@@ -9,6 +9,7 @@ MAPA=[('baunilha',r'baunilha'),('canela',r'^canela'),('tamara',r'^t[âa]mara'),(
 ('agua',r'marinh|aqu[áa]tic|oz[ôo]nic|aquosas|salgadas'),('folha',r'ch[áa] verde|^s[áa]lvia|notas verdes|manjeric|louro|folha de violeta|match[áa]|ch[áa] branco'),
 ('mel',r'^mel(?!ão)'),('figo',r'^figo|flor de figueira'),('ameixa',r'^ameixa'),('gardenia',r'^gard[êe]nia'),('acafrao',r'^a[çc]afr[ãa]o'),('violeta',r'^violeta'),
 ('pimenta_preta',r'^pimenta[ -]preta|^pimenta$|pimenta-do-reino'),('vetiver',r'^vetiver'),('amendoa',r'^am[êe]ndoa'),
+('almiscar',r'^alm[íi]scar'),('lichia',r'^lichia'),('peonia',r'^pe[ôo]nia'),('jasmim_manga',r'^jasmim-manga'),('anis',r'^anis|erva-doce'),('noz_moscada',r'^noz-moscada'),('tuberosa',r'^tuberosa'),('geranio',r'^ger[âa]nio|pelarg[ôo]nio'),('fruta_milagre',r'fruta do milagre'),
 ('madeira',r'cedro|s[âa]ndalo|madeira|oud|guaiaco|b[ée]tula|carvalho$|cipreste|pau-rosa')]
 APROX=[('jasmim',r'^flores brancas'),('rosa',r'florais|p[ée]talas de rosa|leite de rosas'),('manga',r'^frutas tropicais|^frutas$|frutadas'),('canela',r'^especiarias|especiadas'),
 ('folha',r'herbais|aromáticas|^petitgrain'),('praline',r'^notas doces|^açúcar'),('limao',r'^cidra|torta de limão'),('bergamota',r'^lima$|limão caviar'),('ambar',r'^mirra'),

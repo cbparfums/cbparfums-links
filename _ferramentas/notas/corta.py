@@ -4,7 +4,8 @@ from scipy import ndimage as nd
 F={'/mnt/user-data/uploads/838c0cb1-image.png':['laranja','toranja','limao','pera','abacaxi','manga','maracuja','pessego','coco'],
    'folha2.png':['jasmim','rosa','iris','lavanda','flor_laranjeira','lirio','frutas_vermelhas','cereja','chocolate'],
    'folha3.png':['gengibre','cardamomo','pimenta_rosa','fava_tonka','ambar','patchouli','couro','menta','agua'],
-   'folha4.png':['mel','figo','ameixa','gardenia','acafrao','violeta','pimenta_preta','vetiver','amendoa']}
+   'folha4.png':['mel','figo','ameixa','gardenia','acafrao','violeta','pimenta_preta','vetiver','amendoa'],
+   'folha5.png':['almiscar','lichia','peonia','jasmim_manga','anis','noz_moscada','tuberosa','geranio','fruta_milagre']}
 for f,ns in F.items():
     a=np.asarray(Image.open(f).convert('RGB')).astype(float); m=a.max(2)
     lim=9
@@ -23,6 +24,12 @@ for f,ns in F.items():
         if n_ in('cereja','patchouli','menta','lavanda','cardamomo','jasmim','flor_laranjeira','acafrao'):
             vz=bg&nd.binary_dilation(mk,iterations=1); l2,k2=nd.label(bg&~fundo); t2=nd.sum(bg,l2,range(1,k2+1)); mk=nd.binary_fill_holes(mk)&~np.isin(l2,[j+1 for j,t in enumerate(t2) if t>60])
         if n_=='agua': al=np.clip(m/150,0,1)**.8*nd.binary_dilation(mk,iterations=2); rgb=np.where(al[...,None]>.02,a/np.maximum(al[...,None],.02),0).clip(0,255)
+        elif n_=='almiscar':  # pelo branco: miolo opaco e fios soltos brancos com transparência
+            g=nd.gaussian_filter(m,5); miolo=np.clip((g-85)/90,0,1); zona=nd.binary_dilation(mk,iterations=3)
+            al=np.maximum(miolo,np.clip((m-8)/200,0,1)*.85)*zona
+            sol=g>185; ix=nd.distance_transform_edt(~sol,return_distances=False,return_indices=True); cor=nd.gaussian_filter(a[ix[0],ix[1]],(4,4,0))
+            t=np.clip((g-160)/60,0,1)[...,None]; det=a*.75+cor*.25
+            rgb=(det*t+cor*(1-t)*np.clip(.93+.07*m/200,0,1)[...,None]).clip(0,255)
         elif n_=='vetiver': al=np.clip((m-12)/62,0,1)*nd.binary_dilation(mk,iterations=2); rgb=np.where(al[...,None]>.05,a/np.maximum(np.clip(al*1.15,0,1)[...,None],.35),0).clip(0,255)
         else:
             mk=nd.binary_fill_holes(mk) if n_ in('fava_tonka','chocolate','frutas_vermelhas','couro','pimenta_preta','figo','ameixa') else mk

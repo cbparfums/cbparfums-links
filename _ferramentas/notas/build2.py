@@ -17,10 +17,12 @@ def textos(p):
     a=CH[f[0]][0]+'.'+(f' Também tem um lado {CH[f[1]][1]}.' if len(f)>1 else '')
     oc=p['oc']; oc=oc[0].upper()+oc[1:]+'.'
     return [a,oc,'Se você gosta de perfume '+CH[f[0]][2]+'.']
-PIR={}
+PIR={}; SOLTO=set()
 for f in('pir1.txt','pir2.txt'):
     for l in open(f):
-        n,*r=l.rstrip('\n').split('|'); PIR[n]=[[x.strip() for x in q.split(',')] for q in r]
+        n,*r=l.rstrip('\n').split('|')
+        if r[0]=='*': SOLTO.add(n); r=r[1:]   # a marca nao divide em fases
+        PIR[n]=[[x.strip() for x in q.split(',')] for q in r]
 usa=set(); D=[]
 for p in P:
     vistos=set(); cena=[]
@@ -32,6 +34,12 @@ for p in P:
         if not linha:  # a unica imagem ja apareceu em outra fase: repete
             linha=[[img(n),n[0].upper()+n[1:]] for n in q if img(n)][:1]
         cena.append(linha)
+    if p['n'] in SOLTO:   # espalha as notas pelas tres faixas, sem nome de fase
+        t=[]
+        for n in PIR[p['n']][0]:
+            k=img(n)
+            if k and k not in [y[0] for y in t]: t.append([k,n[0].upper()+n[1:]])
+        cena=[t[0:2],t[2:4],t[4:6]] if len(t)>4 else [t[0:2],[],t[2:4]] if len(t)==4 else [t[0:2],t[2:3],[]]
     lista=[[[img(n) or '',n[0].upper()+n[1:]] for n in q] for q in PIR[p['n']]]
     usa|={k for q in lista for k,_ in q if k}
     a=np.asarray(Image.open(R+f"img/{p['s']}.webp").convert('RGB')).astype(float); bg=np.median(np.vstack([a[:4].reshape(-1,3),a[:,:4].reshape(-1,3)]),axis=0)
@@ -39,7 +47,7 @@ for p in P:
     xs=np.where((255-a.min(2)>18).sum(0)>3)[0]; wr=(xs.max()-xs.min())/a.shape[1]; escala=round(max(.6,min(.82,172/(300*wr))),2)
     im=Image.fromarray(a.astype('uint8')); im=im.resize((420,504),Image.LANCZOS) if im.width>420 else im
     buf=io.BytesIO(); im.save(buf,'WEBP',quality=82,method=6)
-    D.append([p['n'],p['m'],p['t'],brl(p['p']),base64.b64encode(buf.getvalue()).decode(),cena,lista,textos(p),escala])
+    D.append([p['n'],p['m'],p['t'],brl(p['p']),base64.b64encode(buf.getvalue()).decode(),cena,lista,textos(p),escala,int(p['n'] in SOLTO)])
 css=open('p.css').read()
 for k in('cg-500','cg-600','inter'): css=css.replace('@@'+k+'@',b64(R+'fonts/'+k+'.woff2'))
 css+=open('p2.css').read()+''.join(f'.i-{k}{{background-image:url(data:image/webp;base64,{b64(f"ing/{k}.webp")})}}' for k in sorted(usa))

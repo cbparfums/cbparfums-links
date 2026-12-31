@@ -9,7 +9,7 @@
 <div class="barra"><button type="button" id="ant" aria-label="Perfume anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><select id="qual" aria-label="Escolha o perfume"></select><button type="button" id="prox" aria-label="Próximo perfume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <div class="palco" id="palco"><div class="cena"><img class="frasco" id="frasco" alt=""><ul id="notas"></ul></div><button class="abrir" type="button" id="abrir" aria-expanded="false" aria-controls="notas">Ver as notas</button></div>
 </div>
-<div class="info"><h1 id="nome"></h1><p class="mut" id="marca"></p><p class="preco" id="preco"></p><p class="mut">Menor preço no Mercado Livre, conferido em 31/12/2026</p><h2>O que tem dentro</h2><dl class="pir"><div><dt>Topo <span>o primeiro cheiro, logo que borrifa</span></dt><dd id="p0"></dd></div><div><dt>Coração <span>a cara do perfume, depois de uns minutos</span></dt><dd id="p1"></dd></div><div><dt>Fundo <span>o que fica na pele por horas</span></dt><dd id="p2"></dd></div></dl><h2>É pra você?</h2><dl class="comb"><div><dt>Como é o cheiro</dt><dd id="c0"></dd></div><div><dt>Quando usar</dt><dd id="c1"></dd></div><div><dt>Combina com você</dt><dd id="c2"></dd></div></dl></div>
+<div class="info"><h1 id="nome"></h1><p class="mut" id="marca"></p><p class="preco" id="preco"></p><p class="mut">Menor preço no Mercado Livre, conferido em 31/12/2026</p><h2>O que tem dentro</h2><dl class="pir"><div id="f0"><dt id="t0">Topo <span>o primeiro cheiro, logo que borrifa</span></dt><dd id="p0"></dd></div><div id="f1"><dt>Coração <span>a cara do perfume, depois de uns minutos</span></dt><dd id="p1"></dd></div><div id="f2"><dt>Fundo <span>o que fica na pele por horas</span></dt><dd id="p2"></dd></div></dl><h2>É pra você?</h2><dl class="comb"><div><dt>Como é o cheiro</dt><dd id="c0"></dd></div><div><dt>Quando usar</dt><dd id="c1"></dd></div><div><dt>Combina com você</dt><dd id="c2"></dd></div></dl></div>
 </main>
 <script id="dados" type="application/json">@@DADOS</script>
 <script>
@@ -21,11 +21,12 @@ function liga(v){p.classList.toggle('aberto',v);a.setAttribute('aria-expanded',v
 function mostra(i){var d=D[at=i];clearTimeout(tm);liga(false);s.value=i;
 $('frasco').src='data:image/webp;base64,'+d[4];$('frasco').alt='Frasco do '+d[0]+', da '+d[1];
 $('frasco').style.setProperty('--s',d[8]);$('nome').textContent=d[0];$('marca').textContent=d[1]+' · '+d[2];$('preco').textContent=d[3];
+var solto=d[9];p.classList.toggle('solto',!!solto);[0,1,2].forEach(function(f){$('f'+f).hidden=solto&&f>0});$('t0').innerHTML=solto?'Notas <span>este não tem a divisão em topo, coração e fundo</span>':'Topo <span>o primeiro cheiro, logo que borrifa</span>';
 d[6].forEach(function(q,f){var u=document.createElement('ul');u.className='mini';q.forEach(function(n){var l=document.createElement('li');if(n[0])l.innerHTML='<i class="i-'+n[0]+'"></i>';l.appendChild(document.createTextNode(n[1]));u.appendChild(l)});$('p'+f).innerHTML='';$('p'+f).appendChild(u)});
 for(var k=0;k<3;k++)$('c'+k).textContent=d[7][k];
 var u=$('notas');u.innerHTML='';var j=0;d[5].forEach(function(q,f){var y=[19,51.5,84][f];
-var r=document.createElement('li');r.className='fase';r.style.top=[3,35.5,68][f]+'%';r.textContent=F[f];u.appendChild(r);
-if(!q.length){var v=document.createElement('li');v.className='so';v.style.top=y+'%';v.textContent=d[6][f].map(function(n){return n[1]}).slice(0,2).join(' e ');u.appendChild(v)}
+var r=document.createElement('li');r.className='fase';r.style.top=[3,35.5,68][f]+'%';r.textContent=F[f];if(!solto)u.appendChild(r);
+if(!q.length&&!solto){var v=document.createElement('li');v.className='so';v.style.top=y+'%';v.textContent=d[6][f].map(function(n){return n[1]}).slice(0,2).join(' e ');u.appendChild(v)}
 q.forEach(function(n,k){var x=(q.length<2&&f==1)||k?85:15,l=document.createElement('li');l.className='ing';l.style.cssText='left:'+x+'%;top:'+y+'%;--dx:'+(50-x)+';--dy:'+(50-y)+';--r:'+G[j]+'deg;--d:'+j*70+'ms;--b:'+(4.6+j*.45)+'s';j++;
 l.innerHTML='<span class="bob"><i class="pic i-'+n[0]+'"></i></span><b></b>';l.lastChild.textContent=n[1];u.appendChild(l)})});
 void p.offsetWidth;tm=setTimeout(function(){liga(true)},650)}
