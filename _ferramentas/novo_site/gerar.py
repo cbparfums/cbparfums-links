@@ -18,6 +18,8 @@ FERR = os.path.dirname(AQUI)
 REPO = os.path.dirname(FERR)
 SITE = os.path.join(FERR, "site")
 PREVIA = "--previa" in sys.argv
+# True = Amazon só com o botão "Ver preço na Amazon", sem número digitado (regra do Programa de Associados). Esperando o ok do Caio.
+AMZ_BOTAO = "--amazon-botao" in sys.argv
 BASE = "/novo/" if PREVIA else "/"
 OUT = os.path.join(REPO, "novo") if PREVIA else REPO
 DOMINIO = "https://cbparfumss.com.br"
@@ -208,7 +210,8 @@ for ordem, p in enumerate(D["PERFUMES"]):
             elif vend_padrao and len(links) == 1:  # loja anotada para o único link do perfume
                 o["vendedor"], o["selo"] = vend_padrao
         ofs.append(o)
-    for a in AMAZON.get(nome, []):  # ofertas da Amazon (preço conferido à mão)
+    amz = [{"tamanho": a.get("tamanho", ""), "url": a["url"], "loja": "amazon", "vendedor": "Amazon.com.br"} for a in AMAZON.get(nome, [])] if AMZ_BOTAO else []
+    for a in [] if AMZ_BOTAO else AMAZON.get(nome, []):  # ofertas da Amazon (preço conferido à mão)
         pa = round(100 * (1 - a["por"] / a["de"])) if a.get("de") else 0
         ofs.append({"tamanho": a.get("tamanho", ""), "url": a["url"], "status": "ok", "loja": "amazon", "por": a["por"],
                     "de": a.get("de") or a["por"], "conferido": a["conferido"], "condicional": False, "pct": pa, "ref": a["por"],
@@ -245,7 +248,7 @@ for ordem, p in enumerate(D["PERFUMES"]):
         cats.append("ofertas")
     PERF.append({
         "nome": nome, "slug": slugify(nome), "marca": p["marca"], "tipo": p["tipo"], "frase": p["frase"],
-        "notas": p["notas"], "ocasiao": p["ocasiao"], "genero": g, "ofertas": ofs, "ok": ok, "melhor": melhor,
+        "notas": p["notas"], "ocasiao": p["ocasiao"], "genero": g, "ofertas": ofs, "ok": ok, "melhor": melhor, "amz": amz,
         "preco": min(o["ref"] for o in novos), "pct": pct, "familias": familias(nome, p["notas"]),
         "ocasioes": oc, "estacoes": est, "intensidade": intensidade(p["tipo"]), "insp": insp,
         "nicho": nome in D["INSPIRADO"], "cats": cats, "ordem": ordem, "img_b64": IMGFILE.get(nome),
@@ -606,7 +609,10 @@ def card(p, origem, i=99, rico=False):
     if outras:
         q = min(outras, key=lambda q: q["ref"])
         loja = f'<p class="card-store">{onde} · {link_oferta(p, q, "alt-link", LOJA[q["loja"]] + " " + brl(q["ref"]), origem + "_alt", i)}</p>'
-    tam = '<span class="size">Vários tamanhos</span>' if len({q["tamanho"] for q in p["ok"]}) > 1 else ""  # sem ml no card: o cliente achava que só tinha aquele tamanho
+    elif p["amz"]:
+        q = next((a for a in p["amz"] if a["tamanho"] == o["tamanho"]), p["amz"][0])
+        loja = f'<p class="card-store">{onde} · {link_oferta(p, q, "alt-link", "ver na Amazon", origem + "_alt", i)}</p>'
+    tam = '<span class="size">Vários tamanhos</span>' if len({q["tamanho"] for q in p["ok"] + p["amz"]}) > 1 else ""  # sem ml no card: o cliente achava que só tinha aquele tamanho
     data = f'<span class="price-date">Conferido em {data_br(o["conferido"])[:5]}</span>' if rico or velho(o) else ""
     busca = " ".join([p["nome"], p["marca"], p["notas"], " ".join(FAM_NOME[f] for f in p["familias"]), (p["insp"][1] if p["insp"] else "")])
     lazy = 'loading="lazy" decoding="async"' if i > 3 else 'fetchpriority="high"' if i == 0 else ""
@@ -850,7 +856,19 @@ def pg_perfume(p):
     notas = "".join(f"<li>{E(n.strip())}</li>" for n in p["notas"].split(","))
     insp = f'<p class="insp">✦ {E(p["insp"][0])} {E(p["insp"][1])}, da {E(p["insp"][2])}</p>' if p["insp"] else ""
     ofs = ""
-    for o in sorted(p["ofertas"], key=lambda o: (int((re.findall(r"\d+", o["tamanho"]) or ["0"])[0]), o.get("ref", 9e9))):
+    com_ml = {o["tamanho"] for o in p["ok"]}
+    so_amz = [{**a, "status": "so_amazon"} for a in p["amz"] if a["tamanho"] not in com_ml]
+    na_amazon = {a["tamanho"] for a in so_amz}
+    for o in sorted([o for o in p["ofertas"] if o["status"] == "ok" or o["tamanho"] not in na_amazon] + so_amz, key=lambda o: (int((re.findall(r"\d+", o["tamanho"]) or ["0"])[0]), o.get("ref", 9e9))):
+        if o["status"] == "so_amazon":
+            ofs += f"""<div class="offer">
+ <div class="offer-top"><span class="offer-size">{E(o['tamanho'] or p['tipo'])} <span class="offer-site site-amazon">Amazon</span></span></div>
+ <p class="offer-meta">O preço de hoje aparece direto no anúncio.</p>
+ {link_oferta(p, o, 'btn btn-gold btn-block', 'Ver preço na Amazon ' + IC['out'], 'pagina_perfume')}
+</div>"""
+            continue
+        na_amz = next((a for a in p["amz"] if a["tamanho"] == o["tamanho"]), None)
+        extra = link_oferta(p, na_amz, "btn btn-ghost btn-block", "Ver preço na Amazon " + IC["out"], "pagina_perfume") if na_amz else ""
         if o["status"] != "ok":
             ofs += f'<div class="offer off"><div class="offer-top"><span class="offer-size">{E(o["tamanho"] or "Frasco")}</span></div><p class="offer-meta">Indisponível na última conferência.</p></div>'
             continue
@@ -870,7 +888,7 @@ def pg_perfume(p):
  <div class="offer-top"><span class="offer-size">{E(o['tamanho'] or p['tipo'])} <span class="offer-site site-{o['loja']}">{LOJA[o['loja']]}</span></span><span>{pct}</span></div>
  <p class="offer-price">{preco_html(o)}</p>
  <p class="offer-meta">{'<br>'.join(meta)}</p>
- {link_oferta(p, o, 'btn btn-gold btn-block', ("Ver na Amazon" if o.get("loja") == "amazon" else "Ver no Mercado Livre") + ' ' + IC['out'], 'pagina_perfume')}
+ {link_oferta(p, o, 'btn btn-gold btn-block', ("Ver na Amazon" if o.get("loja") == "amazon" else "Ver no Mercado Livre") + ' ' + IC['out'], 'pagina_perfume')}{extra}
 </div>"""
     com_hist = sorted(p["ok"], key=lambda o: (ml_de(o["tamanho"]) or 0, o["loja"] != "ml"))
     tabs, panes = "", ""
