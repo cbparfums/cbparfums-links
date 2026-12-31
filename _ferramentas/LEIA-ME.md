@@ -49,4 +49,4 @@ Pasta com underline: o GitHub Pages não publica. É a fonte do site cbparfumss.
 - Só o anúncio próprio (`/up/MLBU...`) trava o vendedor. Sempre gerar o link a partir dele: abrir a página, conferir loja (oficial, ou +10 mil vendas com "NF-e verificada"; nunca SEMIKE), clicar em Compartilhar e copiar o meli.la.
 - Testar todo link novo: se cair em `/social/.../lists`, o anúncio está pausado ou o link nasceu quebrado.
 - Conferência rápida de todos os links (Chrome, numa aba de www.mercadolivre.com.br): abrir cada meli.la num iframe, ler o card em destaque e o destino do botão "Ir para produto" (`/up/` = travado; `/p/` sem `pdp_filters` = pode trocar) e comparar com `assets/catalogo.json`. Leva cerca de 1 minuto para 183 links.
-- 30/12, 23h: 183 de 183 com preço e vendedor batendo; 159 travados; 24 ainda em catálogo (quase todos com loja oficial na frente).
+- 30/12, 23h55: 198 links conferidos no site do ar, todos com preço e vendedor batendo. A Amazon não abre no navegador do Claude: preço de lá só com o Caio olhando. Preço com mais de 5 dias não vira o principal nem disputa "mais barato".

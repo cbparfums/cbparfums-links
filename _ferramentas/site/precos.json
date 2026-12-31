@@ -596,11 +596,11 @@
   "status": "ok",
   "vendedor": "Rabanne",
   "de": 1159.0,
-  "por": 811.89,
-  "parcelas": "10x R$ 81,19 sem juros",
+  "por": 857.66,
+  "parcelas": "12x R$ 82,94",
   "nome": "Million Gold",
   "tamanho": "200 ml",
-  "conferido": "2026-12-30T22:50"
+  "conferido": "2026-12-30T23:55"
  },
  "https://meli.la/1RwbLHm": {
   "status": "ok",
@@ -617,16 +617,6 @@
   "nome": "Hawas Black",
   "tamanho": "",
   "conferido": "2026-12-13T11:10"
- },
- "https://meli.la/14fgsrM": {
-  "status": "ok",
-  "vendedor": "Lipx",
-  "de": 324.9,
-  "por": 219.9,
-  "parcelas": "12x R$ 21,77",
-  "nome": "9pm",
-  "tamanho": "",
-  "conferido": "2026-12-30T22:50"
  },
  "https://meli.la/1VpZ1Uf": {
   "status": "quebrado",
@@ -2231,5 +2221,15 @@
   "conferido": "2026-12-30T23:30",
   "de": 879.0,
   "parcelas": "9x R$ 54,33 sem juros"
+ },
+ "https://meli.la/1ibzpoG": {
+  "status": "ok",
+  "nome": "9pm",
+  "tamanho": "",
+  "por": 259.9,
+  "de": 389.9,
+  "vendedor": "KLASSEY",
+  "parcelas": "12x R$ 25,42",
+  "conferido": "2026-12-30T23:55"
  }
 }
