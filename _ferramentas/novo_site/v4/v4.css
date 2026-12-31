@@ -25,6 +25,15 @@
 .comb dt{font-size:.9rem;font-weight:600;color:var(--gold-d);margin-bottom:2px}.comb dd{margin:0;font-size:1.1rem;line-height:1.45}
 .pir dt{font-weight:600;font-size:1.05rem;margin-bottom:10px}.pir dt span{display:block;font-weight:400;font-size:.9rem;color:var(--ink-2)}.pir dd{margin:0}
 .mini{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px}.mini li{display:flex;align-items:center;gap:7px;min-height:38px;font-size:1rem}.mini img{width:38px;height:38px;flex:none}
+.btn-amz{background:#232F3E;color:#fff;border-color:#232F3E}.btn-amz:hover{background:#131A22;color:#fff}
+.chip-amz{border-color:#232F3E;font-weight:600}
+.card .btn+.btn-amz{margin-top:6px}
+.loja-esc{padding:30px 0 34px;background:var(--off)}.loja-esc h2{font-size:clamp(1.9rem,7vw,2.6rem);margin-bottom:16px}
+.loja-b{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.loja-b a{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:112px;padding:16px;border-radius:var(--r-lg);text-decoration:none;color:#fff;transition:transform .2s}
+.loja-b a:hover{transform:translateY(-2px)}.loja-b strong{font-size:1.2rem;line-height:1.2}.loja-b span{font-size:.92rem;line-height:1.35;opacity:.92}
+.loja-ml{background:var(--brown)}.loja-amz{background:#232F3E}
+.amz-home{background:var(--well)}.amz-home .card{background:transparent}.amz-home .card-img{background:#FBF9F5}.amz-tam{font-size:.92rem;color:var(--ink-2)}
 .offer .btn+.btn{margin-top:-2px}
 .facts small,.cmp-table small,.budget small,.zp-top small{font-size:.875rem}
 .card-store,.card-price .size,.card-price .price-date{line-height:1.4}

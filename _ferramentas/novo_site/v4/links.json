@@ -1,7 +1,6 @@
 {
- "Asad": [
-  {
-   "tam": "",
+ "troca": {
+  "https://meli.la/2ioWsXc": {
    "url": "https://meli.la/1kHdfN4",
    "por": 204.0,
    "de": 259.0,
@@ -9,5 +8,7 @@
    "parcelas": "12x R$ 20,19",
    "conferido": "2026-12-31T16:20"
   }
- ]
+ },
+ "tira": [],
+ "solto": []
 }
