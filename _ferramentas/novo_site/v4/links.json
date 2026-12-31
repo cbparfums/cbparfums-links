@@ -2,13 +2,297 @@
  "troca": {
   "https://meli.la/2ioWsXc": {
    "url": "https://meli.la/1kHdfN4",
-   "por": 204.0,
-   "de": 259.0,
+   "por": 204,
+   "de": 259,
    "vendedor": "RVIMPORTADORA",
    "parcelas": "12x R$ 20,19",
-   "conferido": "2026-12-31T16:20"
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/2arawFH": {
+   "url": "https://meli.la/2zd1gQf",
+   "por": 387.41,
+   "de": 629,
+   "vendedor": "Armani Beauty",
+   "parcelas": "7x R$ 55,34 sem juros",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/1eJ2GK6": {
+   "url": "https://meli.la/1o6y2KF",
+   "por": 552.21,
+   "de": 699,
+   "vendedor": "Kassio Perfumaria",
+   "parcelas": "10x R$ 55,22 sem juros",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/1yUctP4": {
+   "url": "https://meli.la/11c1TX9",
+   "por": 610,
+   "de": 905,
+   "vendedor": "GLAM PERFUMES",
+   "parcelas": "12x R$ 58,99",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/24X3nuL": {
+   "url": "https://meli.la/2qj99zA",
+   "por": 438.11,
+   "de": 789,
+   "vendedor": "Armani Beauty",
+   "parcelas": "8x R$ 54,76 sem juros",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/2tpbbgj": {
+   "url": "https://meli.la/2iEeadT",
+   "por": 380,
+   "de": 518.85,
+   "vendedor": "Carolina Herrera",
+   "parcelas": "7x R$ 54,29 sem juros",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/24Gyvsa": {
+   "url": "https://meli.la/2Xdgp97",
+   "por": 670.69,
+   "de": 999,
+   "vendedor": "Bagatelle Perfumaria",
+   "parcelas": "12x R$ 64,86",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/1QQxugr": {
+   "url": "https://meli.la/1Y9EGB2",
+   "por": 576.63,
+   "de": 768.85,
+   "vendedor": "Rabanne",
+   "parcelas": "10x R$ 57,66 sem juros",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/2VxACxe": {
+   "url": "https://meli.la/1XUxfDQ",
+   "por": 180,
+   "de": 399.9,
+   "vendedor": "LAB 8",
+   "parcelas": "6x R$ 30 sem juros",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/1maVSZF": {
+   "url": "https://meli.la/2BtVhXu",
+   "por": 689.83,
+   "de": 1249,
+   "vendedor": "Lancôme",
+   "parcelas": "10x R$ 68,98 sem juros",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/1SckMmz": {
+   "url": "https://meli.la/23CzFha",
+   "por": 871.84,
+   "de": 1569,
+   "vendedor": "Lancôme",
+   "parcelas": "10x R$ 87,18 sem juros",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/2Nv7wKU": {
+   "url": "https://meli.la/1BU6qom",
+   "por": 723.61,
+   "de": 1099,
+   "vendedor": "Bagatelle Perfumaria",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/25QXvy5": {
+   "url": "https://meli.la/2mpri3d",
+   "por": 816.87,
+   "de": 1119,
+   "vendedor": "Kassio Perfumaria",
+   "parcelas": "10x R$ 81,69 sem juros",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/2yyc7JQ": {
+   "url": "https://meli.la/1Noa9bw",
+   "por": 728.19,
+   "de": 899,
+   "vendedor": "Bagatelle Perfumaria",
+   "parcelas": "12x R$ 70,42",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/2mNU9Xz": {
+   "url": "https://meli.la/1a3SXYV",
+   "por": 489.19,
+   "de": 698.85,
+   "vendedor": "Rabanne",
+   "parcelas": "9x R$ 54,35 sem juros",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/1RwbLHm": {
+   "url": "https://meli.la/1XEQhbS",
+   "por": 675.73,
+   "de": 928.85,
+   "vendedor": "Rabanne",
+   "parcelas": "12x R$ 65,34",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/2XS9w5Y": {
+   "url": "https://meli.la/2uJ57BW",
+   "por": 560.24,
+   "de": 848.85,
+   "vendedor": "Rabanne",
+   "parcelas": "10x R$ 56,02 sem juros",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/1YwrRyZ": {
+   "url": "https://meli.la/31us5dr",
+   "por": 274.54,
+   "de": 289,
+   "vendedor": "KLASSEY",
+   "parcelas": "12x R$ 26,86",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/2jvjrff": {
+   "url": "https://meli.la/2tneHNB",
+   "por": 230.37,
+   "de": 258.85,
+   "vendedor": "AUMAPERFUMARIA",
+   "parcelas": "6x R$ 38,40 sem juros",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/2sSJJGD": {
+   "url": "https://meli.la/19xTYaH",
+   "por": 332.03,
+   "de": 599,
+   "vendedor": "Lancôme",
+   "parcelas": "6x R$ 55,34 sem juros",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/1Dc7gBV": {
+   "url": "https://meli.la/2fNP4tz",
+   "por": 803,
+   "de": 1158.85,
+   "vendedor": "Rabanne",
+   "parcelas": "10x R$ 80,30 sem juros",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/31u7nY2": {
+   "url": "https://meli.la/2NieG6T",
+   "por": 176.36,
+   "de": 258.9,
+   "vendedor": "Lipx",
+   "parcelas": "12x R$ 17,43",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/1m3H8nG": {
+   "url": "https://meli.la/1TyyCkG",
+   "por": 812,
+   "vendedor": "Kassio Perfumaria",
+   "parcelas": "10x R$ 81,20 sem juros",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/1YhtiUm": {
+   "url": "https://meli.la/17FMYMk",
+   "por": 538,
+   "de": 859,
+   "vendedor": "Fran Makes",
+   "parcelas": "10x R$ 53,80 sem juros",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/1cqEQZP": {
+   "url": "https://meli.la/1nrS74p",
+   "por": 477.08,
+   "de": 829,
+   "vendedor": "Bagatelle Perfumaria",
+   "parcelas": "12x R$ 46,13",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/2LiV6j7": {
+   "url": "https://meli.la/2gn1Uuh",
+   "por": 289.9,
+   "de": 636.18,
+   "vendedor": "WATHIQ PARFUMS",
+   "parcelas": "12x R$ 28,36",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/18hYziF": {
+   "url": "https://meli.la/2dkmeth",
+   "por": 172,
+   "de": 308.91,
+   "vendedor": "WATHIQ PARFUMS",
+   "parcelas": "12x R$ 17",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/23GZ6HR": {
+   "url": "https://meli.la/1wFo57V",
+   "por": 139.9,
+   "de": 236.18,
+   "vendedor": "WATHIQ PARFUMS",
+   "parcelas": "12x R$ 13,83",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/1dm1LCv": {
+   "url": "https://meli.la/2QP84ue",
+   "por": 229.9,
+   "de": 327.09,
+   "vendedor": "WATHIQ PARFUMS",
+   "parcelas": "12x R$ 22,76",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/1r7R5nf": {
+   "url": "https://meli.la/2c1j12E",
+   "por": 149.9,
+   "de": 321.64,
+   "vendedor": "WATHIQ PARFUMS",
+   "parcelas": "12x R$ 14,81",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/2Xx4g23": {
+   "url": "https://meli.la/33sTNBC",
+   "por": 186.32,
+   "de": 309,
+   "vendedor": "Azzaro",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/1ibzpoG": {
+   "url": "https://meli.la/2qorYrP",
+   "por": 219.9,
+   "de": 324.9,
+   "vendedor": "Lipx",
+   "parcelas": "12x R$ 21,77",
+   "conferido": "2026-12-31T17:20"
+  },
+  "https://meli.la/1bVFHrW": {
+   "url": "https://meli.la/2yYWFEf",
+   "por": 199.9,
+   "de": 319.9,
+   "vendedor": "Zahir Parfums",
+   "parcelas": "12x R$ 19,79",
+   "conferido": "2026-12-31T17:25"
   }
  },
- "tira": [],
- "solto": []
+ "tira": [
+  "https://meli.la/1FZYGXk",
+  "https://meli.la/1GHhuGB",
+  "https://meli.la/14yBzAq"
+ ],
+ "solto": [
+  "https://meli.la/2Dvm7W1",
+  "https://meli.la/2mSknTB",
+  "https://meli.la/1tzcRU9",
+  "https://meli.la/2qEEmmK",
+  "https://meli.la/176Gwjd",
+  "https://meli.la/2XqpYU9",
+  "https://meli.la/1mU6vL9",
+  "https://meli.la/12dzq6P",
+  "https://meli.la/22yAndm",
+  "https://meli.la/2DTtWKx",
+  "https://meli.la/2Yv4rRD",
+  "https://meli.la/1QYGcXz",
+  "https://meli.la/1hGCnyc"
+ ],
+ "novo": {
+  "Azzaro Pour Homme": [
+   {
+    "tam": "100 ml",
+    "url": "https://meli.la/14uMTbj",
+    "por": 310.5,
+    "de": 569,
+    "vendedor": "Azzaro",
+    "parcelas": "6x R$ 51,75 sem juros",
+    "conferido": "2026-12-31T17:25"
+   }
+  ]
+ }
 }

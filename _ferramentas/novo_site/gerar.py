@@ -66,6 +66,9 @@ if V4:  # v4/links.json, esperando o ok: "troca" {link antigo: dados do novo}, "
                 PRECOS[_n["url"]] = {**{k: v for k, v in PRECOS.get(_u, {}).items() if k in ("nome", "tamanho")}, "status": "ok", **{k: v for k, v in _n.items() if k != "url"}}
                 _u = _n["url"]
             _ns4.append((_t, _u))
+        for _n in _L4["novo"].get(_p["nome"], []):  # tamanho novo
+            PRECOS[_n["url"]] = {"status": "ok", "nome": _p["nome"], "tamanho": _n["tam"], **{k: v for k, v in _n.items() if k not in ("url", "tam")}}
+            _ns4 = [(_t or re.sub(r".*· ", "", _p["tipo"]), _u) for _t, _u in _ns4] + [(_n["tam"], _n["url"])]
         if _ns4 != list(_ls):
             _p.pop("link", None)
             _p["links"] = _ns4
@@ -188,6 +191,10 @@ LOJA_VENDAS = {"LAB 8": "10 mil", "B.Stories": "10 mil", "Bagatelle Perfumaria":
                "Natura": "1 milhão de", "TOP USA": "5 mil", "Selvagem Essence": "100 mil", "Donzelas": "5 mil", "Jean Paul Gaultier": "100 mil",
                "G-ECOMMERCE": "10 mil", "luminestore": "10 mil", "DELLICATE": "10 mil", "Carolina Herrera": "100 mil"}
 SEM_SELO_NF = {"O Boticário", "Época Cosméticos"}
+if V4:  # vistos na página do anúncio em 31/12/2026
+    LOJAS_OFICIAIS |= {"Zahir Parfums"}
+    LOJA_VENDAS.update({"AUMAPERFUMARIA": "100 mil", "HIGGORMENEZES": "50 mil", "KID'S LIFE": "50 mil", "Mugler": "1 milhão de", "Lancôme": "1 milhão de",
+                        "Armani Beauty": "1 milhão de", "RAVISTORESP": "10 mil", "GLAMOURVARIEDADES": "10 mil", "VITORI": "10 mil", "ALTIVEZ COSMÉTICOS": "100 mil", "Zahir Parfums": "100"})
 TROCADOS = set(json.load(open(os.path.join(SITE, "links_trocados.json")))) if os.path.exists(os.path.join(SITE, "links_trocados.json")) else set()
 
 

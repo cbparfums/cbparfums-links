@@ -55,14 +55,14 @@
   "conferido": "2026-12-04T00:05"
  },
  "https://meli.la/1FZYGXk": {
-  "status": "ok",
   "nome": "Le Male Le Parfum",
   "tamanho": "125 ml",
+  "status": "ok",
   "por": 570.52,
-  "vendedor": "Jean Paul Gaultier",
-  "de": 839.0,
-  "parcelas": "12x R$ 55,17",
-  "conferido": "2026-12-31T00:25"
+  "vendedor": "DCC PARFUM STORE",
+  "conferido": "2026-12-31T17:25",
+  "de": 839,
+  "parcelas": "10x R$ 57,05 sem juros"
  },
  "https://meli.la/25BmxWL": {
   "status": "pausado",
@@ -187,14 +187,14 @@
   "conferido": "2026-12-31T00:25"
  },
  "https://meli.la/1QQxugr": {
-  "status": "ok",
   "nome": "Invictus",
   "tamanho": "100 ml",
-  "por": 615.2,
-  "vendedor": "GRIFES & ESTILO",
-  "de": 769.0,
-  "parcelas": "10x R$ 61,52 sem juros",
-  "conferido": "2026-12-31T00:25"
+  "status": "ok",
+  "por": 576.63,
+  "vendedor": "Rabanne",
+  "conferido": "2026-12-31T17:25",
+  "de": 768.85,
+  "parcelas": "10x R$ 57,66 sem juros"
  },
  "https://meli.la/14yBzAq": {
   "status": "ok",
@@ -336,14 +336,13 @@
   "de": 399.9
  },
  "https://meli.la/2qEEmmK": {
-  "status": "ok",
   "nome": "Azzaro Sport",
   "tamanho": "",
-  "por": 217.54,
+  "status": "ok",
+  "por": 223.2,
   "vendedor": "Selvagem Essence",
-  "parcelas": "12x R$ 21,53",
-  "obs": "Últimas 4 unidades",
-  "conferido": "2026-12-31T00:25"
+  "conferido": "2026-12-31T17:25",
+  "parcelas": "12x R$ 22,09"
  },
  "https://meli.la/2jvjrff": {
   "status": "ok",
@@ -581,14 +580,14 @@
   "conferido": "2026-12-31T00:25"
  },
  "https://meli.la/1cqEQZP": {
-  "status": "ok",
   "nome": "Million Gold",
   "tamanho": "100 ml",
-  "por": 450.0,
-  "vendedor": "B.Stories",
-  "de": 829.0,
-  "parcelas": "9x R$ 50 sem juros",
-  "conferido": "2026-12-31T00:25"
+  "status": "ok",
+  "por": 477.08,
+  "vendedor": "Rabanne",
+  "conferido": "2026-12-31T17:25",
+  "de": 829,
+  "parcelas": "12x R$ 46,13"
  },
  "https://meli.la/1Dc7gBV": {
   "status": "ok",
@@ -1174,13 +1173,13 @@
   "conferido": "2026-12-31T00:25"
  },
  "https://meli.la/1mU6vL9": {
-  "status": "ok",
   "nome": "Island Vanilla Dunes",
   "tamanho": "",
-  "por": 199.99,
-  "parcelas": "12x R$ 19,80",
-  "conferido": "2026-12-31T00:25",
-  "vendedor": "VITORI"
+  "status": "ok",
+  "por": 211.29,
+  "vendedor": "VITORI",
+  "conferido": "2026-12-31T17:25",
+  "parcelas": "12x R$ 20,92"
  },
  "https://meli.la/2tPU3P5": {
   "status": "quebrado",
@@ -1236,13 +1235,13 @@
   "conferido": "2026-12-31T00:25"
  },
  "https://meli.la/1bVFHrW": {
-  "status": "ok",
   "nome": "Bade'e Al Oud Noble Blush",
   "tamanho": "",
-  "por": 177.0,
-  "vendedor": "WATHIQ PARFUMS",
-  "parcelas": "12x R$ 17,49",
-  "conferido": "2026-12-31T00:25"
+  "status": "ok",
+  "por": 177,
+  "vendedor": "ONZEPERFUMARIA",
+  "conferido": "2026-12-31T17:25",
+  "parcelas": "12x R$ 17,49"
  },
  "https://meli.la/22yAndm": {
   "status": "ok",
@@ -2060,13 +2059,13 @@
   "parcelas": "12x R$ 56,49"
  },
  "https://meli.la/1QYGcXz": {
-  "status": "ok",
   "nome": "GOAT Body Splash",
   "tamanho": "",
-  "por": 78.9,
-  "vendedor": "G-ECOMMERCE",
-  "conferido": "2026-12-31T00:25",
-  "parcelas": "12x R$ 7,77"
+  "status": "ok",
+  "por": 74.9,
+  "vendedor": "bellezacreuza",
+  "conferido": "2026-12-31T17:25",
+  "de": 78.9
  },
  "https://meli.la/23GZ6HR": {
   "status": "ok",
@@ -2139,14 +2138,13 @@
   "parcelas": "10x R$ 65,92 sem juros"
  },
  "https://meli.la/2Xx4g23": {
-  "status": "ok",
   "nome": "Azzaro Pour Homme",
   "tamanho": "50 ml",
-  "por": 208.85,
-  "vendedor": "Auma Perfumaria",
-  "conferido": "2026-12-31T00:25",
-  "de": 298.85,
-  "parcelas": "6x R$ 34,81 sem juros"
+  "status": "ok",
+  "por": 199,
+  "vendedor": "RIOPALOMA",
+  "conferido": "2026-12-31T17:25",
+  "parcelas": "12x R$ 19,70"
  },
  "https://meli.la/14vQYEo": {
   "status": "ok",
@@ -2210,14 +2208,14 @@
   "parcelas": "10x R$ 59,43 sem juros"
  },
  "https://meli.la/1hGCnyc": {
-  "status": "ok",
   "nome": "Idôle",
   "tamanho": "50 ml",
-  "por": 488.94,
-  "vendedor": "Lancôme",
-  "conferido": "2026-12-31T00:25",
-  "de": 879.0,
-  "parcelas": "9x R$ 54,33 sem juros"
+  "status": "ok",
+  "por": 647.2,
+  "vendedor": "Kassio Perfumaria",
+  "conferido": "2026-12-31T17:25",
+  "de": 809,
+  "parcelas": "10x R$ 64,72 sem juros"
  },
  "https://meli.la/1ibzpoG": {
   "status": "ok",
