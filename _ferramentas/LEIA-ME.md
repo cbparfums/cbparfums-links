@@ -53,3 +53,9 @@ Pasta com underline: o GitHub Pages não publica. É a fonte do site cbparfumss.
 - Testar todo link novo: se cair em `/social/.../lists`, o anúncio está pausado ou o link nasceu quebrado.
 - Conferência rápida de todos os links (Chrome, numa aba de www.mercadolivre.com.br): abrir cada meli.la num iframe, ler o card em destaque e o destino do botão "Ir para produto" (`/up/` = travado; `/p/` sem `pdp_filters` = pode trocar) e comparar com `assets/catalogo.json`. Leva cerca de 1 minuto para 183 links.
 - 30/12, 23h55: 198 links conferidos no site do ar, todos com preço e vendedor batendo. A Amazon não abre no navegador do Claude: preço de lá só com o Caio olhando. Preço com mais de 5 dias não vira o principal nem disputa "mais barato".
+
+## Versão 4 (prévia em /novo/ desde 31/12/2026, esperando o ok do Caio)
+- Gerar a prévia: `python3 _ferramentas/novo_site/gerar.py --previa --v4` (vai para /novo/, fora do Google). O site oficial não muda.
+- Aprovou: criar o arquivo vazio `_ferramentas/novo_site/V4_NO_AR` e rodar `atualizar_site.py`. Depois trocar `novo/index.html` pelo redirecionamento de antes.
+- `novo_site/dentro.py` (Ver por dentro, É pra você, pirâmide, títulos e descrições do Google, letra mínima de 14 px), `novo_site/v4/` (142 frascos 600x720 sem fundo, ingredientes, css, js) e `novo_site/v4/links.json` (links novos esperando o ok).
+- Perfume novo: precisa da pirâmide em `notas/pir1.txt` ou `pir2.txt` (Fragrantica) e do frasco sem fundo em `v4/frascos/<slug>.webp`; sem isso a página sai no modelo antigo.
