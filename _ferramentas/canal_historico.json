@@ -1,8 +1,47 @@
 [
-{"data": "2026-12-23", "nome": "Effervescent", "marca": "Lab 8", "genero": "Masculino"},
-{"data": "2026-12-23", "nome": "La Vie Est Belle", "marca": "Lancôme", "genero": "Feminino"},
-{"data": "2026-12-23", "nome": "Stronger With You", "marca": "Emporio Armani", "genero": "Masculino"},
-{"data": "2026-12-24", "nome": "Acqua di Giò", "marca": "Giorgio Armani", "genero": "Masculino"},
-{"data": "2026-12-24", "nome": "Liquid Brun", "marca": "French Avenue", "genero": "Masculino"},
-{"data": "2026-12-25", "nome": "Fakhar Rose", "marca": "Lattafa", "genero": "Feminino"}
+{
+"data": "2026-12-23",
+"nome": "Effervescent",
+"marca": "Lab 8",
+"genero": "Masculino"
+},
+{
+"data": "2026-12-23",
+"nome": "La Vie Est Belle",
+"marca": "Lancôme",
+"genero": "Feminino"
+},
+{
+"data": "2026-12-23",
+"nome": "Stronger With You",
+"marca": "Emporio Armani",
+"genero": "Masculino"
+},
+{
+"data": "2026-12-24",
+"nome": "Acqua di Giò",
+"marca": "Giorgio Armani",
+"genero": "Masculino"
+},
+{
+"data": "2026-12-24",
+"nome": "Liquid Brun",
+"marca": "French Avenue",
+"genero": "Masculino"
+},
+{
+"data": "2026-12-25",
+"nome": "Fakhar Rose",
+"marca": "Lattafa",
+"genero": "Feminino"
+},
+{
+"data": "2026-12-31",
+"nome": "Effervescent Summer",
+"marca": "Lab 8",
+"genero": "Masculino",
+"tamanho": "100 ml",
+"por": 197.0,
+"url": "https://meli.la/2DzmBB9"
+}
 ]
