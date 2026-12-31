@@ -148,6 +148,13 @@ def data_br(iso):
 
 SELO = {"oficial": "Loja oficial", "lider": "MercadoLíder"}
 LOJA = {"ml": "Mercado Livre", "amazon": "Amazon"}
+# selo de "Loja oficial" visto na página do anúncio em 30/12/2026
+LOJAS_OFICIAIS = {"LAB 8", "B.Stories", "Bagatelle Perfumaria", "GRIFES & ESTILO", "Rabanne", "KLASSEY", "Azzaro", "BREUTRONIC", "O Boticário",
+                  "JLD MAGAZINE", "WATHIQ PARFUMS", "Lipx", "Clube Rosa", "GLAM PERFUMES", "Época Cosméticos", "Rocha Importados",
+                  "Flor de Primavera Cosméticos", "Kassio Perfumaria", "Auma Perfumaria", "TOP USA", "Natura", "Carolina Herrera",
+                  "Jean Paul Gaultier", "Armani Beauty", "Lancôme", "Mugler", "Selvagem Essence", "Fran Makes", "KID'S LIFE",
+                  "ALTIVEZ COSMÉTICOS", "Donzelas", "Mm Santos", "Barbours Beauty"}
+LOJAS_LIDER = {"DCC PARFUM STORE", "ALQBEAUTY", "LOLABEAUTYSHOP", "VITORI"}
 PERF = []
 FORA = []  # sem link funcionando agora: saem do catálogo, mas a página continua no ar
 for ordem, p in enumerate(D["PERFUMES"]):
@@ -167,7 +174,7 @@ for ordem, p in enumerate(D["PERFUMES"]):
             o["ref"] = e["de"] if o["condicional"] else e["por"]  # preço sem cupom
             v = e.get("vendedor")
             if v:
-                selo = vend_padrao[1] if vend_padrao and slugify(vend_padrao[0]) == slugify(v) else ""
+                selo = "oficial" if v in LOJAS_OFICIAIS else "lider" if v in LOJAS_LIDER else (vend_padrao[1] if vend_padrao and slugify(vend_padrao[0]) == slugify(v) else "")
                 o["vendedor"], o["selo"] = v, selo
             elif vend_padrao and len(links) == 1:  # loja anotada para o único link do perfume
                 o["vendedor"], o["selo"] = vend_padrao

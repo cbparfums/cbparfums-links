@@ -34,7 +34,7 @@ _NOVOS = [
 ]
 for _x in _NOVOS:  # 14/12: CK One Essence sai da Amazon (R$ 557) e entra pelo Mercado Livre, loja oficial Bagatelle
     if _x["nome"] == "CK One Essence":
-        _x.pop("links", None); _x["link"] = "https://meli.la/1uep6Ct"
+        _x.pop("links", None); _x["link"] = "https://meli.la/1UZww85"
 VENDEDOR["CK One Essence"] = ("Bagatelle Perfumaria", "oficial")
 CONFIANCA["CK One Essence"] = ["Nota 4,7 · +500 vendidos", "Loja oficial Bagatelle Perfumaria · +50 mil vendas", "NF-e verificada · enviado pelo Full"]
 _JA = {p['nome'] for p in PERFUMES}  # 19/12: se já entrou pela loja oficial no ML, a Amazon vira só o 2º botão
