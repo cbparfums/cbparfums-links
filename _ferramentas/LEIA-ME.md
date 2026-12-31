@@ -43,3 +43,10 @@ Pasta com underline: o GitHub Pages não publica. É a fonte do site cbparfumss.
 - Perfume sem link funcionando sai do catálogo, mas a página continua no ar com aviso (`pg_fora`).
 - Eventos GA4 novos: `clique_oferta` (perfume, marca, tamanho, loja, site, preco, desconto, origem, posicao, pagina), `favoritou`, `comparar_adicionou`, `comparou`, `preco_desejado`. Só são enviados depois do "Aceitar" cookies.
 - Preços da Amazon são vistos à mão (o navegador do Claude não abre a Amazon): com mais de 5 dias, o card mostra a data e o perfume não vai para a vitrine da home.
+
+## Links que não "sorteiam" vendedor (30/12/2026)
+- Página de catálogo (`/p/MLB...`) é dividida entre vários vendedores: o Mercado Livre escolhe um para cada pessoa e o preço muda junto. Mesmo gerando o link com `?pdp_filters=item_id:...` ele perde o vendedor.
+- Só o anúncio próprio (`/up/MLBU...`) trava o vendedor. Sempre gerar o link a partir dele: abrir a página, conferir loja (oficial, ou +10 mil vendas com "NF-e verificada"; nunca SEMIKE), clicar em Compartilhar e copiar o meli.la.
+- Testar todo link novo: se cair em `/social/.../lists`, o anúncio está pausado ou o link nasceu quebrado.
+- Conferência rápida de todos os links (Chrome, numa aba de www.mercadolivre.com.br): abrir cada meli.la num iframe, ler o card em destaque e o destino do botão "Ir para produto" (`/up/` = travado; `/p/` sem `pdp_filters` = pode trocar) e comparar com `assets/catalogo.json`. Leva cerca de 1 minuto para 183 links.
+- 30/12, 23h: 183 de 183 com preço e vendedor batendo; 159 travados; 24 ainda em catálogo (quase todos com loja oficial na frente).
