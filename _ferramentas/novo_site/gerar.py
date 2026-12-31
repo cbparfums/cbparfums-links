@@ -537,6 +537,15 @@ def head(title, desc, path, img=None, ld=None, noindex=False, extra=""):
 {'<div class="preview-bar">Prévia do novo site. O site oficial continua no ar até a aprovação.</div>' if PREVIA else ''}"""
 
 
+def faixa_lojas(ativo):
+    """Celular: as duas lojas sempre à vista, logo abaixo do menu."""
+    if not V4:
+        return ""
+    cur = ' aria-current="page"'
+    return f"""
+<nav class="lojas-top" aria-label="Escolha a loja"><a href="{url('perfumes/')}"{cur if ativo == 'perfumes' else ''}>Mercado Livre</a><a href="{url('amazon/')}"{cur if ativo == 'amazon' else ''}>Amazon</a></nav>"""
+
+
 def topo(ativo=""):
     def a(path, txt, k):
         cur = ' aria-current="page"' if k == ativo else ""
@@ -582,7 +591,7 @@ def topo(ativo=""):
    <a class="icon-btn" href="{TIKTOK}" target="_blank" rel="noopener" aria-label="TikTok">{IC['tt']}</a>
   </div>
  </nav>
-</header>
+</header>{faixa_lojas(ativo)}
 <main id="conteudo">"""
 
 
@@ -833,7 +842,7 @@ def pg_home():
   <p class="lead">Perfumes originais, com o preço conferido e a loja que vende cada um.</p>
   <div class="hero-ctas">
    <a class="btn btn-gold" href="{url('ofertas/')}">Ver ofertas</a>
-   <a class="btn btn-line" href="{url('descubra/')}">Descobrir meu perfume</a>{f'<a class="btn btn-amz" href="{url("amazon/")}">Perfumes na Amazon</a>' if V4 else ''}
+   <a class="btn btn-line" href="{url('descubra/')}">Descobrir meu perfume</a>{f'<a class="btn btn-amz so-pc" href="{url("amazon/")}">Perfumes na Amazon</a>' if V4 else ''}
   </div>
   {cap}
  </div>
