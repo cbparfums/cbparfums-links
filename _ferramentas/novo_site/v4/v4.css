@@ -1,0 +1,35 @@
+
+/* ---------- versão 4: ver por dentro, é pra você, letra maior ---------- */
+.pdp-media.palco{--mola:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1);background:var(--well)}
+.cena{position:relative;height:min(112vw,440px);transition:height .55s cubic-bezier(.2,.7,.2,1);isolation:isolate}
+.palco.aberto .cena{height:560px}
+.pdp-media .frasco{position:absolute;left:50%;top:50%;width:min(92%,370px);height:auto;aspect-ratio:5/6;object-fit:contain;transform:translate(-50%,-50%);transition:transform .9s var(--mola);z-index:2;pointer-events:none}
+.aberto .frasco{transform:translate(-50%,-50%) scale(var(--s,.8))}
+#notas-cena{list-style:none;margin:0;padding:0;visibility:hidden;transition:visibility 0s .5s}
+.aberto #notas-cena{visibility:visible;transition-delay:0s}
+.fase{position:absolute;left:0;right:0;padding:7px 14px 0;border-top:1px solid #DFD3C1;font-weight:600;font-size:.875rem;color:var(--gold-d);opacity:0;transition:opacity .4s;z-index:0}
+.fase:first-child{border-top:0}
+.aberto .fase{opacity:1;transition-delay:.25s}
+.ing{position:absolute;width:98px;margin-left:-49px;text-align:center;transform:translateY(-50%);z-index:3;line-height:1.25}
+.ing b{display:block;font-weight:600;font-size:.875rem;margin-top:6px;opacity:0;transition:opacity .3s;text-wrap:balance}
+.pdp-media .pic{display:block;width:78px;height:78px;aspect-ratio:1;margin:auto;opacity:0;transform:translate(calc(var(--dx)*2.4px),calc(var(--dy)*3px)) scale(.25) rotate(-120deg);transition:transform .5s cubic-bezier(.4,0,.7,.3),opacity .25s .15s;filter:drop-shadow(0 9px 8px rgba(58,36,26,.26))}
+.aberto .pic{opacity:1;transform:rotate(var(--r));transition:transform 1.15s var(--mola) var(--d),opacity .22s calc(var(--d) + 60ms)}
+.aberto .ing b{opacity:1;transition-delay:calc(var(--d) + 420ms)}
+.aberto .bob{display:block;animation:bob var(--b) ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
+.abrir{display:block;width:100%;min-height:56px;border:0;background:var(--brown);color:#fff;font-weight:600;font-size:1.05rem;cursor:pointer}
+.abrir:hover{background:var(--black)}.abrir:focus-visible{outline-offset:-5px}
+.pv{margin-top:36px}.pv h2{font-size:1.9rem;margin-bottom:14px}
+.comb,.pir{margin:0}.comb div,.pir div{padding:14px 0;border-top:1px solid var(--line)}
+.comb div:last-child,.pir div:last-child{border-bottom:1px solid var(--line)}
+.comb dt{font-size:.9rem;font-weight:600;color:var(--gold-d);margin-bottom:2px}.comb dd{margin:0;font-size:1.1rem;line-height:1.45}
+.pir dt{font-weight:600;font-size:1.05rem;margin-bottom:10px}.pir dt span{display:block;font-weight:400;font-size:.9rem;color:var(--ink-2)}.pir dd{margin:0}
+.mini{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px}.mini li{display:flex;align-items:center;gap:7px;min-height:38px;font-size:1rem}.mini img{width:38px;height:38px;flex:none}
+.offer .btn+.btn{margin-top:-2px}
+.facts small,.cmp-table small,.budget small,.zp-top small{font-size:.875rem}
+.card-store,.card-price .size,.card-price .price-date{line-height:1.4}
+@media (min-width:900px){.cena{height:620px}.palco.aberto .cena{height:660px}.pdp-media .frasco{width:min(78%,460px)}.ing{width:140px;margin-left:-70px}.pdp-media .pic{width:112px;height:112px}.fase{padding-left:20px}.ing b{font-size:.95rem}}
+/* celular: famílias e momentos passam de lado, para a página inicial não ficar tão comprida */
+@media (max-width:719px){.rail{scroll-padding-inline:20px}.budgets.rolar{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(82vw,320px);gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:20px;margin-inline:-20px;padding:2px 20px 14px;scrollbar-width:thin}.budgets.rolar>*{scroll-snap-align:start}
+.tiles.rolar{scroll-padding-inline:20px;display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(66vw,260px);overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-20px;padding:2px 20px 14px;scrollbar-width:thin}.tiles.rolar>*{scroll-snap-align:start}}
+@media (prefers-reduced-motion:reduce){.aberto .bob{animation:none}}

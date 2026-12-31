@@ -19,7 +19,9 @@ REPO = os.path.dirname(FERR)
 SITE = os.path.join(FERR, "site")
 PREVIA = "--previa" in sys.argv
 # True = Amazon só com o botão "Ver preço na Amazon", sem número digitado (regra do Programa de Associados). Esperando o ok do Caio.
-AMZ_BOTAO = "--amazon-botao" in sys.argv
+V4 = "--v4" in sys.argv or os.path.exists(os.path.join(AQUI, "V4_NO_AR"))  # versão 4 inteira: só com --v4 (prévia) até o ok; aprovada = criar o arquivo V4_NO_AR
+AMZ_BOTAO = V4 or "--amazon-botao" in sys.argv
+AMZ_PAG = V4 or "--amazon-pagina" in sys.argv
 BASE = "/novo/" if PREVIA else "/"
 OUT = os.path.join(REPO, "novo") if PREVIA else REPO
 DOMINIO = "https://cbparfumss.com.br"
@@ -31,6 +33,9 @@ ZAP = "canal"  # como o site chama o WhatsApp: "canal" ou "grupo" (ao trocar o l
 OFERTA_MIN = 20  # % mínimo para entrar em "ofertas"
 
 E = lambda s: html.escape(str(s), quote=True)
+if V4:
+    sys.path.insert(0, AQUI)
+    import dentro
 
 # ---------------------------------------------------------------- dados
 _src = open(os.path.join(SITE, "build.py")).read()
@@ -47,6 +52,14 @@ D = _ns
 IMGFILE = dict(re.findall(r'"nome": "([^"]+)",.*?"img": open\(f"\{DIR\}/([a-z0-9_]+)_b64\.txt"\)', _src, re.S))
 IMGFILE.update(_ns.get("IMGFILE_EXTRA", {}))
 PRECOS = json.load(open(os.path.join(SITE, "precos.json")))
+if V4:  # links novos esperando o ok: v4/links.json = {"Nome": [{"tam","url","por","de","vendedor","parcelas","conferido"}]} substitui os do perfume
+    for _n, _ls in json.load(open(os.path.join(AQUI, "v4", "links.json"))).items():
+        for _p in D["PERFUMES"]:
+            if _p["nome"] == _n:
+                _p.pop("link", None)
+                _p["links"] = [(l["tam"], l["url"]) for l in _ls]
+        for l in _ls:
+            PRECOS[l["url"]] = {"status": "ok", "nome": _n, "tamanho": l["tam"], **{k: l[k] for k in ("por", "de", "vendedor", "parcelas", "conferido") if k in l}}
 AMAZON = {k: v for k, v in json.load(open(os.path.join(SITE, "amazon.json"))).items() if not k.startswith("_")} if os.path.exists(os.path.join(SITE, "amazon.json")) else {}
 HIST = json.load(open(os.path.join(SITE, "historico.json"))) if os.path.exists(os.path.join(SITE, "historico.json")) else []
 
@@ -279,6 +292,9 @@ def foto(p, ext="webp", absoluto=False):
     """Endereço da foto do perfume: cópia local ou, se houver, a foto do Mercado Livre."""
     if p.get("img_url"):
         return p["img_url"] if ext == "webp" else re.sub(r"\.webp$", ".jpg", p["img_url"])
+    if V4 and dentro.frasco(p["slug"]):
+        v = hashlib.md5(open(dentro.frasco(p["slug"]), "rb").read()).hexdigest()[:8]
+        return (DOMINIO + "/" if absoluto else BASE) + "assets/img/" + p["slug"] + "." + ext + "?v=" + v
     v = hashlib.md5(open(os.path.join(SITE, p["img_b64"] + "_b64.txt"), "rb").read()).hexdigest()[:8] if p.get("img_b64") else ""
     return (DOMINIO + "/" if absoluto else BASE) + "assets/img/" + p["slug"] + "." + ext + (f"?v={v}" if v else "")
 
@@ -348,7 +364,22 @@ def preparar_assets():
     for f in sorted(os.listdir(os.path.join(AQUI, "static"))):
         a = os.path.join(AQUI, "static", f)
         shutil.copytree(a, os.path.join(ASSETS, f)) if os.path.isdir(a) else shutil.copy(a, os.path.join(ASSETS, f))
+    if V4:
+        shutil.copytree(os.path.join(dentro.V4, "ing"), os.path.join(ASSETS, "ing"))
+        shutil.copy(os.path.join(dentro.V4, "dentro.js"), os.path.join(ASSETS, "dentro.js"))
+        open(os.path.join(ASSETS, "site.css"), "w").write(css_final())
+        js = open(os.path.join(ASSETS, "site.js")).read()
+        assert js.count("  /* Clube VIP: cliques") == 1
+        open(os.path.join(ASSETS, "site.js"), "w").write(js.replace("  /* Clube VIP: cliques", "  window.cbEvento = evento;\n  /* Clube VIP: cliques"))
     for p in PERF + FORA:
+        if V4 and dentro.frasco(p["slug"]):  # frasco nítido (600x720) com fundo transparente; nos cards vai no creme do site
+            f = Image.open(dentro.frasco(p["slug"])).convert("RGBA")
+            im = Image.new("RGB", f.size, "#F3ECE2")
+            im.paste(f, (0, 0), f)
+            im.save(os.path.join(ASSETS, "img", p["slug"] + ".webp"), quality=84, method=6)
+            im.save(os.path.join(ASSETS, "img", p["slug"] + ".jpg"), quality=86)
+            shutil.copy(dentro.frasco(p["slug"]), os.path.join(ASSETS, "img", p["slug"] + "-f.webp"))
+            continue
         if p["img_url"]:  # foto direto do Mercado Livre (sem cópia local)
             continue
         raw = open(os.path.join(SITE, p["img_b64"] + "_b64.txt")).read().split(",")[-1]
@@ -379,7 +410,15 @@ def og_imagem():
     img.save(os.path.join(ASSETS, "og.jpg"), quality=86)
 
 
+def css_final():
+    return dentro.css(open(os.path.join(AQUI, "static", "site.css")).read())
+
+
 def ver(f):
+    if V4 and f == "site.css":
+        return hashlib.md5(css_final().encode()).hexdigest()[:8]
+    if V4 and f == "site.js":
+        return hashlib.md5(open(os.path.join(AQUI, "static", f), "rb").read() + b"4").hexdigest()[:8]
     return hashlib.md5(open(os.path.join(AQUI, "static", f), "rb").read()).hexdigest()[:8]
 
 
@@ -452,6 +491,8 @@ PARES = [
 
 def head(title, desc, path, img=None, ld=None, noindex=False, extra=""):
     canon = DOMINIO + "/" + path.lstrip("/")
+    if V4:
+        title, desc = dentro.titulo(title), dentro.descricao(desc)
     img = img or DOMINIO + "/assets/og.jpg"
     robots = '<meta name="robots" content="noindex,follow">' if (noindex or PREVIA) else '<meta name="robots" content="index,follow,max-image-preview:large">'
     ga = f'<script>window.CB_BASE="{BASE}";' + (f'window.CB_GA="{GA_ID}";' if GA_ID and not PREVIA else '') + '</script>'  # carregado só após consentimento (site.js)
@@ -520,7 +561,7 @@ def topo(ativo=""):
    <li><a href="{url('ofertas/')}">Ofertas <span aria-hidden="true">→</span></a></li>
    <li><a href="{url('perfumes/')}">Todos os perfumes <span aria-hidden="true">→</span></a></li>
    {drawer_subs}
-   <li><a href="{url('favoritos/')}">Favoritos e preços desejados <span aria-hidden="true">→</span></a></li>
+   {f'<li><a href="{url("amazon/")}">Perfumes na Amazon <span aria-hidden="true">→</span></a></li>' if AMZ_PAG else ''}<li><a href="{url('favoritos/')}">Favoritos e preços desejados <span aria-hidden="true">→</span></a></li>
    <li><a href="{url('comparar/')}">Comparar perfumes <span aria-hidden="true">→</span></a></li>
    <li><a href="{url('sobre/')}">Sobre a C&amp;B <span aria-hidden="true">→</span></a></li>
   </ul>
@@ -550,7 +591,7 @@ def rodape(scripts=""):
      <a class="icon-btn" href="{WHATSAPP}" target="_blank" rel="noopener" data-wpp="rodape" aria-label="{ZAP.capitalize()} de ofertas no WhatsApp">{IC['wpp']}</a>
     </div>
    </div>
-   <div><h3>Explorar</h3><ul><li><a href="{url('ofertas/')}">Ofertas</a></li>{cats}</ul></div>
+   <div><h3>Explorar</h3><ul><li><a href="{url('ofertas/')}">Ofertas</a></li>{cats}{f'<li><a href="{url("amazon/")}">Perfumes na Amazon</a></li>' if AMZ_PAG else ''}</ul></div>
    <div><h3>Seleções</h3><ul>{sels}<li><a href="{url('descubra/')}">Descubra seu perfume ideal</a></li><li><a href="{url('favoritos/')}">Favoritos e preços desejados</a></li><li><a href="{url('comparar/')}">Comparar perfumes</a></li></ul></div>
    <div><h3>A C&amp;B</h3><ul>
     <li><a href="{url('sobre/')}">Sobre e metodologia</a></li>
@@ -807,15 +848,15 @@ def pg_home():
 <section class="section choc" aria-labelledby="t-fam"><div class="wrap">
  <div class="section-head"><div><h2 id="t-fam">Pelo cheiro que você <em>gosta</em></h2>
  <p class="lead">Classificamos cada perfume pelas suas notas principais. Escolha uma família e veja os perfumes dela.</p></div></div>
- <div class="tiles">{fams}</div>
+ <div class="tiles{' rolar' if V4 else ''}">{fams}</div>
 </div></section>
 
 <section class="section" aria-labelledby="t-sel"><div class="wrap">
  <div class="section-head"><div><h2 id="t-sel">Um perfume para cada <em>momento</em></h2></div></div>
- <div class="tiles">{sels}</div>
+ <div class="tiles{' rolar' if V4 else ''}">{sels}</div>
 </div></section>
 
-{faixa_canal('home_faixa')}
+{'' if V4 else faixa_canal('home_faixa')}
 
 <section class="section" aria-labelledby="t-comp"><div class="wrap">
  <div class="section-head"><div><h2 id="t-comp">Na dúvida? <em>Compare.</em></h2><p class="lead">Escolha até três perfumes e veja preço, notas e ocasião lado a lado.</p></div><a class="more" href="{url('comparar/')}">Abrir o comparador</a></div>
@@ -926,9 +967,29 @@ def pg_perfume(p):
           {"@context": "https://schema.org", "@type": "Product", "name": p["nome"], "brand": {"@type": "Brand", "name": p["marca"]},
            "image": foto(p, "jpg", True), "description": f"{p['frase']} Notas principais: {p['notas']}.",
            "category": "Perfume", "offers": offers_ld}]
+    tem = V4 and dentro.frasco(p["slug"]) and p["nome"] in dentro.PIR
+    media = dentro.palco(p, BASE, foto(p).replace(".webp", "-f.webp")) if tem else f"""<div class="pdp-media"><img src="{foto(p)}" alt="Frasco do perfume {E(p['nome'])}, de {E(p['marca'])}" width="300" height="360" fetchpriority="high"></div>"""
+    if tem:
+        fatos = f"""{dentro.pra_voce(p, FAM_NOME)}
+  {dentro.piramide(p, BASE)}
+  <dl class="facts">
+   <div><dt>Família olfativa</dt><dd>{fams}</dd></div>
+   <div><dt>Intensidade</dt><dd>{INT_ROT[p['intensidade']]} <small>(pela concentração)</small></dd></div>
+   <div class="wide"><dt>Clima</dt><dd>{est}</dd></div>
+  </dl>
+  <p class="note-small">As notas são as do Fragrantica. O jeito de descrever o cheiro, a família e a intensidade são a nossa leitura delas. Fixação e projeção variam com a pele e o clima.</p>"""
+    else:
+        fatos = f"""<dl class="facts">
+   <div class="wide"><dt>Notas principais</dt><dd><ul class="notes">{notas}</ul></dd></div>
+   <div><dt>Família olfativa</dt><dd>{fams}</dd></div>
+   <div><dt>Intensidade</dt><dd>{INT_ROT[p['intensidade']]} <small>(pela concentração)</small></dd></div>
+   <div><dt>Ideal para</dt><dd>{E(p['ocasiao'])}</dd></div>
+   <div><dt>Clima</dt><dd>{est}</dd></div>
+  </dl>
+  <p class="note-small">A família e a intensidade são a nossa classificação a partir das notas principais e da concentração. Fixação e projeção variam com a pele e o clima.</p>"""
     h = head(title + " | C&B Parfums", desc, path, img=foto(p, "jpg", True), ld=ld) + topo("perfumes")
     h += f"""<div class="wrap"><div class="pdp">
- <div class="pdp-media"><img src="{foto(p)}" alt="Frasco do perfume {E(p['nome'])}, de {E(p['marca'])}" width="300" height="360" fetchpriority="high"></div>
+ {media}
  <div>
   {crumbs(('perfumes/', 'Perfumes'), (None, p['nome']))}
   <p class="brand">{E(p['marca'])}</p>
@@ -944,14 +1005,7 @@ def pg_perfume(p):
   <h2 class="sr-only">Ofertas</h2>
   <div class="offers">{ofs}</div>
   {trust}
-  <dl class="facts">
-   <div class="wide"><dt>Notas principais</dt><dd><ul class="notes">{notas}</ul></dd></div>
-   <div><dt>Família olfativa</dt><dd>{fams}</dd></div>
-   <div><dt>Intensidade</dt><dd>{INT_ROT[p['intensidade']]} <small>(pela concentração)</small></dd></div>
-   <div><dt>Ideal para</dt><dd>{E(p['ocasiao'])}</dd></div>
-   <div><dt>Clima</dt><dd>{est}</dd></div>
-  </dl>
-  <p class="note-small">A família e a intensidade são a nossa classificação a partir das notas principais e da concentração. Fixação e projeção variam com a pele e o clima.</p>
+  {fatos}
   {hist_html}
   {alvo_html}
   {comps}
@@ -963,7 +1017,7 @@ def pg_perfume(p):
  <div class="section-head"><div><h2>Perfumes <em>semelhantes</em></h2></div><a class="more" href="{url('perfumes/?familia=' + p['familias'][0])}">Mais da família {FAM_NOME[p['familias'][0]].lower()}</a></div>
  <div class="grid">{''.join(card(q, 'semelhantes', 9) for q in sim)}</div>
 </div></section>"""
-    write(path + "index.html", h + rodape())
+    write(path + "index.html", h + rodape(f'<script src="{url("assets/dentro.js")}?v={hashlib.md5(open(os.path.join(dentro.V4, "dentro.js"), "rb").read()).hexdigest()[:8]}" defer></script>' if tem else ""))
 
 
 def pg_fora(p):
@@ -1305,7 +1359,7 @@ def secao_orcamento():
     return f"""<section class="section" style="padding-top:8px" aria-labelledby="t-orc"><div class="wrap">
  <div class="section-head"><div><h2 id="t-orc">Quanto você quer <em>investir?</em></h2>
  <p class="lead">Pelo menor preço conferido em {data_br(ULTIMA)}.</p></div></div>
- <div class="budgets">{cols}</div>
+ <div class="budgets{' rolar' if V4 else ''}">{cols}</div>
 </div></section>"""
 
 
@@ -1343,7 +1397,7 @@ def pg_amazon():
  <div class="card-body"><p class="card-brand">{E(p['marca'])}</p><h3 class="card-name"><a href="{url('perfume/' + p['slug'] + '/')}">{E(p['nome'])}</a></h3>
  <p class="amz-frase">{E(p['frase'])}</p>{bts}</div></article>''')
     n = len(itens)
-    h = head("Perfumes na Amazon | C&B Parfums", f"{n} perfumes originais da nossa seleção que você encontra na Amazon.", "amazon/", noindex=True) + topo("")
+    h = head("Perfumes na Amazon | C&B Parfums", f"{n} perfumes originais da nossa seleção que você encontra na Amazon.", "amazon/", noindex=not V4) + topo("")
     h += f'''<section class="section"><div class="wrap">
  {crumbs((None, 'Perfumes na Amazon'))}
  <h1 class="h-lista">Perfumes na Amazon</h1>
@@ -1352,7 +1406,7 @@ def pg_amazon():
  <div class="grid amz">{''.join(itens)}</div>
  <p class="disclosure">Como Associado da Amazon, a C&amp;B Parfums ganha com compras qualificadas. A venda, o pagamento e a entrega são feitos pela Amazon, sem custo extra para você.</p>
 </div></section>
-<style>.amz-f{{margin:18px 0 22px}}.amz .card{{display:flex;flex-direction:column}}.amz .card-body{{display:flex;flex-direction:column;flex:1}}.amz-frase{{font-size:.92rem;color:var(--ink-2);margin:4px 0 14px}}.amz-t{{margin:auto 0 8px;font-size:.9rem;font-weight:600}}.amz-bts{{display:grid;gap:6px;grid-auto-flow:column;grid-auto-columns:1fr}}.amz-bts .btn{{padding-inline:4px;font-size:.92rem;justify-content:center;white-space:nowrap;min-height:48px}}.amz-bts.n .btn{{font-size:.86rem}}.amz h3{{margin:0}}.amz .card[hidden]{{display:none}}</style>
+<style>.amz-f{{margin:18px 0 22px}}.amz .card{{display:flex;flex-direction:column}}.amz .card-body{{display:flex;flex-direction:column;flex:1}}.amz-frase{{font-size:.92rem;color:var(--ink-2);margin:4px 0 14px}}.amz-t{{margin:auto 0 8px;font-size:.9rem;font-weight:600}}.amz-bts{{display:flex;flex-wrap:wrap;gap:6px}}.amz-bts .btn{{flex:1 1 62px;padding-inline:4px;font-size:.92rem;justify-content:center;white-space:nowrap;min-height:48px}}.amz-bts.n .btn{{font-size:.9rem}}.amz h3{{margin:0}}.amz .card[hidden]{{display:none}}</style>
 <script>document.querySelectorAll('.amz-f .chip').forEach(function(b){{b.onclick=function(){{document.querySelectorAll('.amz-f .chip').forEach(function(x){{x.setAttribute('aria-pressed',x===b)}});document.querySelectorAll('.amz .card').forEach(function(c){{c.hidden=!!b.dataset.f&&c.dataset.g!==b.dataset.f&&c.dataset.g!=='compartilhavel'}})}}}});</script>'''
     write("amazon/index.html", h + rodape())
     return n
@@ -1368,9 +1422,9 @@ def main():
                 shutil.rmtree(os.path.join(OUT, d))
     preparar_assets()
     dados_js()
-    if "--amazon-pagina" in sys.argv:
+    if AMZ_PAG:
         print(pg_amazon(), "perfumes na página da Amazon")
-    paths = ["", "perfumes/", "ofertas/", "descubra/", "sobre/", "privacidade/", "termos/"]
+    paths = ["", "perfumes/", "ofertas/", "descubra/", "sobre/", "privacidade/", "termos/"] + (["amazon/"] if V4 else [])
     pg_home()
     pg_lista("perfumes/", "Todos os perfumes", "Todos os perfumes",
              "Importados, árabes e nacionais, com o preço conferido, a loja que vende e as notas de cada um. Filtre por família, preço ou ocasião.",
