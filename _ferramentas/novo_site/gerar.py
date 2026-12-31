@@ -1325,6 +1325,39 @@ def sitemap(paths):
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /novo/\nDisallow: /_ferramentas/\n\nSitemap: {DOMINIO}/sitemap.xml\n")
 
 
+def pg_amazon():
+    """Página só com os perfumes da Amazon, sem preço (link dos vídeos). Esperando o ok do Caio."""
+    itens = []
+    frente = ["Acqua di Giò", "Idôle", "Le Male", "La Nuit Trésor", "Stronger With You", "Power of You", "Invictus Victory", "Stronger With You Intensely", "Armani Code", "Club de Nuit Sillage"]
+    for p in sorted(PERF, key=lambda p: frente.index(p["nome"]) if p["nome"] in frente else 99):
+        ls = sorted(AMAZON.get(p["nome"], []), key=lambda a: ml_de(a.get("tamanho", "")) or 0)
+        if not ls:
+            continue
+        lk = lambda a, txt: link_oferta(p, {"url": a["url"], "tamanho": a.get("tamanho", ""), "loja": "amazon", "vendedor": "Amazon.com.br"}, "btn btn-gold", txt, "pagina_amazon")
+        if len(ls) == 1:
+            bts = f'<p class="amz-t">{E(ls[0].get("tamanho", ""))}</p><div class="amz-bts">' + lk(ls[0], "Ver na Amazon " + IC["out"]) + "</div>"
+        else:
+            bts = '<p class="amz-t">Ver na Amazon em</p><div class="amz-bts n">' + "".join(lk(a, E(a["tamanho"])) for a in ls) + "</div>"
+        itens.append(f'''<article class="card" data-g="{p['genero']}">
+ <a class="card-img" href="{url('perfume/' + p['slug'] + '/')}" tabindex="-1" aria-hidden="true"><img src="{foto(p)}" alt="" width="300" height="360" loading="lazy" decoding="async"></a>
+ <div class="card-body"><p class="card-brand">{E(p['marca'])}</p><h3 class="card-name"><a href="{url('perfume/' + p['slug'] + '/')}">{E(p['nome'])}</a></h3>
+ <p class="amz-frase">{E(p['frase'])}</p>{bts}</div></article>''')
+    n = len(itens)
+    h = head("Perfumes na Amazon | C&B Parfums", f"{n} perfumes originais da nossa seleção que você encontra na Amazon.", "amazon/", noindex=True) + topo("")
+    h += f'''<section class="section"><div class="wrap">
+ {crumbs((None, 'Perfumes na Amazon'))}
+ <h1 class="h-lista">Perfumes na Amazon</h1>
+ <p class="lead" style="margin-top:10px">{n} perfumes da nossa seleção que você compra direto na Amazon. O preço de hoje aparece no anúncio.</p>
+ <div class="chips amz-f" role="group" aria-label="Filtrar"><button class="chip" type="button" data-f="" aria-pressed="true">Todos</button><button class="chip" type="button" data-f="masculino" aria-pressed="false">Masculinos</button><button class="chip" type="button" data-f="feminino" aria-pressed="false">Femininos</button></div>
+ <div class="grid amz">{''.join(itens)}</div>
+ <p class="disclosure">Como Associado da Amazon, a C&amp;B Parfums ganha com compras qualificadas. A venda, o pagamento e a entrega são feitos pela Amazon, sem custo extra para você.</p>
+</div></section>
+<style>.amz-f{{margin:18px 0 22px}}.amz .card{{display:flex;flex-direction:column}}.amz .card-body{{display:flex;flex-direction:column;flex:1}}.amz-frase{{font-size:.92rem;color:var(--ink-2);margin:4px 0 14px}}.amz-t{{margin:auto 0 8px;font-size:.9rem;font-weight:600}}.amz-bts{{display:grid;gap:6px;grid-auto-flow:column;grid-auto-columns:1fr}}.amz-bts .btn{{padding-inline:4px;font-size:.92rem;justify-content:center;white-space:nowrap;min-height:48px}}.amz-bts.n .btn{{font-size:.86rem}}.amz h3{{margin:0}}.amz .card[hidden]{{display:none}}</style>
+<script>document.querySelectorAll('.amz-f .chip').forEach(function(b){{b.onclick=function(){{document.querySelectorAll('.amz-f .chip').forEach(function(x){{x.setAttribute('aria-pressed',x===b)}});document.querySelectorAll('.amz .card').forEach(function(c){{c.hidden=!!b.dataset.f&&c.dataset.g!==b.dataset.f&&c.dataset.g!=='compartilhavel'}})}}}});</script>'''
+    write("amazon/index.html", h + rodape())
+    return n
+
+
 def main():
     if PREVIA and os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -1335,6 +1368,8 @@ def main():
                 shutil.rmtree(os.path.join(OUT, d))
     preparar_assets()
     dados_js()
+    if "--amazon-pagina" in sys.argv:
+        print(pg_amazon(), "perfumes na página da Amazon")
     paths = ["", "perfumes/", "ofertas/", "descubra/", "sobre/", "privacidade/", "termos/"]
     pg_home()
     pg_lista("perfumes/", "Todos os perfumes", "Todos os perfumes",
