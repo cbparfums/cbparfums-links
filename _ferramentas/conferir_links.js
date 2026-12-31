@@ -30,4 +30,20 @@ window.conferir = async (codigos, n = 5) => {
   window.ultimaConferencia = out;
   return out.map((x) => x.join(' | ')).join('\n');
 };
+// Compara com o site: conferirSite() roda tudo; depois, diferencas() lista só o que mudou (preço fora do Pix, igual ao site).
+// Espere em chamadas separadas de até 40 s (o Chrome corta depois disso): veja ultimaConferencia.length.
+const num = (s) => parseFloat(s.replace(/[.\s]/g, '').replace(',', '.'));
+window.precoDe = (t) => {
+  const pix = /no Pix[^R]*ou R\$\s*([\d.]+(?:\s*,\s*\d{2})?)/.exec(t);
+  const v = [...t.split(/\d+x\s*R\$/)[0].matchAll(/R\$\s*([\d.]+(?:\s*,\s*\d{2})?)/g)].map((m) => num(m[1]));
+  return pix ? num(pix[1]) : /% OFF/.test(t) && v.length > 1 ? v[1] : v[0];
+};
+window.conferirSite = async () => {
+  const cat = await fetch('https://cbparfumss.com.br/assets/catalogo.json?x=' + Date.now()).then((r) => r.json());
+  window.site = {}; cat.forEach((p) => p.o.forEach((o) => { if (o.l === 'ml') site[o.u.split('/').pop()] = [p.n, o.t, o.r, o.v]; }));
+  window.ultimaConferencia = []; const fila = Object.keys(site);
+  Array.from({ length: 5 }, async () => { while (fila.length) ultimaConferencia.push(await lerLink(fila.shift())); });
+  return fila.length;
+};
+window.diferencas = () => ultimaConferencia.filter(([c, t]) => !(Math.abs(precoDe(t) - site[c][2]) < 0.02)).map(([c, t]) => c + ' | ' + site[c].join(' | ') + ' | agora: ' + t.slice(0, 160));
 'pronto';
