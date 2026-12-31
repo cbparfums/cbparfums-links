@@ -10,8 +10,11 @@ Pasta com underline: o GitHub Pages não publica. É a fonte do site cbparfumss.
 - `atualizar_site.py` — publica o que estiver valendo: se existir `novo_site/NO_AR`, gera o site novo na raiz; senão gera o site antigo e atualiza a prévia /novo/.
 - `listar_links.py` — gera `links.json` com todos os links de compra ([nome, tamanho, url]).
 - `canal.py` + `canal_base.py` — imagens de oferta 1080x1080 para o canal do WhatsApp.
+- `oferta_do_dia.py` + `canal_historico.json` — escolhe a oferta do dia (só loja oficial, 20% ou mais, sem repetir em 45 dias), gera a imagem e o texto. Uso no topo do arquivo.
+- `conferir_links.js` — confere todos os meli.la em cerca de 1 minuto, no Chrome.
 
 ## Conferência de preços
+**Use o Chrome (extensão Claude in Chrome) com `conferir_links.js`, numa aba de www.mercadolivre.com.br/ajuda.** O navegador embutido recebe erro 403 do Mercado Livre desde 29/12/2026. O passo 2 abaixo é o jeito antigo, um link por vez; os outros passos continuam valendo.
 1. `python3 _ferramentas/listar_links.py`
 2. No navegador embutido, para cada url: navegar e rodar este JS (o meli.la abre o perfil social do afiliado com o produto em destaque):
    `(()=>{const t=document.querySelector('main')?.innerText||'';const a=t.indexOf('Seguir');const b=t.indexOf('Ir para produto');return t.slice(a+6,b).replace(/\s+/g,' ').replace(/Classifica.*$/,'').trim()})()`
