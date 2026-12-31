@@ -49,16 +49,20 @@ Pasta com underline: o GitHub Pages não publica. É a fonte do site cbparfumss.
 
 ## Links que não "sorteiam" vendedor (30/12/2026)
 - Página de catálogo (`/p/MLB...`) é dividida entre vários vendedores: o Mercado Livre escolhe um para cada pessoa e o preço muda junto. Mesmo gerando o link com `?pdp_filters=item_id:...` ele perde o vendedor.
-- Só o anúncio próprio (`/up/MLBU...`) trava o vendedor. Sempre gerar o link a partir dele: abrir a página, conferir loja (oficial, ou +10 mil vendas com "NF-e verificada"; nunca SEMIKE), clicar em Compartilhar e copiar o meli.la.
+- Só o anúncio próprio (`/up/MLBU...`) trava o vendedor. Sempre gerar o link a partir dele: abrir a página, conferir loja (oficial, ou +5 mil vendas com "NF-e verificada"; nunca SEMIKE), clicar em Compartilhar e copiar o meli.la.
 - Testar todo link novo: se cair em `/social/.../lists`, o anúncio está pausado ou o link nasceu quebrado.
 - Conferência rápida de todos os links (Chrome, numa aba de www.mercadolivre.com.br): abrir cada meli.la num iframe, ler o card em destaque e o destino do botão "Ir para produto" (`/up/` = travado; `/p/` sem `pdp_filters` = pode trocar) e comparar com `assets/catalogo.json`. Leva cerca de 1 minuto para 183 links.
 - 30/12, 23h55: 198 links conferidos no site do ar, todos com preço e vendedor batendo. A Amazon não abre no navegador do Claude: preço de lá só com o Caio olhando. Preço com mais de 5 dias não vira o principal nem disputa "mais barato".
 
-## Versão 4 (prévia em /novo/ desde 31/12/2026, esperando o ok do Caio)
+## Versão 4 (no ar desde 31/12/2026, aprovada pelo Caio)
+- Backup do site anterior: branch `backup-2026-12-31`. O arquivo `novo_site/V4_NO_AR` liga a versão 4 no site oficial; `/novo/` só redireciona.
+- `v4/links.json` agora só guarda "solto" (anúncio de catálogo). Troca de link é direto em `site/build.py` ou `site/amazon_novos.py` + `site/precos.json` + `site/links_trocados.json`.
+- Fotos (31/12): 142 frascos sem fundo em `v4/frascos/`, conferidos um a um com a galeria do anúncio que o link abre. Foto nova: `https://http2.mlstatic.com/D_NQ_NP_2X_<id>-F.webp` (id da galeria do anúncio, até 1200 px, pelo navegador embutido).
+- **Sempre olhar a foto do anúncio, não só o título**: o link do Eclaire (Sieno) vendia o Eclaire Pistache com o mesmo nome. Trocado pela Lipx em 31/12.
+- Vendedor aceito: loja oficial, ou NF-e verificada com +5 mil vendas (regra do Caio desde 31/12). Nunca SEMIKE.
+- `listar_links.py` agora inclui os perfumes de `amazon_novos.py` que têm link do Mercado Livre (antes 10 links ficavam fora da conferência).
 - Gerar a prévia: `python3 _ferramentas/novo_site/gerar.py --previa --v4` (vai para /novo/, fora do Google). O site oficial não muda.
-- Aprovou: criar o arquivo vazio `_ferramentas/novo_site/V4_NO_AR` e rodar `atualizar_site.py`. Depois trocar `novo/index.html` pelo redirecionamento de antes.
 - `novo_site/dentro.py` (Ver por dentro, É pra você, pirâmide, títulos e descrições do Google, letra mínima de 14 px), `novo_site/v4/` (142 frascos 600x720 sem fundo, ingredientes, css, js) e `novo_site/v4/links.json` (links novos esperando o ok).
 - Perfume novo: precisa da pirâmide em `notas/pir1.txt` ou `pir2.txt` (Fragrantica) e do frasco sem fundo em `v4/frascos/<slug>.webp`; sem isso a página sai no modelo antigo.
 - **Achar o anúncio travado de uma loja oficial (31/12/2026):** abrir `https://lista.mercadolivre.com.br/loja/<nome-da-loja>/` no Chrome (não pede "não sou robô"; ex.: wathiq-parfums, lipx, klassey, azzaro, lancome), pegar o item, abrir `/p/MLB...?pdp_filters=item_id:MLB...`, ler `user_product_id` (MLBU...) no HTML e abrir `/perfume/up/MLBU...`: essa página é só daquela loja e o Compartilhar gera o link travado. Se a página cair na busca, o produto só existe no catálogo e o vendedor pode mudar.
-- `v4/links.json`: "troca" (link antigo e o novo travado), "tira" (vendedor abaixo da regra), "solto" (ainda no catálogo: 13), "novo" (tamanhos novos).
 - Ganho por link: na página do produto, logado, aparece "GANHOS 16%" ou "GANHOS EXTRAS 20 a 24%". Em 31/12, 30 links pagavam extra.

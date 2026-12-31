@@ -12,11 +12,13 @@ cwd = os.getcwd()
 os.chdir(os.path.join(AQUI, "site"))
 try:
     exec(compile(src[:src.index("\ncards = []")], "build.py", "exec"), ns)
+    if os.path.exists("amazon_novos.py"):  # perfumes que entraram pela Amazon e também têm link no Mercado Livre
+        exec(compile(open("amazon_novos.py").read(), "amazon_novos.py", "exec"), ns)
 finally:
     os.chdir(cwd)
 out, vistos = [], set()
 for p in ns["PERFUMES"]:
-    for tam, url in (p.get("links") or [("", p["link"])]):
+    for tam, url in (p.get("links") or ([("", p["link"])] if p.get("link") else [])):
         if url not in vistos:
             vistos.add(url)
             out.append([p["nome"], tam, url])

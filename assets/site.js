@@ -185,6 +185,7 @@
     else if (window.CB_GA && lerCk() !== "nao" && fila.length < 30) fila.push([nome, dados]);
   }
 
+  window.cbEvento = evento;
   /* Clube VIP: cliques de entrada (por origem) */
   document.addEventListener("click", function (e) {
     var a = e.target.closest("a[data-wpp]");

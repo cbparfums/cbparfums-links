@@ -192,9 +192,9 @@ LOJA_VENDAS = {"LAB 8": "10 mil", "B.Stories": "10 mil", "Bagatelle Perfumaria":
                "G-ECOMMERCE": "10 mil", "luminestore": "10 mil", "DELLICATE": "10 mil", "Carolina Herrera": "100 mil"}
 SEM_SELO_NF = {"O Boticário", "Época Cosméticos"}
 if V4:  # vistos na página do anúncio em 31/12/2026
-    LOJAS_OFICIAIS |= {"Zahir Parfums"}
+    LOJAS_OFICIAIS |= {"Zahir Parfums", "BELLE YANAWÁ"}
     LOJA_VENDAS.update({"AUMAPERFUMARIA": "100 mil", "HIGGORMENEZES": "50 mil", "KID'S LIFE": "50 mil", "Mugler": "1 milhão de", "Lancôme": "1 milhão de",
-                        "Armani Beauty": "1 milhão de", "RAVISTORESP": "10 mil", "GLAMOURVARIEDADES": "10 mil", "VITORI": "10 mil", "ALTIVEZ COSMÉTICOS": "100 mil", "Zahir Parfums": "100"})
+                        "Armani Beauty": "1 milhão de", "RAVISTORESP": "10 mil", "GLAMOURVARIEDADES": "10 mil", "VITORI": "10 mil", "ALTIVEZ COSMÉTICOS": "100 mil", "Zahir Parfums": "100", "BELLE YANAWÁ": "10 mil"})
 TROCADOS = set(json.load(open(os.path.join(SITE, "links_trocados.json")))) if os.path.exists(os.path.join(SITE, "links_trocados.json")) else set()
 
 
@@ -1490,7 +1490,7 @@ def main():
         shutil.rmtree(OUT)
     os.makedirs(OUT, exist_ok=True)
     if not PREVIA:  # limpa páginas geradas antes (perfume que saiu não fica no ar)
-        for d in ["perfume", "perfumes", "ofertas", "selecao", "descubra", "sobre", "privacidade", "termos", "comparar", "favoritos"] + [o[1] for o in ORCAMENTOS] + [c[0] for c in CATEGORIAS]:
+        for d in ["perfume", "perfumes", "ofertas", "selecao", "descubra", "sobre", "privacidade", "termos", "comparar", "favoritos", "amazon"] + [o[1] for o in ORCAMENTOS] + [c[0] for c in CATEGORIAS]:
             if os.path.isdir(os.path.join(OUT, d)):
                 shutil.rmtree(os.path.join(OUT, d))
     preparar_assets()
