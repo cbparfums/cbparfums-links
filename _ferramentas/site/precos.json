@@ -2538,5 +2538,54 @@
   "vendedor": "Auma Perfumaria",
   "parcelas": "10x R$ 98,88 sem juros",
   "conferido": "2027-01-01T12:45"
+ },
+ "https://meli.la/2WEBAtM": {
+  "status": "ok",
+  "por": 299.0,
+  "de": 399.9,
+  "vendedor": "theonestore",
+  "parcelas": "12x R$ 29,25",
+  "nome": "Elliur",
+  "tamanho": "",
+  "conferido": "2027-01-01T13:00"
+ },
+ "https://meli.la/1cExbQe": {
+  "status": "ok",
+  "por": 177.62,
+  "de": 229.95,
+  "vendedor": "Oud Essence",
+  "parcelas": "12x R$ 17,55",
+  "nome": "Sakeena",
+  "tamanho": "",
+  "conferido": "2027-01-01T13:00"
+ },
+ "https://meli.la/2QAmQWT": {
+  "status": "ok",
+  "por": 954.0,
+  "vendedor": "Kassio Perfumaria",
+  "parcelas": "10x R$ 95,40 sem juros",
+  "nome": "Good Girl Jasmine Absolute",
+  "tamanho": "80 ml",
+  "conferido": "2027-01-01T13:00"
+ },
+ "https://meli.la/1zTkRvL": {
+  "status": "ok",
+  "por": 935.2,
+  "de": 1169.0,
+  "vendedor": "Bagatelle Perfumaria",
+  "parcelas": "12x R$ 90,78",
+  "nome": "Invictus Elixir",
+  "tamanho": "200 ml",
+  "conferido": "2027-01-01T13:00"
+ },
+ "https://meli.la/1FfXcfr": {
+  "status": "ok",
+  "por": 264.8,
+  "de": 399.0,
+  "vendedor": "Azzaro",
+  "obs": "R$ 225,08 no Pix",
+  "nome": "Azzaro Sport",
+  "tamanho": "",
+  "conferido": "2027-01-01T13:00"
  }
 }

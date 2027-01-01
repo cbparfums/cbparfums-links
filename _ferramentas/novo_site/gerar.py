@@ -181,7 +181,7 @@ LOJAS_OFICIAIS = {"LAB 8", "B.Stories", "Bagatelle Perfumaria", "GRIFES & ESTILO
                   "Flor de Primavera Cosméticos", "Kassio Perfumaria", "Auma Perfumaria", "TOP USA", "Natura", "Carolina Herrera",
                   "Jean Paul Gaultier", "Armani Beauty", "Lancôme", "Mugler", "Selvagem Essence", "Fran Makes", "KID'S LIFE",
                   "ALTIVEZ COSMÉTICOS", "Donzelas", "Mm Santos", "Barbours Beauty", "G-ECOMMERCE"}
-LOJAS_LIDER = {"DCC PARFUM STORE", "ALQBEAUTY", "LOLABEAUTYSHOP", "VITORI"}
+LOJAS_LIDER = {"theonestore", "Oud Essence", "DCC PARFUM STORE", "ALQBEAUTY", "LOLABEAUTYSHOP", "VITORI"}
 # vendas da loja vistas na página do anúncio em 30/12/2026 (só quem foi conferido); NF = selo "NF-e verificada"
 LOJA_VENDAS = {"LAB 8": "10 mil", "B.Stories": "10 mil", "Bagatelle Perfumaria": "50 mil", "GRIFES & ESTILO": "10 mil", "Rabanne": "100 mil",
                "KLASSEY": "50 mil", "Azzaro": "1 milhão de", "BREUTRONIC": "10 mil", "Sieno": "750 mil", "BX TECH": "10 mil", "O Boticário": "750 mil",
@@ -194,7 +194,7 @@ SEM_SELO_NF = {"O Boticário", "Época Cosméticos"}
 if V4:  # vistos na página do anúncio em 31/12/2026
     LOJAS_OFICIAIS |= {"Zahir Parfums", "BELLE YANAWÁ"}
     LOJA_VENDAS.update({"AUMAPERFUMARIA": "100 mil", "HIGGORMENEZES": "50 mil", "KID'S LIFE": "50 mil", "Mugler": "1 milhão de", "Lancôme": "1 milhão de",
-                        "Armani Beauty": "1 milhão de", "RAVISTORESP": "10 mil", "GLAMOURVARIEDADES": "10 mil", "VITORI": "10 mil", "ALTIVEZ COSMÉTICOS": "100 mil", "Zahir Parfums": "100", "BELLE YANAWÁ": "10 mil"})
+                        "Armani Beauty": "1 milhão de", "RAVISTORESP": "10 mil", "GLAMOURVARIEDADES": "10 mil", "VITORI": "10 mil", "ALTIVEZ COSMÉTICOS": "100 mil", "Zahir Parfums": "100", "BELLE YANAWÁ": "10 mil", "theonestore": "10 mil", "Oud Essence": "10 mil"})
 TROCADOS = set(json.load(open(os.path.join(SITE, "links_trocados.json")))) if os.path.exists(os.path.join(SITE, "links_trocados.json")) else set()
 
 
