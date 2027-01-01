@@ -3,10 +3,11 @@
   "status": "ok",
   "nome": "Asad Bourbon",
   "tamanho": "",
-  "por": 289.0,
+  "por": 274.55,
   "vendedor": "KID'S LIFE",
-  "parcelas": "12x R$ 28,27",
-  "conferido": "2026-12-31T19:20"
+  "de": 289.0,
+  "parcelas": "12x R$ 26,86",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/24X3nuL": {
   "status": "ok",
@@ -60,7 +61,7 @@
   "status": "ok",
   "por": 570.52,
   "vendedor": "DCC PARFUM STORE",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 839,
   "parcelas": "10x R$ 57,05 sem juros"
  },
@@ -91,7 +92,7 @@
   "vendedor": "GRIFES & ESTILO",
   "de": 799.89,
   "parcelas": "12x R$ 52,67",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/24Gyvsa": {
   "status": "ok",
@@ -110,7 +111,7 @@
   "parcelas": "7x R$ 55,70 sem juros",
   "nome": "The Blend Bourbon",
   "tamanho": "",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2F2Qy95": {
   "nome": "Habibi King",
@@ -155,11 +156,11 @@
   "status": "ok",
   "nome": "Club de Nuit Intense Man",
   "tamanho": "",
-  "por": 230.3,
+  "por": 251.0,
+  "vendedor": "HIGGORMENEZES",
   "de": 319.0,
-  "parcelas": "12x R$ 22,80",
-  "conferido": "2026-12-31T19:20",
-  "vendedor": "HIGGORMENEZES"
+  "obs": "R$ 225,90 no Pix",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1Ydyyqn": {
   "status": "quebrado",
@@ -173,7 +174,7 @@
   "parcelas": "12x R$ 43,02",
   "nome": "The Most Wanted",
   "tamanho": "50 ml",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "vendedor": "Sieno"
  },
  "https://meli.la/2XS9w5Y": {
@@ -204,7 +205,7 @@
   "obs": "Últimas 2 unidades",
   "nome": "Invictus",
   "tamanho": "50 ml",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "vendedor": "LOLABEAUTYSHOP"
  },
  "https://meli.la/2P3Ukvw": {
@@ -215,7 +216,7 @@
   "obs": "Últimas 3 unidades",
   "nome": "Vibrato",
   "tamanho": "",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2PXL2Pn": {
   "status": "ok",
@@ -253,7 +254,7 @@
   "obs": "Outra opção: R$ 425,29 (Rabanne)",
   "nome": "1 Million",
   "tamanho": "",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2mSknTB": {
   "status": "ok",
@@ -262,7 +263,7 @@
   "parcelas": "10x R$ 73,71 sem juros",
   "nome": "Acqua di Giò Profondo EDT",
   "tamanho": "100 ml",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2pM9uHu": {
   "nome": "Khamrah",
@@ -297,7 +298,7 @@
   "parcelas": "12x R$ 30,23",
   "nome": "Maktub Gold",
   "tamanho": "",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1hDXs7x": {
   "status": "ok",
@@ -307,7 +308,7 @@
   "parcelas": "12x R$ 30,10",
   "nome": "S*x on the Rocks",
   "tamanho": "",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2DqpWV2": {
   "status": "ok",
@@ -331,18 +332,18 @@
   "parcelas": "12x R$ 19,50",
   "nome": "Effervescent Summer",
   "tamanho": "",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "vendedor": "LAB 8",
   "de": 399.9
  },
  "https://meli.la/2qEEmmK": {
+  "status": "ok",
   "nome": "Azzaro Sport",
   "tamanho": "",
-  "status": "ok",
-  "por": 223.2,
-  "vendedor": "Selvagem Essence",
-  "conferido": "2026-12-31T19:20",
-  "parcelas": "12x R$ 22,09"
+  "por": 233.0,
+  "parcelas": "6x R$ 38,83 sem juros",
+  "sem_vendedor": true,
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2jvjrff": {
   "status": "ok",
@@ -362,7 +363,7 @@
   "parcelas": "12x R$ 49,82",
   "nome": "Supremacy Collector's Edition",
   "tamanho": "",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1YwrRyZ": {
   "status": "ok",
@@ -379,10 +380,10 @@
   "nome": "Khamrah",
   "tamanho": "",
   "por": 227.0,
+  "vendedor": "RAVISTORESP",
   "de": 239.0,
   "parcelas": "12x R$ 22,47",
-  "conferido": "2026-12-31T00:25",
-  "vendedor": "RAVISTORESP"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1bVtYBN": {
   "status": "quebrado",
@@ -397,7 +398,7 @@
   "por": 162.99,
   "nome": "Attar Al Wesal",
   "tamanho": "",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1RZ8RTf": {
   "status": "quebrado",
@@ -426,7 +427,7 @@
   "parcelas": "10x R$ 89,54 sem juros",
   "de": 1479,
   "obs": "R$ 805,84 no Pix · R$ 765 com cupom",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2sPssnn": {
   "status": "quebrado",
@@ -539,7 +540,7 @@
   "parcelas": "12x R$ 48,34",
   "nome": "1 Million Black",
   "tamanho": "50 ml",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "vendedor": "LOLABEAUTYSHOP"
  },
  "https://meli.la/2bhmBAE": {
@@ -556,7 +557,7 @@
   "obs": "Outra opção: R$ 552,08 (Rabanne)",
   "nome": "1 Million Parfum",
   "tamanho": "50 ml",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "vendedor": "ALQBEAUTY"
  },
  "https://meli.la/2yyc7JQ": {
@@ -623,13 +624,12 @@
  },
  "https://meli.la/2ofRbLC": {
   "status": "ok",
-  "vendedor": "Lipx",
-  "de": 719.9,
-  "por": 338.35,
-  "parcelas": "12x R$ 33,10",
   "nome": "Club de Nuit Elite",
   "tamanho": "",
-  "conferido": "2026-12-31T19:20"
+  "por": 719.9,
+  "vendedor": "Lipx",
+  "parcelas": "12x R$ 69,61",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/29abpA7": {
   "status": "ok",
@@ -640,7 +640,7 @@
   "obs": "Últimas 4 unidades",
   "nome": "9pm Elixir",
   "tamanho": "",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1rAZSav": {
   "status": "pausado",
@@ -662,7 +662,7 @@
   "parcelas": "12x R$ 44,47",
   "nome": "Italia",
   "tamanho": "",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2yzdeyo": {
   "status": "pausado",
@@ -678,7 +678,7 @@
   "parcelas": "12x R$ 22,27",
   "nome": "Hawas Kobra",
   "tamanho": "",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/176Gwjd": {
   "status": "ok",
@@ -688,7 +688,7 @@
   "parcelas": "10x R$ 79,50 sem juros",
   "nome": "Angel",
   "tamanho": "Refil 100 ml",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2kVt2bq": {
   "status": "pausado",
@@ -704,13 +704,13 @@
  },
  "https://meli.la/2VybkuP": {
   "status": "ok",
-  "vendedor": "Lipx",
-  "de": 309.9,
-  "por": 189.0,
-  "parcelas": "12x R$ 18,71",
   "nome": "Fakhar Black",
   "tamanho": "",
-  "conferido": "2026-12-31T19:20"
+  "por": 185.94,
+  "vendedor": "Lipx",
+  "de": 309.9,
+  "parcelas": "12x R$ 18,41",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2jKLrs2": {
   "status": "ok",
@@ -720,7 +720,7 @@
   "parcelas": "12x R$ 21,57",
   "nome": "Qaed Al Fursan",
   "tamanho": "",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1HRw4Zw": {
   "status": "ok",
@@ -730,7 +730,7 @@
   "parcelas": "12x R$ 30,23",
   "nome": "Blind Ecstasy",
   "tamanho": "",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1YBmWf6": {
   "status": "ok",
@@ -740,7 +740,7 @@
   "parcelas": "12x R$ 26,50",
   "nome": "Ayat",
   "tamanho": "",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/18FSjak": {
   "status": "ok",
@@ -750,7 +750,7 @@
   "parcelas": "12x R$ 24,49",
   "nome": "Habibi Prince",
   "tamanho": "",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/12gbXoj": {
   "status": "ok",
@@ -762,13 +762,13 @@
  },
  "https://meli.la/2LiV6j7": {
   "status": "ok",
-  "vendedor": "KLASSEY",
-  "de": 377.88,
-  "por": 338.39,
-  "parcelas": "12x R$ 33,10",
   "nome": "Vulcan Feu",
   "tamanho": "",
-  "conferido": "2026-12-31T00:25"
+  "por": 338.39,
+  "vendedor": "KLASSEY",
+  "de": 377.88,
+  "parcelas": "12x R$ 33,10",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2DL8EZf": {
   "status": "ok",
@@ -778,7 +778,7 @@
   "parcelas": "12x R$ 23,96",
   "nome": "Fakhar Rose",
   "tamanho": "",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2Nhdkj5": {
   "status": "quebrado",
@@ -795,7 +795,7 @@
   "obs": "Últimas 5 unidades",
   "nome": "La Bomba",
   "tamanho": "80 ml",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2k5kG3w": {
   "status": "ok",
@@ -806,7 +806,7 @@
   "obs": "Últimas 5 unidades",
   "nome": "La Bomba",
   "tamanho": "30 ml",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1di85mD": {
   "status": "ok",
@@ -815,27 +815,25 @@
   "parcelas": "10x R$ 50,89 sem juros",
   "nome": "212 VIP Men",
   "tamanho": "100 ml",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/142iuRi": {
   "status": "ok",
-  "vendedor": "Carolina Herrera",
-  "de": 1048.0,
-  "por": 692.24,
-  "parcelas": "10x R$ 69,22 sem juros",
   "nome": "212 VIP Black",
   "tamanho": "200 ml",
-  "conferido": "2026-12-31T19:20"
+  "por": 1048.0,
+  "vendedor": "Carolina Herrera",
+  "parcelas": "10x R$ 104,88 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/26zmBvo": {
   "status": "ok",
-  "vendedor": "Carolina Herrera",
-  "de": 758.85,
-  "por": 675.37,
-  "parcelas": "12x R$ 65,31",
   "nome": "212 VIP Black",
   "tamanho": "100 ml",
-  "conferido": "2026-12-31T19:20"
+  "por": 758.85,
+  "vendedor": "Carolina Herrera",
+  "parcelas": "10x R$ 75,89 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1s6q9gy": {
   "status": "ok",
@@ -844,7 +842,7 @@
   "parcelas": "10x R$ 53,89 sem juros",
   "nome": "Very Good Girl",
   "tamanho": "30 ml",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1opbrRo": {
   "status": "ok",
@@ -853,7 +851,7 @@
   "parcelas": "12x R$ 82,08",
   "nome": "Very Good Girl Elixir",
   "tamanho": "50 ml",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1kiwG5x": {
   "status": "ok",
@@ -862,7 +860,7 @@
   "parcelas": "10x R$ 57,89 sem juros",
   "nome": "Very Good Girl Elixir",
   "tamanho": "30 ml",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1KkoYxm": {
   "status": "ok",
@@ -872,67 +870,62 @@
   "parcelas": "10x R$ 67,97 sem juros",
   "nome": "Good Girl Blush Elixir",
   "tamanho": "80 ml",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2gahZSu": {
   "status": "ok",
-  "vendedor": "Carolina Herrera",
-  "de": 578.85,
-  "por": 457.28,
-  "parcelas": "9x R$ 50,81 sem juros",
   "nome": "Good Girl Blush Elixir",
   "tamanho": "30 ml",
-  "conferido": "2026-12-31T19:20"
+  "por": 578.85,
+  "vendedor": "Carolina Herrera",
+  "parcelas": "10x R$ 57,89 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2EaXXYu": {
   "status": "ok",
-  "vendedor": "Carolina Herrera",
-  "de": 1208.0,
-  "por": 846.19,
-  "parcelas": "10x R$ 84,62 sem juros",
   "nome": "Good Girl Blush",
   "tamanho": "150 ml",
-  "conferido": "2026-12-31T19:20"
+  "por": 848.99,
+  "vendedor": "Carolina Herrera",
+  "de": 1208.0,
+  "parcelas": "10x R$ 84,90 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1GwwUvP": {
   "status": "ok",
-  "vendedor": "Carolina Herrera",
-  "de": 558.85,
-  "por": 497.37,
-  "parcelas": "9x R$ 55,26 sem juros",
   "nome": "Good Girl Blush",
   "tamanho": "30 ml",
-  "conferido": "2026-12-31T19:20"
+  "por": 558.85,
+  "vendedor": "Carolina Herrera",
+  "parcelas": "10x R$ 55,89 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1CfbCnh": {
   "status": "ok",
-  "vendedor": "Carolina Herrera",
-  "de": 1038.0,
-  "por": 644.08,
-  "parcelas": "10x R$ 64,41 sem juros",
   "nome": "Bad Boy",
   "tamanho": "150 ml",
-  "conferido": "2026-12-31T19:20"
+  "por": 1038.0,
+  "vendedor": "Carolina Herrera",
+  "parcelas": "10x R$ 103,88 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2Rcv9xA": {
   "status": "ok",
-  "vendedor": "Carolina Herrera",
-  "de": 788.85,
-  "por": 662.63,
-  "parcelas": "10x R$ 66,26 sem juros",
   "nome": "Bad Boy",
   "tamanho": "100 ml",
-  "conferido": "2026-12-31T19:20"
+  "por": 788.85,
+  "vendedor": "Carolina Herrera",
+  "parcelas": "10x R$ 78,89 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2CWiK8Z": {
   "status": "ok",
-  "vendedor": "Carolina Herrera",
-  "de": 1048.0,
-  "por": 648.99,
-  "parcelas": "10x R$ 64,90 sem juros",
   "nome": "CH Men",
   "tamanho": "200 ml",
-  "conferido": "2026-12-31T19:20"
+  "por": 1048.0,
+  "vendedor": "Carolina Herrera",
+  "parcelas": "10x R$ 104,88 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/15vXRLs": {
   "status": "ok",
@@ -941,43 +934,41 @@
   "parcelas": "10x R$ 62,89 sem juros",
   "nome": "CH Men",
   "tamanho": "50 ml",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2s1WFP7": {
   "status": "ok",
-  "vendedor": "Rabanne",
-  "de": 868.85,
-  "por": 556.06,
-  "parcelas": "10x R$ 55,61 sem juros",
   "nome": "Lady Million",
   "tamanho": "80 ml",
-  "conferido": "2026-12-31T19:20"
+  "por": 608.19,
+  "vendedor": "Rabanne",
+  "de": 868.85,
+  "parcelas": "10x R$ 60,82 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2EejRWr": {
   "status": "ok",
-  "vendedor": "Rabanne",
-  "de": 498.9,
-  "por": 379.0,
-  "parcelas": "7x R$ 54,14 sem juros",
   "nome": "Lady Million",
   "tamanho": "30 ml",
-  "conferido": "2026-12-31T19:20"
+  "por": 498.9,
+  "vendedor": "Rabanne",
+  "parcelas": "9x R$ 55,43 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/341kfh6": {
   "status": "quebrado",
   "nome": "Invictus Elixir",
   "tamanho": "200 ml",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2026-12-31T18:25"
  },
  "https://meli.la/1EisWty": {
   "status": "ok",
-  "vendedor": "Rabanne",
-  "de": 729.85,
-  "por": 576.58,
-  "parcelas": "10x R$ 57,66 sem juros",
   "nome": "Invictus Elixir",
   "tamanho": "50 ml",
-  "conferido": "2026-12-31T19:20"
+  "por": 729.85,
+  "vendedor": "Rabanne",
+  "parcelas": "10x R$ 72,98 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/14PqpG3": {
   "status": "ok",
@@ -988,18 +979,17 @@
   "obs": "R$ 707,29 no Pix · R$ 671 com cupom",
   "nome": "Sì",
   "tamanho": "100 ml",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2QPpwuZ": {
   "status": "ok",
   "nome": "My Way",
   "tamanho": "90 ml",
-  "por": 689.62,
+  "por": 785.96,
   "vendedor": "Armani Beauty",
-  "parcelas": "10x R$ 68,96 sem juros",
-  "de": 1249,
-  "obs": "R$ 655 com cupom",
-  "conferido": "2026-12-31T19:20"
+  "de": 1249.0,
+  "parcelas": "10x R$ 78,60 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/24pswDv": {
   "status": "ok",
@@ -1009,18 +999,17 @@
   "obs": "R$ 629,53 no Pix · R$ 598 com cupom",
   "nome": "My Way",
   "tamanho": "30 ml",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2aCbgsX": {
   "status": "ok",
-  "vendedor": "Armani Beauty",
-  "de": 1089.0,
-  "por": 601.78,
-  "parcelas": "10x R$ 60,18 sem juros",
-  "obs": "R$ 571 com cupom",
   "nome": "Power of You",
   "tamanho": "90 ml",
-  "conferido": "2026-12-31T19:20"
+  "por": 685.79,
+  "vendedor": "Armani Beauty",
+  "de": 1089.0,
+  "parcelas": "10x R$ 68,58 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2WPhNkX": {
   "status": "ok",
@@ -1031,7 +1020,7 @@
   "parcelas": "8x R$ 50,62 sem juros",
   "de": 589,
   "obs": "R$ 392,85 no Pix · +5% OFF com cupom",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1yQBptv": {
   "status": "ok",
@@ -1041,7 +1030,7 @@
   "parcelas": "12x R$ 60,17",
   "nome": "Scandal",
   "tamanho": "80 ml",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1W27awo": {
   "status": "ok",
@@ -1050,17 +1039,16 @@
   "por": 518.85,
   "vendedor": "Jean Paul Gaultier",
   "parcelas": "10x R$ 51,89 sem juros",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1Zw5onQ": {
   "status": "ok",
-  "vendedor": "Jean Paul Gaultier",
-  "de": 978.85,
-  "por": 783.08,
-  "parcelas": "12x R$ 75,72",
   "nome": "La Belle",
   "tamanho": "100 ml",
-  "conferido": "2026-12-31T19:20"
+  "por": 978.85,
+  "vendedor": "Jean Paul Gaultier",
+  "parcelas": "10x R$ 97,88 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2sesCnh": {
   "status": "ok",
@@ -1069,17 +1057,16 @@
   "parcelas": "9x R$ 55,43 sem juros",
   "nome": "La Belle",
   "tamanho": "30 ml",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1Jc8S4D": {
   "status": "ok",
-  "vendedor": "Jean Paul Gaultier",
-  "de": 778.85,
-  "por": 623.07,
-  "parcelas": "10x R$ 62,31 sem juros",
   "nome": "Le Male",
   "tamanho": "125 ml",
-  "conferido": "2026-12-31T19:20"
+  "por": 778.85,
+  "vendedor": "Jean Paul Gaultier",
+  "parcelas": "10x R$ 77,89 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1UvHM1A": {
   "status": "ok",
@@ -1088,7 +1075,7 @@
   "parcelas": "10x R$ 50,99 sem juros",
   "nome": "Le Male",
   "tamanho": "75 ml",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/21zBmHt": {
   "status": "pausado",
@@ -1105,18 +1092,17 @@
   "obs": "+5% OFF com cupom",
   "nome": "Chrome",
   "tamanho": "100 ml",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2ARMs8Q": {
   "status": "ok",
-  "vendedor": "Azzaro",
-  "por": 969.9,
-  "de": 1099.0,
-  "parcelas": "10x R$ 96,99 sem juros",
-  "obs": "R$ 921 com cupom",
   "nome": "Forever Wanted Elixir",
   "tamanho": "100 ml",
-  "conferido": "2026-12-31T19:20"
+  "por": 735.99,
+  "vendedor": "Azzaro",
+  "de": 1099.0,
+  "parcelas": "10x R$ 73,60 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/29LU2SA": {
   "status": "ok",
@@ -1127,18 +1113,17 @@
   "de": 819.0,
   "parcelas": "10x R$ 79,99 sem juros",
   "obs": "R$ 679,91 no Pix · R$ 611 com cupom",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1HP4Gig": {
   "status": "ok",
-  "vendedor": "Lancôme",
-  "de": 1209.0,
-  "por": 670.94,
-  "parcelas": "10x R$ 67,09 sem juros",
-  "obs": "R$ 637 com cupom",
   "nome": "Idôle",
   "tamanho": "100 ml",
-  "conferido": "2026-12-31T19:20"
+  "por": 881.0,
+  "vendedor": "Lancôme",
+  "de": 1209.0,
+  "parcelas": "10x R$ 88,10 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1t1qtMD": {
   "status": "ok",
@@ -1149,7 +1134,7 @@
   "obs": "+5% OFF com cupom",
   "nome": "Idôle",
   "tamanho": "25 ml",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1U6XVDM": {
   "status": "pausado",
@@ -1161,11 +1146,11 @@
   "status": "ok",
   "nome": "Khamrah Qahwa",
   "tamanho": "",
-  "por": 198.04,
+  "por": 241.2,
   "vendedor": "Lipx",
   "de": 253.9,
-  "parcelas": "12x R$ 19,60",
-  "conferido": "2026-12-31T19:20"
+  "parcelas": "12x R$ 23,88",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1mU6vL9": {
   "nome": "Island Vanilla Dunes",
@@ -1173,7 +1158,7 @@
   "status": "ok",
   "por": 211.29,
   "vendedor": "VITORI",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "parcelas": "12x R$ 20,92"
  },
  "https://meli.la/2tPU3P5": {
@@ -1200,16 +1185,16 @@
   "vendedor": "GRIFES & ESTILO",
   "de": 349.89,
   "parcelas": "6x R$ 41,83 sem juros",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/15UvE3S": {
   "status": "ok",
-  "vendedor": "WATHIQ PARFUMS",
-  "de": 450.0,
-  "por": 229.9,
   "nome": "Victoria",
   "tamanho": "",
-  "conferido": "2026-12-31T19:20"
+  "por": 450.0,
+  "vendedor": "WATHIQ PARFUMS",
+  "parcelas": "12x R$ 43,52",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2ebM96V": {
   "status": "ok",
@@ -1218,7 +1203,7 @@
   "parcelas": "12x R$ 29,25",
   "nome": "Delilah Blanc",
   "tamanho": "",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1Sj9agJ": {
   "status": "ok",
@@ -1227,7 +1212,7 @@
   "por": 440.9,
   "nome": "Light Blue",
   "tamanho": "",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1bVFHrW": {
   "nome": "Bade'e Al Oud Noble Blush",
@@ -1246,7 +1231,7 @@
   "parcelas": "12x R$ 13,34",
   "nome": "Floratta Red",
   "tamanho": "",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2Yv4rRD": {
   "status": "ok",
@@ -1255,7 +1240,7 @@
   "por": 117.73,
   "nome": "Kaiak Ultra Feminino",
   "tamanho": "",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2DTtWKx": {
   "status": "ok",
@@ -1265,7 +1250,7 @@
   "parcelas": "6x R$ 38,49 sem juros",
   "nome": "Una Brilho",
   "tamanho": "",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1eBBWVY": {
   "status": "ok",
@@ -1276,17 +1261,17 @@
   "de": 859.0,
   "parcelas": "10x R$ 67,86 sem juros",
   "obs": "Últimas 2 unidades",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1iF8nYk": {
   "status": "ok",
-  "vendedor": "Bagatelle Perfumaria",
-  "de": 489.0,
-  "por": 269.9,
-  "parcelas": "12x R$ 26,40",
   "nome": "Dylan Blue Pour Femme",
   "tamanho": "30 ml",
-  "conferido": "2026-12-31T19:20"
+  "por": 273.83,
+  "vendedor": "Bagatelle Perfumaria",
+  "de": 489.0,
+  "parcelas": "12x R$ 26,79",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1m3H8nG": {
   "status": "ok",
@@ -1304,7 +1289,7 @@
   "parcelas": "10x R$ 64,40 sem juros",
   "nome": "Terre d'Hermès",
   "tamanho": "50 ml",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2GsexSm": {
   "status": "ok",
@@ -1314,7 +1299,7 @@
   "parcelas": "10x R$ 100,53 sem juros",
   "nome": "Barénia",
   "tamanho": "100 ml",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1uYE6xu": {
   "status": "ok",
@@ -1322,7 +1307,7 @@
   "tamanho": "30 ml",
   "por": 588.0,
   "vendedor": "Kassio Perfumaria",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "parcelas": "10x R$ 58,80 sem juros"
  },
  "https://meli.la/1YhtiUm": {
@@ -1343,7 +1328,7 @@
   "parcelas": "10x R$ 100,30 sem juros",
   "nome": "Barénia Pleine Fleur",
   "tamanho": "100 ml",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2LFtvyi": {
   "status": "ok",
@@ -1351,28 +1336,28 @@
   "tamanho": "",
   "por": 199.99,
   "parcelas": "12x R$ 19,80",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "vendedor": "GLAMOURVARIEDADES"
  },
  "https://meli.la/2ynfFhi": {
   "status": "ok",
   "nome": "Le Male Le Parfum",
   "tamanho": "200 ml",
-  "por": 719.99,
+  "por": 944.0,
   "vendedor": "B.Stories",
-  "conferido": "2026-12-31T19:20",
   "de": 1159.0,
-  "parcelas": "10x R$ 72 sem juros"
+  "parcelas": "10x R$ 94,40 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2xiiG2u": {
   "status": "ok",
   "nome": "Le Male Le Parfum",
   "tamanho": "75 ml",
-  "por": 481.2,
+  "por": 496.08,
   "vendedor": "Bagatelle Perfumaria",
-  "conferido": "2026-12-31T19:20",
   "de": 689.0,
-  "parcelas": "12x R$ 46,53"
+  "parcelas": "12x R$ 47,97",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/11cyWYE": {
   "status": "ok",
@@ -1380,7 +1365,7 @@
   "tamanho": "150 ml",
   "por": 774.0,
   "vendedor": "B.Stories",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 1129.0,
   "parcelas": "10x R$ 77,40 sem juros"
  },
@@ -1390,7 +1375,7 @@
   "tamanho": "50 ml",
   "por": 605.07,
   "vendedor": "Bagatelle Perfumaria",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 729.0,
   "parcelas": "12x R$ 58,51"
  },
@@ -1398,11 +1383,10 @@
   "status": "ok",
   "nome": "Phantom",
   "tamanho": "50 ml",
-  "por": 538.96,
+  "por": 598.85,
   "vendedor": "Rabanne",
-  "conferido": "2026-12-31T19:20",
-  "de": 598.85,
-  "parcelas": "10x R$ 53,90 sem juros"
+  "parcelas": "10x R$ 59,89 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/18uT8b2": {
   "status": "ok",
@@ -1410,7 +1394,7 @@
   "tamanho": "",
   "por": 271.54,
   "vendedor": "KLASSEY",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 349.9,
   "parcelas": "12x R$ 26,56"
  },
@@ -1418,12 +1402,10 @@
   "status": "ok",
   "nome": "The Most Wanted",
   "tamanho": "100 ml",
-  "por": 547.83,
+  "por": 999.0,
   "vendedor": "Azzaro",
-  "conferido": "2026-12-31T19:20",
-  "de": 999.0,
-  "parcelas": "10x R$ 54,78 sem juros",
-  "obs": "+5% OFF com cupom"
+  "parcelas": "10x R$ 99,90 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2VVsd6N": {
   "status": "ok",
@@ -1431,7 +1413,7 @@
   "tamanho": "",
   "por": 380.88,
   "vendedor": "BREUTRONIC",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "parcelas": "12x R$ 37,26"
  },
  "https://meli.la/29M1V1Y": {
@@ -1440,7 +1422,7 @@
   "tamanho": "",
   "por": 343.45,
   "vendedor": "Sieno",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "parcelas": "12x R$ 33,60"
  },
  "https://meli.la/1kaNhhp": {
@@ -1449,7 +1431,7 @@
   "tamanho": "80 ml",
   "por": 609.47,
   "vendedor": "GRIFES & ESTILO",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 849.89,
   "parcelas": "10x R$ 60,95 sem juros"
  },
@@ -1459,7 +1441,7 @@
   "tamanho": "50 ml",
   "por": 580.16,
   "vendedor": "Bagatelle Perfumaria",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 699.0,
   "parcelas": "12x R$ 56,10"
  },
@@ -1478,7 +1460,7 @@
   "tamanho": "",
   "por": 250.79,
   "vendedor": "BX TECH",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "parcelas": "6x R$ 41,80 sem juros"
  },
  "https://meli.la/1r7R5nf": {
@@ -1487,9 +1469,9 @@
   "tamanho": "",
   "por": 183.9,
   "vendedor": "KLASSEY",
-  "conferido": "2026-12-31T00:25",
   "de": 256.9,
-  "parcelas": "12x R$ 18,20"
+  "parcelas": "12x R$ 18,20",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2YVssyY": {
   "status": "ok",
@@ -1497,7 +1479,7 @@
   "tamanho": "",
   "por": 389.9,
   "vendedor": "O Boticário",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "parcelas": "7x R$ 55,70 sem juros"
  },
  "https://meli.la/1q5H4RR": {
@@ -1506,7 +1488,7 @@
   "tamanho": "",
   "por": 259.9,
   "vendedor": "JLD MAGAZINE",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 498.9,
   "parcelas": "12x R$ 25,42"
  },
@@ -1514,29 +1496,25 @@
   "status": "ok",
   "nome": "Ameerati",
   "tamanho": "",
-  "por": 144.9,
+  "por": 254.36,
   "vendedor": "WATHIQ PARFUMS",
-  "conferido": "2026-12-31T19:20",
-  "de": 254.36
+  "parcelas": "12x R$ 24,88",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1a1MYdo": {
-  "status": "ok",
+  "status": "quebrado",
   "nome": "Sakeena",
   "tamanho": "",
-  "por": 194.9,
-  "vendedor": "Lipx",
-  "conferido": "2026-12-31T19:20",
-  "de": 249.9,
-  "parcelas": "12x R$ 19,29"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1NsfopL": {
   "status": "ok",
   "nome": "Floratta Flores Secretas",
   "tamanho": "",
-  "por": 135.99,
+  "por": 120.0,
   "vendedor": "Clube Rosa",
-  "conferido": "2026-12-31T19:20",
-  "de": 214.98
+  "de": 214.98,
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/23TWzid": {
   "status": "ok",
@@ -1544,7 +1522,7 @@
   "tamanho": "80 ml",
   "por": 809.19,
   "vendedor": "Bagatelle Perfumaria",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 999.0,
   "parcelas": "12x R$ 78,25"
  },
@@ -1554,7 +1532,7 @@
   "tamanho": "200 ml",
   "por": 651.0,
   "vendedor": "GLAM PERFUMES",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 925.0,
   "parcelas": "10x R$ 65,10 sem juros"
  },
@@ -1564,7 +1542,7 @@
   "tamanho": "",
   "por": 466.99,
   "vendedor": "Época Cosméticos",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 599.0,
   "obs": "R$ 443,64 no Pix",
   "parcelas": "9x R$ 51,89 sem juros"
@@ -1573,11 +1551,11 @@
   "status": "ok",
   "nome": "Pacific Aura",
   "tamanho": "",
-  "por": 235.99,
+  "por": 219.45,
   "vendedor": "Lipx",
-  "conferido": "2026-12-31T19:20",
   "de": 399.0,
-  "obs": "R$ 219,47 no Pix"
+  "parcelas": "12x R$ 21,72",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/32kcmcT": {
   "status": "ok",
@@ -1585,7 +1563,7 @@
   "tamanho": "",
   "por": 225.9,
   "vendedor": "Rocha Importados",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 259.9,
   "parcelas": "12x R$ 22,36"
  },
@@ -1595,7 +1573,7 @@
   "tamanho": "",
   "por": 261.0,
   "vendedor": "DLXECOMMERCE",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "parcelas": "12x R$ 25,53"
  },
  "https://meli.la/1LciB19": {
@@ -1604,26 +1582,22 @@
   "tamanho": "",
   "por": 164.9,
   "vendedor": "Flor de Primavera Cosméticos",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1bviBi1": {
   "status": "ok",
   "nome": "Sabah Al Ward Sugar",
   "tamanho": "",
-  "por": 139.9,
+  "por": 236.18,
   "vendedor": "WATHIQ PARFUMS",
-  "conferido": "2026-12-31T19:20",
-  "de": 236.18
+  "parcelas": "12x R$ 23,38",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/28pGNbM": {
-  "status": "ok",
+  "status": "quebrado",
   "nome": "Elliur",
   "tamanho": "",
-  "por": 260.9,
-  "vendedor": "Rocha Importados",
-  "conferido": "2026-12-31T19:20",
-  "de": 299.9,
-  "parcelas": "12x R$ 25,52"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1gHFvhA": {
   "status": "ok",
@@ -1631,18 +1605,18 @@
   "tamanho": "100 ml",
   "por": 470.0,
   "vendedor": "GLAM PERFUMES",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "parcelas": "12x R$ 45,45"
  },
  "https://meli.la/14is54T": {
   "status": "ok",
   "nome": "Stronger With You Powerfully",
   "tamanho": "100 ml",
-  "por": 692.0,
+  "por": 692.23,
   "vendedor": "Kassio Perfumaria",
-  "conferido": "2026-12-31T19:20",
   "de": 899.0,
-  "parcelas": "10x R$ 69,20 sem juros"
+  "parcelas": "10x R$ 69,22 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2Kcd3PQ": {
   "status": "ok",
@@ -1650,7 +1624,7 @@
   "tamanho": "",
   "por": 560.5,
   "vendedor": "GLAM PERFUMES",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 950.0,
   "parcelas": "12x R$ 54,20"
  },
@@ -1660,7 +1634,7 @@
   "tamanho": "200 ml",
   "por": 992.68,
   "vendedor": "Bagatelle Perfumaria",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 1079.0,
   "parcelas": "12x R$ 96,36"
  },
@@ -1668,12 +1642,10 @@
   "status": "ok",
   "nome": "Acqua di Giò Profondo",
   "tamanho": "200 ml",
-  "por": 792.9,
+  "por": 1299.0,
   "vendedor": "Auma Perfumaria",
-  "conferido": "2026-12-31T19:20",
-  "de": 1299.85,
-  "obs": "R$ 729,47 no Pix",
-  "parcelas": "10x R$ 79,29 sem juros"
+  "parcelas": "10x R$ 129,98 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1RVGE8w": {
   "status": "ok",
@@ -1681,7 +1653,7 @@
   "tamanho": "50 ml",
   "por": 516.12,
   "vendedor": "Kassio Perfumaria",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 759.0,
   "parcelas": "10x R$ 51,61 sem juros"
  },
@@ -1691,7 +1663,7 @@
   "tamanho": "",
   "por": 759.82,
   "vendedor": "GRIFES & ESTILO",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 1059.89,
   "parcelas": "12x R$ 73,47"
  },
@@ -1699,17 +1671,17 @@
   "status": "quebrado",
   "nome": "Good Girl Jasmine Absolute",
   "tamanho": "80 ml",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2026-12-31T18:25"
  },
  "https://meli.la/126QSV7": {
   "status": "ok",
   "nome": "Invictus Parfum",
   "tamanho": "50 ml",
-  "por": 401.99,
+  "por": 494.36,
   "vendedor": "GRIFES & ESTILO",
-  "conferido": "2026-12-31T19:20",
   "de": 699.89,
-  "parcelas": "8x R$ 50,25 sem juros"
+  "parcelas": "9x R$ 54,93 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1H8nYds": {
   "status": "ok",
@@ -1717,7 +1689,7 @@
   "tamanho": "",
   "por": 582.66,
   "vendedor": "GRIFES & ESTILO",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 949.89,
   "parcelas": "10x R$ 58,27 sem juros"
  },
@@ -1725,11 +1697,10 @@
   "status": "ok",
   "nome": "Invictus",
   "tamanho": "200 ml",
-  "por": 649.9,
+  "por": 1028.0,
   "vendedor": "Rabanne",
-  "conferido": "2026-12-31T19:20",
-  "de": 1028.9,
-  "parcelas": "10x R$ 64,99 sem juros"
+  "parcelas": "10x R$ 102,89 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1Tu3VPF": {
   "status": "ok",
@@ -1737,7 +1708,7 @@
   "tamanho": "",
   "por": 448.46,
   "vendedor": "Azzaro",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 699.0,
   "obs": "R$ 381,19 no Pix · +5% OFF com cupom",
   "parcelas": "8x R$ 56,06 sem juros"
@@ -1748,7 +1719,7 @@
   "tamanho": "",
   "por": 723.67,
   "vendedor": "GRIFES & ESTILO",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 929.89,
   "parcelas": "10x R$ 72,37 sem juros"
  },
@@ -1758,7 +1729,7 @@
   "tamanho": "",
   "por": 198.99,
   "vendedor": "VITRINE DIGITAL SHOP",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 265.0,
   "parcelas": "12x R$ 19,70"
  },
@@ -1768,7 +1739,7 @@
   "tamanho": "",
   "por": 209.9,
   "vendedor": "KLASSEY",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 342.9,
   "parcelas": "12x R$ 20,78"
  },
@@ -1778,7 +1749,7 @@
   "tamanho": "",
   "por": 255.0,
   "vendedor": "RVIMPORTADORA",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 449.99,
   "parcelas": "12x R$ 24,95"
  },
@@ -1786,10 +1757,10 @@
   "status": "ok",
   "nome": "Sabah Al Ward",
   "tamanho": "",
-  "por": 139.99,
+  "por": 272.55,
   "vendedor": "WATHIQ PARFUMS",
-  "conferido": "2026-12-31T19:20",
-  "de": 272.55
+  "parcelas": "12x R$ 26,66",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1SxL4Rs": {
   "status": "ok",
@@ -1797,7 +1768,7 @@
   "tamanho": "25 ml",
   "por": 506.0,
   "vendedor": "Auma Perfumaria",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 699.85,
   "obs": "R$ 480,70 no Pix"
  },
@@ -1805,11 +1776,10 @@
   "status": "ok",
   "nome": "La Vie Est Belle",
   "tamanho": "50 ml",
-  "por": 486.85,
+  "por": 808.85,
   "vendedor": "Auma Perfumaria",
-  "conferido": "2026-12-31T19:20",
-  "de": 808.85,
-  "parcelas": "12x R$ 47,08"
+  "parcelas": "12x R$ 78,22",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/18hYziF": {
   "status": "ok",
@@ -1817,19 +1787,19 @@
   "tamanho": "",
   "por": 184.9,
   "vendedor": "Rocha Importados",
-  "conferido": "2026-12-31T00:25",
   "de": 219.9,
-  "parcelas": "12x R$ 18,30"
+  "parcelas": "12x R$ 18,30",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1HuQuEF": {
   "status": "ok",
   "nome": "1 Million Lucky",
   "tamanho": "",
-  "por": 573.87,
+  "por": 595.46,
   "vendedor": "GRIFES & ESTILO",
-  "conferido": "2026-12-31T19:20",
   "de": 769.89,
-  "parcelas": "10x R$ 57,39 sem juros"
+  "parcelas": "12x R$ 57,58",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2fJacwH": {
   "status": "ok",
@@ -1837,7 +1807,7 @@
   "tamanho": "200 ml",
   "por": 700.0,
   "vendedor": "GLAM PERFUMES",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 1159.0,
   "parcelas": "10x R$ 70 sem juros"
  },
@@ -1847,7 +1817,7 @@
   "tamanho": "200 ml",
   "por": 836.83,
   "vendedor": "Bagatelle Perfumaria",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 1249.0,
   "parcelas": "12x R$ 80,92"
  },
@@ -1857,7 +1827,7 @@
   "tamanho": "",
   "por": 193.09,
   "vendedor": "Clube Rosa",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 269.0,
   "parcelas": "12x R$ 19,11"
  },
@@ -1867,7 +1837,7 @@
   "tamanho": "",
   "por": 214.9,
   "vendedor": "Lipx",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 358.9,
   "parcelas": "12x R$ 21,27"
  },
@@ -1877,7 +1847,7 @@
   "tamanho": "",
   "por": 113.39,
   "vendedor": "Natura",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 185.9,
   "parcelas": "4x R$ 28,35 sem juros"
  },
@@ -1885,11 +1855,10 @@
   "status": "ok",
   "nome": "Crystal Emerald",
   "tamanho": "50 ml",
-  "por": 528.0,
+  "por": 749.85,
   "vendedor": "Auma Perfumaria",
-  "conferido": "2026-12-31T19:20",
-  "de": 749.85,
-  "parcelas": "10x R$ 52,80 sem juros"
+  "parcelas": "10x R$ 74,98 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/32FTp4C": {
   "status": "ok",
@@ -1897,7 +1866,7 @@
   "tamanho": "",
   "por": 210.9,
   "vendedor": "KLASSEY",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 289.9,
   "parcelas": "12x R$ 20,88"
  },
@@ -1909,17 +1878,17 @@
   "vendedor": "B.Stories",
   "de": 669.0,
   "parcelas": "8x R$ 52,50 sem juros",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1PT33Sr": {
   "status": "ok",
   "nome": "Good Girl Jasmine Absolute",
   "tamanho": "50 ml",
-  "por": 635.51,
+  "por": 655.17,
   "vendedor": "Bagatelle Perfumaria",
-  "conferido": "2026-12-31T19:20",
   "de": 799.0,
-  "parcelas": "12x R$ 61,45"
+  "parcelas": "12x R$ 63,35",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2an6Fak": {
   "status": "ok",
@@ -1927,7 +1896,7 @@
   "tamanho": "30 ml",
   "por": 400.0,
   "vendedor": "GLAM PERFUMES",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 500.0,
   "parcelas": "12x R$ 38,68"
  },
@@ -1937,7 +1906,7 @@
   "tamanho": "200 ml",
   "por": 806.47,
   "vendedor": "GRIFES & ESTILO",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 1169.89,
   "parcelas": "12x R$ 77,99"
  },
@@ -1947,7 +1916,7 @@
   "tamanho": "",
   "por": 249.77,
   "vendedor": "TOP USA",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 339.0,
   "parcelas": "12x R$ 24,73"
  },
@@ -1955,11 +1924,11 @@
   "status": "ok",
   "nome": "Club Black",
   "tamanho": "",
-  "por": 375.64,
+  "por": 387.26,
   "vendedor": "Bagatelle Perfumaria",
-  "conferido": "2026-12-31T19:20",
   "de": 578.0,
-  "parcelas": "12x R$ 36,75"
+  "parcelas": "12x R$ 37,88",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2wV5nw8": {
   "status": "ok",
@@ -1967,7 +1936,7 @@
   "tamanho": "",
   "por": 317.61,
   "vendedor": "Selvagem Essence",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "parcelas": "12x R$ 31,07"
  },
  "https://meli.la/2XcMEGz": {
@@ -1976,7 +1945,7 @@
   "tamanho": "100 ml",
   "por": 761.67,
   "vendedor": "Bagatelle Perfumaria",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 819.0,
   "parcelas": "12x R$ 73,65"
  },
@@ -1986,7 +1955,7 @@
   "tamanho": "50 ml",
   "por": 568.62,
   "vendedor": "Kassio Perfumaria",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 729.0,
   "parcelas": "10x R$ 56,86 sem juros"
  },
@@ -1996,7 +1965,7 @@
   "tamanho": "",
   "por": 169.9,
   "vendedor": "Donzelas",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "parcelas": "5x R$ 33,98 sem juros"
  },
  "https://meli.la/2iogCtV": {
@@ -2005,7 +1974,7 @@
   "tamanho": "50 ml",
   "por": 578.15,
   "vendedor": "Auma Perfumaria",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 750.85,
   "parcelas": "10x R$ 57,82 sem juros"
  },
@@ -2015,7 +1984,7 @@
   "tamanho": "",
   "por": 868.21,
   "vendedor": "Bagatelle Perfumaria",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 1099.0,
   "parcelas": "10x R$ 86,82 sem juros"
  },
@@ -2025,7 +1994,7 @@
   "tamanho": "",
   "por": 836.0,
   "vendedor": "Bagatelle Perfumaria",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 1199.0,
   "parcelas": "12x R$ 80,84"
  },
@@ -2035,7 +2004,7 @@
   "tamanho": "80 ml",
   "por": 819.52,
   "vendedor": "GRIFES & ESTILO",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 969.89,
   "parcelas": "12x R$ 79,25"
  },
@@ -2043,30 +2012,28 @@
   "status": "ok",
   "nome": "Scandal Pour Homme Absolu",
   "tamanho": "",
-  "por": 584.13,
+  "por": 778.85,
   "vendedor": "Jean Paul Gaultier",
-  "conferido": "2026-12-31T19:20",
-  "de": 778.85,
-  "parcelas": "12x R$ 56,49"
+  "parcelas": "10x R$ 77,89 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1QYGcXz": {
+  "status": "ok",
   "nome": "GOAT Body Splash",
   "tamanho": "",
-  "status": "ok",
-  "por": 74.9,
-  "vendedor": "bellezacreuza",
-  "conferido": "2026-12-31T19:20",
-  "de": 78.9
+  "por": 74.99,
+  "vendedor": "Drogaria Santavenida",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/23GZ6HR": {
   "status": "ok",
   "nome": "Watani Purple Intense",
   "tamanho": "",
-  "por": 157.99,
+  "por": 156.0,
   "vendedor": "luminestore",
-  "conferido": "2026-12-31T00:25",
-  "de": 279.99,
-  "parcelas": "12x R$ 15,61"
+  "de": 299.97,
+  "parcelas": "5x R$ 31,20 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1xv8Knu": {
   "status": "ok",
@@ -2074,7 +2041,7 @@
   "tamanho": "30 ml",
   "por": 341.39,
   "vendedor": "DELLICATE",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 387.95,
   "parcelas": "12x R$ 33,40"
  },
@@ -2082,21 +2049,19 @@
   "status": "ok",
   "nome": "Stronger With You Intensely",
   "tamanho": "50 ml",
-  "por": 587.26,
+  "por": 659.85,
   "vendedor": "Auma Perfumaria",
-  "conferido": "2026-12-31T19:20",
-  "de": 659.85,
-  "obs": "R$ 528,53 no Pix"
+  "obs": "R$ 593,86 no Pix",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1w6kSTo": {
   "status": "ok",
   "nome": "Stronger With You Parfum",
   "tamanho": "50 ml",
-  "por": 528.89,
+  "por": 658.85,
   "vendedor": "Auma Perfumaria",
-  "conferido": "2026-12-31T19:20",
-  "de": 658.85,
-  "parcelas": "10x R$ 52,89 sem juros"
+  "parcelas": "10x R$ 65,89 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2JQkLSR": {
   "status": "ok",
@@ -2104,7 +2069,7 @@
   "tamanho": "105 ml",
   "por": 288.96,
   "vendedor": "Lipx",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 429.46,
   "parcelas": "12x R$ 28,27"
  },
@@ -2122,11 +2087,10 @@
   "status": "ok",
   "nome": "212 Men",
   "tamanho": "200 ml",
-  "por": 659.24,
+  "por": 998.85,
   "vendedor": "Carolina Herrera",
-  "conferido": "2026-12-31T19:20",
-  "de": 998.85,
-  "parcelas": "10x R$ 65,92 sem juros"
+  "parcelas": "10x R$ 99,88 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2Xx4g23": {
   "nome": "Azzaro Pour Homme",
@@ -2143,7 +2107,7 @@
   "tamanho": "100 ml",
   "por": 731.87,
   "vendedor": "GRIFES & ESTILO",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 849.89,
   "parcelas": "10x R$ 73,19 sem juros"
  },
@@ -2153,7 +2117,7 @@
   "tamanho": "100 ml",
   "por": 583.27,
   "vendedor": "Bagatelle Perfumaria",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 799.0,
   "parcelas": "12x R$ 56,40",
   "obs": "Últimas 5 unidades"
@@ -2164,7 +2128,7 @@
   "tamanho": "50 ml",
   "por": 528.5,
   "vendedor": "Auma Perfumaria",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 999.85,
   "parcelas": "10x R$ 52,85 sem juros"
  },
@@ -2172,11 +2136,11 @@
   "status": "ok",
   "nome": "La Nuit Trésor",
   "tamanho": "100 ml",
-  "por": 865.3,
+  "por": 1298.0,
   "vendedor": "Auma Perfumaria",
-  "conferido": "2026-12-31T19:20",
-  "de": 1298.85,
-  "parcelas": "10x R$ 86,53 sem juros"
+  "parcelas": "10x R$ 129,88 sem juros",
+  "obs": "R$ 1.168 no Pix",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2jPjLXB": {
   "status": "ok",
@@ -2184,7 +2148,7 @@
   "tamanho": "50 ml",
   "por": 575.34,
   "vendedor": "Kassio Perfumaria",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 669.0,
   "parcelas": "10x R$ 57,53 sem juros"
  },
@@ -2194,7 +2158,7 @@
   "tamanho": "100 ml",
   "por": 594.3,
   "vendedor": "Kassio Perfumaria",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 849.0,
   "parcelas": "10x R$ 59,43 sem juros"
  },
@@ -2204,7 +2168,7 @@
   "status": "ok",
   "por": 647.2,
   "vendedor": "Kassio Perfumaria",
-  "conferido": "2026-12-31T19:20",
+  "conferido": "2027-01-01T12:45",
   "de": 809,
   "parcelas": "10x R$ 64,72 sem juros"
  },
@@ -2213,10 +2177,10 @@
   "nome": "9pm",
   "tamanho": "",
   "por": 259.9,
-  "de": 389.9,
   "vendedor": "KLASSEY",
+  "de": 389.9,
   "parcelas": "12x R$ 25,42",
-  "conferido": "2026-12-31T00:25"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1kHdfN4": {
   "nome": "Asad",
@@ -2226,17 +2190,18 @@
   "de": 259,
   "vendedor": "RVIMPORTADORA",
   "parcelas": "12x R$ 20,19",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2zd1gQf": {
+  "status": "ok",
   "nome": "Stronger With You",
   "tamanho": "50 ml",
-  "status": "ok",
-  "por": 387.41,
-  "de": 629,
+  "por": 416.08,
   "vendedor": "Armani Beauty",
-  "parcelas": "7x R$ 55,34 sem juros",
-  "conferido": "2026-12-31T19:20"
+  "de": 629.0,
+  "parcelas": "8x R$ 52,01 sem juros",
+  "obs": "R$ 353,67 no Pix",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1o6y2KF": {
   "nome": "Le Male Elixir",
@@ -2246,7 +2211,7 @@
   "de": 699,
   "vendedor": "Kassio Perfumaria",
   "parcelas": "10x R$ 55,22 sem juros",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/11c1TX9": {
   "nome": "Le Male Elixir",
@@ -2256,17 +2221,17 @@
   "de": 905,
   "vendedor": "GLAM PERFUMES",
   "parcelas": "12x R$ 58,99",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2qj99zA": {
+  "status": "ok",
   "nome": "Stronger With You",
   "tamanho": "100 ml",
-  "status": "ok",
-  "por": 438.11,
-  "de": 789,
+  "por": 495.55,
   "vendedor": "Armani Beauty",
-  "parcelas": "8x R$ 54,76 sem juros",
-  "conferido": "2026-12-31T19:20"
+  "de": 789.0,
+  "parcelas": "9x R$ 55,06 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2iEeadT": {
   "nome": "Good Girl",
@@ -2276,7 +2241,7 @@
   "de": 518.85,
   "vendedor": "Carolina Herrera",
   "parcelas": "7x R$ 54,29 sem juros",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2Xdgp97": {
   "nome": "Phantom",
@@ -2286,17 +2251,16 @@
   "de": 999,
   "vendedor": "Bagatelle Perfumaria",
   "parcelas": "12x R$ 64,86",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1Y9EGB2": {
+  "status": "ok",
   "nome": "Invictus",
   "tamanho": "100 ml",
-  "status": "ok",
-  "por": 576.63,
-  "de": 768.85,
+  "por": 768.85,
   "vendedor": "Rabanne",
-  "parcelas": "10x R$ 57,66 sem juros",
-  "conferido": "2026-12-31T19:20"
+  "parcelas": "10x R$ 76,89 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1XUxfDQ": {
   "nome": "Effervescent",
@@ -2306,27 +2270,27 @@
   "de": 399.9,
   "vendedor": "LAB 8",
   "parcelas": "6x R$ 30 sem juros",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2BtVhXu": {
+  "status": "ok",
   "nome": "La Vie Est Belle",
   "tamanho": "100 ml",
-  "status": "ok",
-  "por": 689.83,
-  "de": 1249,
+  "por": 785.96,
   "vendedor": "Lancôme",
-  "parcelas": "10x R$ 68,98 sem juros",
-  "conferido": "2026-12-31T19:20"
+  "de": 1249.0,
+  "parcelas": "10x R$ 78,60 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/23CzFha": {
+  "status": "ok",
   "nome": "La Vie Est Belle",
   "tamanho": "150 ml",
-  "status": "ok",
-  "por": 871.84,
-  "de": 1569,
+  "por": 993.35,
   "vendedor": "Lancôme",
-  "parcelas": "10x R$ 87,18 sem juros",
-  "conferido": "2026-12-31T19:20"
+  "de": 1569.0,
+  "parcelas": "10x R$ 99,34 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1BU6qom": {
   "nome": "Acqua di Giò",
@@ -2335,7 +2299,7 @@
   "por": 723.61,
   "de": 1099,
   "vendedor": "Bagatelle Perfumaria",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2mpri3d": {
   "nome": "Acqua di Giò",
@@ -2345,7 +2309,7 @@
   "de": 1119,
   "vendedor": "Kassio Perfumaria",
   "parcelas": "10x R$ 81,69 sem juros",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1Noa9bw": {
   "nome": "1 Million Elixir",
@@ -2355,17 +2319,16 @@
   "de": 899,
   "vendedor": "Bagatelle Perfumaria",
   "parcelas": "12x R$ 70,42",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1a3SXYV": {
+  "status": "ok",
   "nome": "Million Gold",
   "tamanho": "50 ml",
-  "status": "ok",
-  "por": 489.19,
-  "de": 698.85,
+  "por": 698.85,
   "vendedor": "Rabanne",
-  "parcelas": "9x R$ 54,35 sem juros",
-  "conferido": "2026-12-31T19:20"
+  "parcelas": "10x R$ 69,89 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1XEQhbS": {
   "nome": "Million Gold Elixir",
@@ -2375,17 +2338,16 @@
   "de": 928.85,
   "vendedor": "Rabanne",
   "parcelas": "12x R$ 65,34",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2uJ57BW": {
+  "status": "ok",
   "nome": "Invictus Parfum",
   "tamanho": "100 ml",
-  "status": "ok",
-  "por": 560.24,
-  "de": 848.85,
+  "por": 848.85,
   "vendedor": "Rabanne",
-  "parcelas": "10x R$ 56,02 sem juros",
-  "conferido": "2026-12-31T19:20"
+  "parcelas": "10x R$ 84,88 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/31us5dr": {
   "nome": "Habibi King",
@@ -2395,27 +2357,26 @@
   "de": 289,
   "vendedor": "KLASSEY",
   "parcelas": "12x R$ 26,86",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2tneHNB": {
+  "status": "ok",
   "nome": "We Are Tribe Intense",
   "tamanho": "",
-  "status": "ok",
-  "por": 230.37,
-  "de": 258.85,
+  "por": 258.85,
   "vendedor": "AUMAPERFUMARIA",
-  "parcelas": "6x R$ 38,40 sem juros",
-  "conferido": "2026-12-31T19:20"
+  "parcelas": "6x R$ 43,14 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/19xTYaH": {
+  "status": "ok",
   "nome": "La Vie Est Belle",
   "tamanho": "30 ml",
-  "status": "ok",
-  "por": 332.03,
-  "de": 599,
+  "por": 381.22,
   "vendedor": "Lancôme",
-  "parcelas": "6x R$ 55,34 sem juros",
-  "conferido": "2026-12-31T19:20"
+  "de": 599.0,
+  "parcelas": "7x R$ 54,46 sem juros",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2fNP4tz": {
   "nome": "Million Gold",
@@ -2425,7 +2386,7 @@
   "de": 1158.85,
   "vendedor": "Rabanne",
   "parcelas": "10x R$ 80,30 sem juros",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2NieG6T": {
   "nome": "Yara Tous",
@@ -2435,7 +2396,7 @@
   "de": 258.9,
   "vendedor": "Lipx",
   "parcelas": "12x R$ 17,43",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1TyyCkG": {
   "nome": "Terre d'Hermès",
@@ -2444,7 +2405,7 @@
   "por": 812,
   "vendedor": "Kassio Perfumaria",
   "parcelas": "10x R$ 81,20 sem juros",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/17FMYMk": {
   "nome": "Barénia Intense",
@@ -2454,7 +2415,7 @@
   "de": 859,
   "vendedor": "Fran Makes",
   "parcelas": "10x R$ 53,80 sem juros",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1nrS74p": {
   "nome": "Million Gold",
@@ -2464,57 +2425,52 @@
   "de": 829,
   "vendedor": "Bagatelle Perfumaria",
   "parcelas": "12x R$ 46,13",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2gn1Uuh": {
+  "status": "ok",
   "nome": "Vulcan Feu",
   "tamanho": "",
-  "status": "ok",
-  "por": 289.9,
-  "de": 636.18,
+  "por": 636.18,
   "vendedor": "WATHIQ PARFUMS",
-  "parcelas": "12x R$ 28,36",
-  "conferido": "2026-12-31T19:20"
+  "obs": "R$ 604,37 no Pix",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2dkmeth": {
+  "status": "ok",
   "nome": "Bade'e Al Oud for Glory",
   "tamanho": "",
-  "status": "ok",
-  "por": 172,
-  "de": 308.91,
+  "por": 308.91,
   "vendedor": "WATHIQ PARFUMS",
-  "parcelas": "12x R$ 17",
-  "conferido": "2026-12-31T19:20"
+  "parcelas": "12x R$ 30,22",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1wFo57V": {
+  "status": "ok",
   "nome": "Watani Purple Intense",
   "tamanho": "",
-  "status": "ok",
-  "por": 139.9,
-  "de": 236.18,
+  "por": 236.18,
   "vendedor": "WATHIQ PARFUMS",
-  "parcelas": "12x R$ 13,83",
-  "conferido": "2026-12-31T19:20"
+  "parcelas": "12x R$ 23,38",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2QP84ue": {
+  "status": "ok",
   "nome": "Khamrah",
   "tamanho": "",
-  "status": "ok",
-  "por": 229.9,
-  "de": 327.09,
+  "por": 327.09,
   "vendedor": "WATHIQ PARFUMS",
-  "parcelas": "12x R$ 22,76",
-  "conferido": "2026-12-31T19:20"
+  "parcelas": "12x R$ 32",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2c1j12E": {
+  "status": "ok",
   "nome": "Philos Pura",
   "tamanho": "",
-  "status": "ok",
-  "por": 149.9,
-  "de": 321.64,
+  "por": 321.64,
   "vendedor": "WATHIQ PARFUMS",
-  "parcelas": "12x R$ 14,81",
-  "conferido": "2026-12-31T19:20"
+  "parcelas": "12x R$ 31,46",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/33sTNBC": {
   "nome": "Azzaro Pour Homme",
@@ -2523,7 +2479,7 @@
   "por": 186.32,
   "de": 309,
   "vendedor": "Azzaro",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2qorYrP": {
   "nome": "9pm",
@@ -2533,17 +2489,16 @@
   "de": 324.9,
   "vendedor": "Lipx",
   "parcelas": "12x R$ 21,77",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/2yYWFEf": {
+  "status": "ok",
   "nome": "Bade'e Al Oud Noble Blush",
   "tamanho": "",
-  "status": "ok",
-  "por": 199.9,
-  "de": 319.9,
+  "por": 319.9,
   "vendedor": "Zahir Parfums",
-  "parcelas": "12x R$ 19,79",
-  "conferido": "2026-12-31T19:20"
+  "parcelas": "12x R$ 31,29",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/12wHhmZ": {
   "nome": "Eclaire",
@@ -2553,17 +2508,18 @@
   "de": 319.9,
   "vendedor": "Lipx",
   "parcelas": "12x R$ 28,07",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/14uMTbj": {
+  "status": "ok",
   "nome": "Azzaro Pour Homme",
   "tamanho": "100 ml",
-  "status": "ok",
-  "por": 310.5,
-  "de": 569,
+  "por": 368.82,
   "vendedor": "Azzaro",
-  "parcelas": "6x R$ 51,75 sem juros",
-  "conferido": "2026-12-31T19:20"
+  "de": 569.0,
+  "parcelas": "7x R$ 52,69 sem juros",
+  "obs": "R$ 357,76 no Pix",
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/31sXj6d": {
   "nome": "Hawas For Him",
@@ -2572,16 +2528,15 @@
   "por": 196.99,
   "vendedor": "BELLE YANAWÁ",
   "parcelas": "12x R$ 19,50",
-  "conferido": "2026-12-31T19:20"
+  "conferido": "2027-01-01T12:45"
  },
  "https://meli.la/1DYVJeA": {
+  "status": "ok",
   "nome": "Eros Flame",
   "tamanho": "200 ml",
-  "status": "ok",
-  "por": 543.86,
-  "de": 988.85,
+  "por": 988.85,
   "vendedor": "Auma Perfumaria",
-  "parcelas": "10x R$ 54,39 sem juros",
-  "conferido": "2026-12-31T19:20"
+  "parcelas": "10x R$ 98,88 sem juros",
+  "conferido": "2027-01-01T12:45"
  }
 }

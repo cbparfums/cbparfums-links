@@ -236,7 +236,7 @@ for ordem, p in enumerate(D["PERFUMES"]):
             if v:
                 selo = "oficial" if v in LOJAS_OFICIAIS else "lider" if v in LOJAS_LIDER else (vend_padrao[1] if vend_padrao and slugify(vend_padrao[0]) == slugify(v) else "")
                 o["vendedor"], o["selo"] = v, selo
-            elif vend_padrao and len(links) == 1:  # loja anotada para o único link do perfume
+            elif vend_padrao and len(links) == 1 and not e.get("sem_vendedor"):  # loja anotada para o único link do perfume
                 o["vendedor"], o["selo"] = vend_padrao
         ofs.append(o)
     amz = [{"tamanho": a.get("tamanho", ""), "url": a["url"], "loja": "amazon", "vendedor": "Amazon.com.br"} for a in AMAZON.get(nome, [])] if AMZ_BOTAO else []

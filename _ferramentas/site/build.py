@@ -403,7 +403,7 @@ PERFUMES = [
         "frase": "Doce, quente e especiado.",
         "notas": "Canela, tâmaras, praliné, baunilha",
         "ocasiao": "Noite, encontros e dias frios",
-        "link": "https://meli.la/2QP84ue",
+        "link": "https://meli.la/1dm1LCv",
         "img": open(f"{DIR}/khamrah_b64.txt").read(),
         "genero": "compartilhavel",
     },
@@ -780,7 +780,7 @@ NOVOS2 = [
      "ocasiao": "Dia a dia, encontros e calor", "link": "https://meli.la/1bviBi1", "genero": "feminino"},
     {"marca": "French Avenue", "nome": "Vulcan Feu", "img": open(f"{DIR}/vulcan_feu_b64.txt").read(), "tipo": "Eau de Parfum · 100 ml",
      "frase": "Tropical, frutado e vibrante.", "notas": "Manga, limão, gengibre, jasmim, praliné, fava tonka, cedro",
-     "ocasiao": "Dia a dia, praia e calor", "link": "https://meli.la/2gn1Uuh", "genero": "compartilhavel"},
+     "ocasiao": "Dia a dia, praia e calor", "link": "https://meli.la/2LiV6j7", "genero": "compartilhavel"},
 ]
 IMGURL = {}  # fotos agora locais (estilo do site)
 PERFUMES = PERFUMES + NOVOS2
@@ -926,7 +926,7 @@ PERFUMES = PERFUMES + [{
     "frase": "Amadeirado, defumado e intenso.",
     "notas": "Açafrão, noz-moscada, lavanda, oud, patchouli, almíscar",
     "ocasiao": "Noite, eventos e dias frios",
-    "link": "https://meli.la/2dkmeth",
+    "link": "https://meli.la/18hYziF",
     "genero": "masculino",
 }, {
     "marca": "Lattafa", "nome": "Qaed Al Fursan", "img": open(f"{DIR}/qaed_al_fursan_b64.txt").read(),
@@ -1028,7 +1028,7 @@ _ARAB8 = [
     _a("Rasasi", "Hawas Black", "hawas_black", "Eau de Parfum · 100 ml", "Abacaxi cítrico e musgo.",
        "Bergamota, abacaxi, toranja, patchouli, cedro, jasmim, musgo de carvalho, notas amadeiradas, âmbar", "Dia a dia, trabalho e noite", "https://meli.la/2n3AB1y"),
     _a("Maison Alhambra", "Philos Pura", "philos_pura", "Eau de Parfum · 100 ml", "Cítrico frutado e baunilha.",
-       "Laranja siciliana, bergamota, limão siciliano, frutas, almíscar branco, baunilha, âmbar", "Dia a dia, encontros e calor", "https://meli.la/2c1j12E"),
+       "Laranja siciliana, bergamota, limão siciliano, frutas, almíscar branco, baunilha, âmbar", "Dia a dia, encontros e calor", "https://meli.la/1r7R5nf"),
     _a("Afnan", "9pm", "afnan_9pm", "Eau de Parfum · 100 ml", "Maçã, canela e baunilha.",
        "Maçã, canela, lavanda, bergamota, flor de laranjeira, lírio-do-vale, baunilha, fava tonka, âmbar, patchouli", "Noite, festas e dias frios", "https://meli.la/2qorYrP"),
     _a("Afnan", "9am Dive", "afnan_9am_dive", "Eau de Parfum · 100 ml", "Fresco, aquático e cítrico.",
@@ -1337,7 +1337,7 @@ _FEM_AR = [
        "Dia a dia, trabalho e calor", "https://meli.la/2ebM96V", "Mm Santos", ["Loja oficial Mm Santos · +10 mil vendas"]),
     _f("Al Wataniah", "Watani Purple Intense", "watani_purple", _EDP, "Frutas tropicais, doce e floral.",
        "Frutas tropicais, notas herbais, notas doces, notas florais, almíscar, âmbar",
-       "Noite, encontros e eventos", "https://meli.la/1wFo57V", "WATHIQ PARFUMS", ["Nota 4,7 · +5 mil vendidos", "Loja oficial WATHIQ PARFUMS · +100 mil vendas"]),
+       "Noite, encontros e eventos", "https://meli.la/23GZ6HR", "WATHIQ PARFUMS", ["Nota 4,7 · +5 mil vendidos", "Loja oficial WATHIQ PARFUMS · +100 mil vendas"]),
     _f("Lattafa", "Bade'e Al Oud Noble Blush", "noble_blush", _EDP, "Leite de rosas, merengue e amêndoa.",
        "Leite de rosas, merengue, amêndoa, baunilha, almíscar, sândalo",
        "Dia a dia, encontros e noite", "https://meli.la/2yYWFEf", "WATHIQ PARFUMS", ["Nota 4,8 · +5 mil vendidos", "Loja oficial WATHIQ PARFUMS · +100 mil vendas"]),
